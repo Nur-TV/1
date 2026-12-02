@@ -91,10 +91,13 @@ body{display:block;padding:28px}
  .right-column .device-note{grid-column:1 / -1}
  .side-column .info-card{height:auto;min-height:100%}
 }
-@media(max-width:600px){
- body{padding:14px}
- .center-panel{padding:22px}
- .side-column,.right-column{grid-template-columns:1fr;gap:12px}
+@media(max-width:760px){
+ body{display:block;padding:14px}
+ .page-layout{display:flex;flex-direction:column;width:min(100%,560px);gap:12px}
+ .center-panel{order:0;width:100%;padding:22px}
+ .left-column{order:1}
+ .right-column{order:2}
+ .side-column,.right-column{display:grid;grid-template-columns:1fr;grid-template-rows:none;height:auto;gap:12px}
  .right-column .device-note{grid-column:auto}
  .side-column .info-card{height:auto;min-height:0;padding:16px}
  .info-card p{font-size:14px}
