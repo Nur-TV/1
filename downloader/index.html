@@ -105,6 +105,23 @@ body{display:block;padding:28px}
 .center-panel button:focus{outline:none!important;outline-offset:0!important;background:#2b4566!important;border-color:#638bb8!important;filter:brightness(1.18);box-shadow:none!important}
 .center-panel button:focus-visible{outline:none!important}
 
+
+/* Bright, unmistakable focus state for primary download/action buttons. */
+.center-panel .action:hover,
+.center-panel .action:focus,
+.center-panel .action:focus-visible{
+ background:#1688ff!important;
+ border-color:#65b5ff!important;
+ color:#ffffff!important;
+ filter:brightness(1.12);
+ box-shadow:0 0 0 2px #1688ff55,0 0 18px #1688ff88!important;
+}
+.center-panel .action:active{
+ background:#086bd1!important;
+ border-color:#8ac7ff!important;
+ filter:brightness(1.08);
+}
+
 </style>
 </head>
 <body>
