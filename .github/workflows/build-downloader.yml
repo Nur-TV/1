@@ -1,0 +1,27 @@
+name: Build Nur-TV Downloader APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'downloader-android/**'
+      - '.github/workflows/build-downloader.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build APK
+        run: gradle --no-daemon assembleDebug
+        working-directory: downloader-android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nur-TV-Downloader-debug
+          path: downloader-android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
