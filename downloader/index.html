@@ -65,28 +65,38 @@ body{display:block;padding:28px}
  .info-card p{font-size:14px}
 }
 
-/* Symmetrical three-column layout with a compact center panel. */
-.page-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr);align-items:stretch;gap:18px}
-.side-column{grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;height:100%}
-.side-column .info-card{height:100%;display:flex;flex-direction:column;justify-content:center}
-.center-panel{align-self:center;padding:24px}
-.device-note{grid-column:2;grid-row:2;margin-top:-2px;padding:13px 16px;border:1px solid #344761;border-radius:14px;background:linear-gradient(145deg,#172943,#111d30);color:#b8c5d8;text-align:center;font-size:13px;line-height:1.45}
+/* Three balanced columns: two cards left, the downloader in the center, three cards right. */
+.page-layout{width:min(100%,1200px);margin:0 auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.center-panel{width:100%;min-width:0;align-self:stretch;padding:24px;border:1px solid #293750;border-radius:24px;background:#101827;box-shadow:0 22px 70px #0008}
+.side-column{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;align-content:stretch;align-self:stretch;height:100%;min-width:0}
+.right-column{grid-template-rows:repeat(3,minmax(0,1fr))}
+.side-column .info-card{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:17px}
+.info-card h2{font-size:17px;line-height:1.35;margin:0 0 10px;color:#f7f8fc}
+.info-card p{margin:0;color:#b8c5d8;font-size:14px;line-height:1.5}
+.info-card p+p{margin-top:8px}
+.thank-card{text-align:center;background:linear-gradient(145deg,#1b3550,#14243a)}
+.thank-card p{color:#e5f1ff}
+.device-note{padding:13px 16px;border:1px solid #344761;border-radius:14px;background:linear-gradient(145deg,#172943,#111d30);color:#b8c5d8;text-align:center;font-size:13px;line-height:1.45}
 .device-note strong{color:#f7f8fc}
-#gate h2{display:none}
+#gate .mark{display:block}
+#gate .sub{display:block}
+#gate h2{display:block}
 @media(max-width:1080px){
- .page-layout{grid-template-columns:minmax(0,560px);justify-content:center;gap:14px}
+ .page-layout{width:min(100%,560px);grid-template-columns:minmax(0,1fr);justify-content:center;gap:14px}
  .center-panel{grid-row:1}
- .device-note{grid-column:1;grid-row:2;margin-top:0}
- .left-column{grid-row:3}
- .right-column{grid-row:4}
- .side-column{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;height:auto}
- .side-column .info-card{height:100%}
+ .left-column{grid-row:2}
+ .right-column{grid-row:3}
+ .side-column,.right-column{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;align-items:stretch}
+ .right-column .device-note{grid-column:1 / -1}
+ .side-column .info-card{height:auto;min-height:100%}
 }
 @media(max-width:600px){
+ body{padding:14px}
  .center-panel{padding:22px}
- .device-note{font-size:13px}
- .side-column{grid-template-columns:1fr;gap:12px}
- .side-column .info-card{height:auto}
+ .side-column,.right-column{grid-template-columns:1fr;gap:12px}
+ .right-column .device-note{grid-column:auto}
+ .side-column .info-card{height:auto;min-height:0;padding:16px}
+ .info-card p{font-size:14px}
 }
 </style>
 </head>
@@ -108,6 +118,9 @@ body{display:block;padding:28px}
   <div class="center-panel">
     <div class="logo">NUR-TV</div>
     <section id="gate">
+    <div class="mark">Загрузка</div>
+    <p class="sub">Введите код доступа</p>
+    <h2>Код</h2>
     <div class="dots" id="dots" aria-label="Введённый код">○ ○ ○ ○</div>
     <div class="pad" aria-label="Цифровая клавиатура">
     <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
@@ -131,7 +144,6 @@ body{display:block;padding:28px}
     
     
   </div>
-  <section class="device-note"><strong>Важно:</strong> Для Android используйте APK. Samsung и LG не поддерживают установку Android-приложений.</section>
   <aside class="side-column right-column">
     <section class="info-card">
       <h2>❤️ Поддержите нашу работу</h2>
@@ -140,6 +152,7 @@ body{display:block;padding:28px}
     <section class="info-card thank-card">
       <p>Спасибо, что выбрали Nur-TV! Желаем приятного просмотра, отличного настроения и побольше интересных передач и фильмов 😊</p>
     </section>
+    <section class="device-note"><strong>Важно:</strong> Для Android используйте APK. Samsung и LG не поддерживают установку Android-приложений.</section>
   </aside>
 </main>
 <script>
