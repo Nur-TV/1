@@ -145,7 +145,7 @@ public class MainActivity extends Activity {
     }
     @Override public boolean onKeyDown(int keyCode, KeyEvent event) {
         if(token.isEmpty() && keyCode>=KeyEvent.KEYCODE_0 && keyCode<=KeyEvent.KEYCODE_9 && pin.length()<4) {
-            pin.append((char)('0'+(keyCode-KeyEvent.KEYCODE_0)); refreshDots(); return true;
+            pin.append((char)('0'+(keyCode-KeyEvent.KEYCODE_0))); refreshDots(); return true;
         }
         return super.onKeyDown(keyCode,event);
     }
