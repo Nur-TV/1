@@ -44,7 +44,22 @@ export default {
     const y = await fetch(api);
     if (!y.ok) return json({error:"Не удалось получить файл из хранилища"},502);
     const info = await y.json();
-    return Response.redirect(info.href,302);
+    // Proxy the file through this Worker instead of redirecting the browser to Yandex.
+    // Forward Range so Android DownloadManager can resume large downloads.
+    const range = request.headers.get("Range");
+    const file = await fetch(info.href, { headers: range ? { Range: range } : {} });
+    if (!file.ok && file.status !== 206) {
+      return json({error:"Яндекс Диск не смог передать файл", status:file.status},502);
+    }
+    const headers = new Headers(cors);
+    headers.set("Content-Type", file.headers.get("Content-Type") || "application/octet-stream");
+    headers.set("Content-Disposition", 'attachment; filename="'+name+'"');
+    headers.set("Cache-Control", "no-store");
+    for (const h of ["Content-Length","Content-Range","Accept-Ranges"]) {
+      const v = file.headers.get(h);
+      if (v) headers.set(h, v);
+    }
+    return new Response(file.body, {status:file.status, headers});
   }
   return json({error:"Not found"},404);
  }
