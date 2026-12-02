@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Nur-TV</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#f7f8fc;background:#090d18}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at top,#172b4b 0,#090d18 65%)}
+main{width:min(100%,560px);padding:30px;border:1px solid #293750;border-radius:24px;background:#101827;box-shadow:0 22px 70px #0008}
+.logo{font-size:14px;letter-spacing:5px;color:#9bb7df;font-weight:700}.mark{font-size:38px;font-weight:800;margin:12px 0 6px}.sub{color:#aab6c9;margin:0 0 26px;font-size:17px}
+h2{font-size:20px;margin:0 0 12px}.dots{height:54px;border:1px solid #344761;border-radius:12px;display:flex;align-items:center;justify-content:center;letter-spacing:14px;font-size:27px;margin-bottom:16px;background:#0a1220}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad button,.action{height:62px;border:1px solid #344761;border-radius:12px;background:#1a2940;color:white;font-size:25px;font-weight:700;cursor:pointer}.pad button:focus,.action:focus{outline:3px solid #75b4ff;outline-offset:2px}.pad button:active,.action:active{background:#294a70}.pad .small{font-size:16px}.hint{min-height:24px;color:#ffbd87;margin:12px 0 0;text-align:center}
+.hidden{display:none}.items{display:grid;gap:12px;margin-top:18px}.item{padding:16px;border:1px solid #344761;border-radius:14px;background:#142137}.item b{display:block;font-size:18px;margin-bottom:5px}.item p{margin:0 0 12px;color:#aab6c9}.action{height:48px;width:100%;font-size:16px;background:#1765b7;border:0}.note{margin-top:20px;padding-top:16px;border-top:1px solid #293750;color:#9eacc1;font-size:14px;line-height:1.5}
+@media(max-width:420px){main{padding:22px}.mark{font-size:32px}.pad button{height:58px}}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">NUR-TV</div>
+<div class="mark">Загрузка</div>
+<p class="sub">Введите код доступа</p>
+<section id="gate">
+<h2>Код</h2>
+<div class="dots" id="dots" aria-label="Введённый код">○ ○ ○ ○</div>
+<div class="pad" aria-label="Цифровая клавиатура">
+<button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
+<button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
+<button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
+<button class="small" id="clear">СБРОС</button><button data-n="0">0</button><button class="small" id="back">←</button>
+</div>
+<p class="hint" id="hint" role="status"></p>
+<button class="action" id="enter">ВОЙТИ</button>
+</section>
+<section id="downloads" class="hidden">
+<h2>Выберите устройство</h2>
+<div class="items">
+<div class="item"><b>Android TV / приставка / телефон</b><p>Установка Televizo</p><button class="action" data-file="dTelevizo.apk">СКАЧАТЬ APK</button></div>
+<div class="item"><b>Настройки Nur-TV</b><p>Резервная копия настроек Televizo</p><button class="action" data-file="zutelevizo.backup">СКАЧАТЬ КОПИЮ</button></div>
+<div class="item"><b>Samsung / LG</b><p>Android APK на этих телевизорах не устанавливается. Используйте IPTV-приложение для Tizen или webOS и добавьте плейлист по ссылке.</p><button class="action" id="showLinks">ПОКАЗАТЬ ССЫЛКИ</button></div>
+</div>
+<div id="links" class="item hidden"><b>Плейлист</b><p>https://nur-tv.github.io/1/playlist.m3u</p><b>EPG</b><p>https://nur-tv.github.io/1/epg.xml.gz</p></div>
+</section>
+<div class="note">Nur-TV · Для Android используйте APK. Samsung и LG не поддерживают установку Android-приложений.</div>
+</main>
+<script>
+const API_BASE = "SET_WORKER_URL";
+let code = "";
+const dots = document.getElementById("dots"), hint = document.getElementById("hint");
+function draw(){dots.textContent = code.padEnd(4,"○").split("").join(" "); }
+document.querySelectorAll("[data-n]").forEach(b=>b.addEventListener("click",()=>{if(code.length<4){code+=b.dataset.n;draw();}}));
+document.getElementById("clear").onclick=()=>{code="";hint.textContent="";draw();};
+document.getElementById("back").onclick=()=>{code=code.slice(0,-1);draw();};
+document.getElementById("enter").onclick=async()=>{
+ if(code.length!==4){hint.textContent="Введите 4 цифры";return;}
+ if(API_BASE==="SET_WORKER_URL"){hint.textContent="Сервис ещё настраивается";return;}
+ hint.textContent="Проверка…";
+ try{
+  const r=await fetch(API_BASE+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code})});
+  const data=await r.json();
+  if(!r.ok)throw new Error(data.error||"Неверный код");
+  sessionStorage.setItem("nur_token",data.token);
+  document.getElementById("gate").classList.add("hidden");
+  document.getElementById("downloads").classList.remove("hidden");
+ }catch(e){hint.textContent=e.message;code="";draw();}
+};
+document.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>{
+ const token=sessionStorage.getItem("nur_token");
+ location.href=API_BASE+"/api/file?name="+encodeURIComponent(b.dataset.file)+"&token="+encodeURIComponent(token);
+});
+document.getElementById("showLinks").onclick=()=>document.getElementById("links").classList.toggle("hidden");
+document.addEventListener("keydown",e=>{
+ if(document.getElementById("gate").classList.contains("hidden"))return;
+ if(/^\d$/.test(e.key)&&code.length<4){code+=e.key;draw();}
+ if(e.key==="Backspace"){code=code.slice(0,-1);draw();}
+ if(e.key==="Enter")document.getElementById("enter").click();
+});
+</script>
+</body>
+</html>
