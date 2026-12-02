@@ -14,6 +14,13 @@ h2{font-size:20px;margin:0 0 12px}.dots{height:54px;border:1px solid #344761;bor
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad button,.action{height:62px;border:1px solid #344761;border-radius:12px;background:#1a2940;color:white;font-size:25px;font-weight:700;cursor:pointer}.pad button:focus,.action:focus{outline:3px solid #75b4ff;outline-offset:2px}.pad button:active,.action:active{background:#294a70}.pad .small{font-size:16px}.hint{min-height:24px;color:#ffbd87;margin:12px 0 0;text-align:center}
 .hidden{display:none}.items{display:grid;gap:12px;margin-top:18px}.item{padding:16px;border:1px solid #344761;border-radius:14px;background:#142137}.item b{display:block;font-size:18px;margin-bottom:5px}.item p{margin:0 0 12px;color:#aab6c9;line-height:1.45}.action{height:48px;width:100%;font-size:16px;background:#1765b7;border:0}.note{margin-top:20px;padding-top:16px;border-top:1px solid #293750;color:#9eacc1;font-size:14px;line-height:1.5}
 @media(max-width:420px){main{padding:22px}.mark{font-size:32px}.pad button{height:58px}}
+
+.info-panel{margin-top:18px;padding:18px;border:1px solid #344761;border-radius:16px;background:linear-gradient(145deg,#172943,#111d30)}
+.info-block+.info-block{margin-top:17px;padding-top:16px;border-top:1px solid #344761}
+.info-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;margin:0 0 8px;color:#f7f8fc}
+.info-block p{margin:0;color:#b8c5d8;font-size:14px;line-height:1.6}
+.info-block p+p{margin-top:8px}
+.review{padding:13px;margin-top:10px;border-radius:12px;background:#1c3550;color:#e5f1ff;font-size:14px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -42,6 +49,24 @@ h2{font-size:20px;margin:0 0 12px}.dots{height:54px;border:1px solid #344761;bor
 <div class="item"><b>Samsung / LG</b><p>Android APK на этих телевизорах не устанавливается. Используйте IPTV-приложение для Tizen или webOS и добавьте плейлист по ссылке.</p><button class="action" id="showLinks">ПОКАЗАТЬ ССЫЛКИ</button></div>
 </div>
 <div id="links" class="item hidden"><b>Плейлист</b><p>https://nur-tv.github.io/1/playlist.m3u</p><b>EPG</b><p>https://nur-tv.github.io/1/epg.xml.gz</p></div>
+</section>
+<section class="info-panel" aria-label="Помощь и информация">
+  <div class="info-block">
+    <h2 class="info-title">💬 Нужна помощь? Мы на связи!</h2>
+    <p>Если возникнут вопросы или сложности с настройкой, сначала посмотрите нашу видеоинструкцию — в ней разобраны самые частые ситуации и способы их решения.</p>
+    <p>Если после просмотра вопросы останутся, напишите нам в чат Авито. По возможности приложите скриншот или короткое видео проблемы: так мы сможем гораздо быстрее разобраться и помочь.</p>
+    <p>Написать нам обычно эффективнее, чем позвонить: по фото или видео мы сразу увидим, что происходит на экране, и сможем подсказать конкретное решение.</p>
+  </div>
+  <div class="info-block">
+    <h2 class="info-title">📺 Если какой-то канал не работает</h2>
+    <p>В таком большом плейлисте могут встречаться неработающие потоки. Для каналов предусмотрены дублирующие ссылки: если один поток не запускается, попробуйте его дубликат.</p>
+    <p>Как быстро находить рабочие дубликаты, показано в видеоинструкции, которую мы отправили вам в чате Авито.</p>
+  </div>
+  <div class="info-block">
+    <h2 class="info-title">❤️ Поддержите нашу работу</h2>
+    <p>Будем очень благодарны, если вы оцените нашу работу и оставите положительный отзыв на Авито. Ваша обратная связь помогает нам развиваться и делать сервис ещё лучше.</p>
+    <div class="review">Спасибо, что выбрали Nur-TV! Желаем приятного просмотра, отличного настроения и побольше интересных передач и фильмов 😊</div>
+  </div>
 </section>
 <div class="note">Nur-TV · Для Android используйте APK. Samsung и LG не поддерживают установку Android-приложений.</div>
 </main>
