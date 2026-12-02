@@ -12,7 +12,7 @@ main{width:min(100%,560px);padding:30px;border:1px solid #293750;border-radius:2
 .logo{font-size:14px;letter-spacing:5px;color:#9bb7df;font-weight:700}.mark{font-size:38px;font-weight:800;margin:12px 0 6px}.sub{color:#aab6c9;margin:0 0 26px;font-size:17px}
 h2{font-size:20px;margin:0 0 12px}.dots{height:54px;border:1px solid #344761;border-radius:12px;display:flex;align-items:center;justify-content:center;letter-spacing:14px;font-size:27px;margin-bottom:16px;background:#0a1220}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad button,.action{height:62px;border:1px solid #344761;border-radius:12px;background:#1a2940;color:white;font-size:25px;font-weight:700;cursor:pointer}.pad button:focus,.action:focus{outline:3px solid #75b4ff;outline-offset:2px}.pad button:active,.action:active{background:#294a70}.pad .small{font-size:16px}.hint{min-height:24px;color:#ffbd87;margin:12px 0 0;text-align:center}
-.hidden{display:none}.items{display:grid;gap:12px;margin-top:18px}.item{padding:16px;border:1px solid #344761;border-radius:14px;background:#142137}.item b{display:block;font-size:18px;margin-bottom:5px}.item p{margin:0 0 12px;color:#aab6c9}.action{height:48px;width:100%;font-size:16px;background:#1765b7;border:0}.note{margin-top:20px;padding-top:16px;border-top:1px solid #293750;color:#9eacc1;font-size:14px;line-height:1.5}
+.hidden{display:none}.items{display:grid;gap:12px;margin-top:18px}.item{padding:16px;border:1px solid #344761;border-radius:14px;background:#142137}.item b{display:block;font-size:18px;margin-bottom:5px}.item p{margin:0 0 12px;color:#aab6c9;line-height:1.45}.action{height:48px;width:100%;font-size:16px;background:#1765b7;border:0}.note{margin-top:20px;padding-top:16px;border-top:1px solid #293750;color:#9eacc1;font-size:14px;line-height:1.5}
 @media(max-width:420px){main{padding:22px}.mark{font-size:32px}.pad button{height:58px}}
 </style>
 </head>
@@ -38,6 +38,7 @@ h2{font-size:20px;margin:0 0 12px}.dots{height:54px;border:1px solid #344761;bor
 <div class="items">
 <div class="item"><b>Android TV / приставка / телефон</b><p>Установка Televizo</p><button class="action" data-file="dTelevizo.apk">СКАЧАТЬ APK</button></div>
 <div class="item"><b>Настройки Nur-TV</b><p>Резервная копия настроек Televizo</p><button class="action" data-file="zutelevizo.backup">СКАЧАТЬ КОПИЮ</button></div>
+<div class="item"><b>Плейлист Nur-TV</b><p>Если вы используете другой IPTV-плеер и не можете добавить плейлист по ссылке или в приложении нет такой возможности, скачайте плейлист файлом и импортируйте его в плеер.</p><button class="action" data-file="playlist.m3u">СКАЧАТЬ ПЛЕЙЛИСТ (.M3U)</button></div>
 <div class="item"><b>Samsung / LG</b><p>Android APK на этих телевизорах не устанавливается. Используйте IPTV-приложение для Tizen или webOS и добавьте плейлист по ссылке.</p><button class="action" id="showLinks">ПОКАЗАТЬ ССЫЛКИ</button></div>
 </div>
 <div id="links" class="item hidden"><b>Плейлист</b><p>https://nur-tv.github.io/1/playlist.m3u</p><b>EPG</b><p>https://nur-tv.github.io/1/epg.xml.gz</p></div>
@@ -48,13 +49,12 @@ h2{font-size:20px;margin:0 0 12px}.dots{height:54px;border:1px solid #344761;bor
 const API_BASE = "https://nur-tv-downloader.sverdlovivan87.workers.dev";
 let code = "";
 const dots = document.getElementById("dots"), hint = document.getElementById("hint");
-function draw(){dots.textContent = code.padEnd(4,"○").split("").join(" "); }
+function draw(){dots.textContent = code.padEnd(4,"○").split("").join(" ");}
 document.querySelectorAll("[data-n]").forEach(b=>b.addEventListener("click",()=>{if(code.length<4){code+=b.dataset.n;draw();}}));
 document.getElementById("clear").onclick=()=>{code="";hint.textContent="";draw();};
 document.getElementById("back").onclick=()=>{code=code.slice(0,-1);draw();};
 document.getElementById("enter").onclick=async()=>{
  if(code.length!==4){hint.textContent="Введите 4 цифры";return;}
- if(API_BASE==="SET_WORKER_URL"){hint.textContent="Сервис ещё настраивается";return;}
  hint.textContent="Проверка…";
  try{
   const r=await fetch(API_BASE+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code})});
