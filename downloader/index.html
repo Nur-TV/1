@@ -183,7 +183,7 @@ document.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>{
 document.getElementById("showLinks").onclick=()=>document.getElementById("links").classList.toggle("hidden");
 document.addEventListener("keydown",e=>{
  const gateVisible=!document.getElementById("gate").classList.contains("hidden");
- if(gateVisible&&/^\\d$/.test(e.key)&&code.length<4&&e.target.tagName!=="BUTTON"){code+=e.key;draw();return;}
+ if(gateVisible&&/^\d$/.test(e.key)&&code.length<4&&e.target.tagName!=="BUTTON"){code+=e.key;draw();return;}
  if(gateVisible&&e.key==="Backspace"&&e.target.tagName!=="BUTTON"){code=code.slice(0,-1);draw();return;}
  const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
  if(arrows.includes(e.key)){
