@@ -29,7 +29,7 @@ import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
     // Set this to the deployed Cloudflare Worker URL before building the customer APK.
-    private static final String API = "https://SET_WORKER_URL";
+    private static final String API = "https://nur-tv-downloader.sverdlovivan87.workers.dev";
     private final StringBuilder pin = new StringBuilder();
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private LinearLayout root;
