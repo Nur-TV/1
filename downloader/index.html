@@ -99,6 +99,12 @@ body{display:block;padding:28px}
  .side-column .info-card{height:auto;min-height:0;padding:16px}
  .info-card p{font-size:14px}
 }
+
+/* TV-friendly focus: softly brighten the selected control without an outline. */
+.center-panel button{transition:background-color .14s ease,filter .14s ease,border-color .14s ease}
+.center-panel button:focus{outline:none!important;outline-offset:0!important;background:#2b4566!important;border-color:#638bb8!important;filter:brightness(1.18);box-shadow:none!important}
+.center-panel button:focus-visible{outline:none!important}
+
 </style>
 </head>
 <body>
@@ -181,43 +187,38 @@ document.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>{
  location.href=API_BASE+"/api/file?name="+encodeURIComponent(b.dataset.file)+"&token="+encodeURIComponent(token);
 });
 document.getElementById("showLinks").onclick=()=>document.getElementById("links").classList.toggle("hidden");
+// TV remote: move focus between controls instead of scrolling the page.
 document.addEventListener("keydown",e=>{
- const gateVisible=!document.getElementById("gate").classList.contains("hidden");
- if(gateVisible&&/^\d$/.test(e.key)&&code.length<4&&e.target.tagName!=="BUTTON"){code+=e.key;draw();return;}
- if(gateVisible&&e.key==="Backspace"&&e.target.tagName!=="BUTTON"){code=code.slice(0,-1);draw();return;}
  const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
- if(arrows.includes(e.key)){
-  const buttons=[...document.querySelectorAll("button:not(:disabled)")].filter(b=>b.getClientRects().length&&!b.closest(".hidden"));
-  if(!buttons.length)return;
-  const active=document.activeElement;
-  const current=buttons.indexOf(active);
-  if(current<0){buttons[0].focus();e.preventDefault();return;}
-  const a=buttons[current].getBoundingClientRect(), ax=a.left+a.width/2, ay=a.top+a.height/2;
-  let best=null,bestScore=Infinity;
-  for(const b of buttons){
-   if(b===buttons[current])continue;
-   const r=b.getBoundingClientRect(), dx=r.left+r.width/2-ax, dy=r.top+r.height/2-ay;
-   const primary=e.key==="ArrowRight"?dx:e.key==="ArrowLeft"?-dx:e.key==="ArrowDown"?dy:-dy;
-   const secondary=e.key==="ArrowRight"||e.key==="ArrowLeft"?Math.abs(dy):Math.abs(dx);
-   if(primary>2){const score=primary+secondary*2.2;if(score<bestScore){best=b;bestScore=score;}}
-  }
-  if(!best){
-   const edge=buttons.filter(b=>b!==buttons[current]).map(b=>{
-    const r=b.getBoundingClientRect(), x=r.left+r.width/2,y=r.top+r.height/2;
-    return {b,edge:e.key==="ArrowRight"?x:e.key==="ArrowLeft"?-x:e.key==="ArrowDown"?y:-y};
-   }).sort((x,y)=>x.edge-y.edge);
-   best=edge[0]?.b||null;
-  }
-  if(best)best.focus();
-  e.preventDefault();
+ if(!arrows.includes(e.key))return;
+ e.preventDefault();
+ e.stopPropagation();
+ const visibleButtons=[...document.querySelectorAll(".center-panel button:not(:disabled)")].filter(b=>{
+  return b.getClientRects().length && !b.closest(".hidden");
+ });
+ if(!visibleButtons.length)return;
+ const active=document.activeElement;
+ const current=visibleButtons.indexOf(active);
+ if(current<0){
+  visibleButtons[0].focus({preventScroll:true});
   return;
  }
- if((e.key==="Enter"||e.key===" ")&&e.target.tagName!=="INPUT"&&e.target.tagName!=="TEXTAREA"){
-  const active=document.activeElement;
-  if(active&&active.tagName==="BUTTON"){e.preventDefault();active.click();}
-  else if(gateVisible){e.preventDefault();document.getElementById("enter").click();}
+ const from=visibleButtons[current].getBoundingClientRect();
+ const cx=from.left+from.width/2, cy=from.top+from.height/2;
+ let target=null, bestScore=Infinity;
+ for(const button of visibleButtons){
+  if(button===visibleButtons[current])continue;
+  const rect=button.getBoundingClientRect();
+  const dx=rect.left+rect.width/2-cx;
+  const dy=rect.top+rect.height/2-cy;
+  const primary=(e.key==="ArrowRight"?dx:e.key==="ArrowLeft"?-dx:e.key==="ArrowDown"?dy:-dy);
+  if(primary<=1)continue;
+  const secondary=(e.key==="ArrowLeft"||e.key==="ArrowRight")?Math.abs(dy):Math.abs(dx);
+  const score=primary+secondary*2.5;
+  if(score<bestScore){bestScore=score;target=button;}
  }
-});
+ if(target)target.focus({preventScroll:true});
+},{capture:true}); 
 </script>
 </body>
 </html>
