@@ -64,6 +64,30 @@ body{display:block;padding:28px}
  .info-card{padding:16px}
  .info-card p{font-size:14px}
 }
+
+/* Symmetrical three-column layout with a compact center panel. */
+.page-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr);align-items:stretch;gap:18px}
+.side-column{grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;height:100%}
+.side-column .info-card{height:100%;display:flex;flex-direction:column;justify-content:center}
+.center-panel{align-self:center;padding:24px}
+.device-note{grid-column:2;grid-row:2;margin-top:-2px;padding:13px 16px;border:1px solid #344761;border-radius:14px;background:linear-gradient(145deg,#172943,#111d30);color:#b8c5d8;text-align:center;font-size:13px;line-height:1.45}
+.device-note strong{color:#f7f8fc}
+#gate h2{display:none}
+@media(max-width:1080px){
+ .page-layout{grid-template-columns:minmax(0,560px);justify-content:center;gap:14px}
+ .center-panel{grid-row:1}
+ .device-note{grid-column:1;grid-row:2;margin-top:0}
+ .left-column{grid-row:3}
+ .right-column{grid-row:4}
+ .side-column{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;height:auto}
+ .side-column .info-card{height:100%}
+}
+@media(max-width:600px){
+ .center-panel{padding:22px}
+ .device-note{font-size:13px}
+ .side-column{grid-template-columns:1fr;gap:12px}
+ .side-column .info-card{height:auto}
+}
 </style>
 </head>
 <body>
@@ -83,10 +107,7 @@ body{display:block;padding:28px}
   </aside>
   <div class="center-panel">
     <div class="logo">NUR-TV</div>
-    <div class="mark">Загрузка</div>
-    <p class="sub">Введите код доступа</p>
     <section id="gate">
-    <h2>Код</h2>
     <div class="dots" id="dots" aria-label="Введённый код">○ ○ ○ ○</div>
     <div class="pad" aria-label="Цифровая клавиатура">
     <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
@@ -98,7 +119,6 @@ body{display:block;padding:28px}
     <button class="action" id="enter">ВОЙТИ</button>
     </section>
     <section id="downloads" class="hidden">
-    <h2>Выберите устройство</h2>
     <div class="items">
     <div class="item"><b>Android TV / приставка / телефон</b><p>Скачайте установочный файл Televizo (APK). После скачивания откройте его и подтвердите установку.</p><button class="action" data-file="dTelevizo.apk">СКАЧАТЬ APK</button></div>
     <div class="item"><b>Настройки Nur-TV</b><p>Резервная копия настроек Televizo</p><button class="action" data-file="zutelevizo.backup">СКАЧАТЬ КОПИЮ</button></div>
@@ -108,9 +128,10 @@ body{display:block;padding:28px}
     <div id="links" class="item hidden"><b>Плейлист</b><p>https://nur-tv.github.io/1/playlist.m3u</p><b>EPG</b><p>https://nur-tv.github.io/1/epg.xml.gz</p></div>
     </section>
     
-    <div class="note">Nur-TV · Для Android используйте APK. Samsung и LG не поддерживают установку Android-приложений.</div>
+    
     
   </div>
+  <section class="device-note"><strong>Важно:</strong> Для Android используйте APK. Samsung и LG не поддерживают установку Android-приложений.</section>
   <aside class="side-column right-column">
     <section class="info-card">
       <h2>❤️ Поддержите нашу работу</h2>
