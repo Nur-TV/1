@@ -21,6 +21,23 @@ h2{font-size:20px;margin:0 0 12px}.dots{height:54px;border:1px solid #344761;bor
 .info-block p{margin:0;color:#b8c5d8;font-size:14px;line-height:1.6}
 .info-block p+p{margin-top:8px}
 .review{padding:13px;margin-top:10px;border-radius:12px;background:#1c3550;color:#e5f1ff;font-size:14px;line-height:1.5}
+
+/* Wide screens: downloads on the left, help panel always visible on the right. */
+@media(min-width:761px){
+ body{padding:28px}
+ main{width:min(100%,1120px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);column-gap:26px;row-gap:0;align-content:center}
+ main>.logo{grid-column:1;grid-row:1}
+ main>.mark{grid-column:1;grid-row:2}
+ main>.sub{grid-column:1;grid-row:3}
+ main>#gate,main>#downloads{grid-column:1;grid-row:4}
+ main>.info-panel{grid-column:2;grid-row:1 / span 4;margin-top:0;align-self:stretch}
+ main>.note{grid-column:1 / -1;grid-row:5}
+}
+@media(max-width:760px){
+ body{display:block;padding:14px}
+ main{width:min(100%,560px);margin:0 auto}
+ .info-panel{margin-top:18px}
+}
 </style>
 </head>
 <body>
