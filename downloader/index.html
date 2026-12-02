@@ -11,7 +11,8 @@
 main{width:min(100%,560px);padding:30px;border:1px solid #293750;border-radius:24px;background:#101827;box-shadow:0 22px 70px #0008}
 .logo{font-size:14px;letter-spacing:5px;color:#9bb7df;font-weight:700}.mark{font-size:38px;font-weight:800;margin:12px 0 6px}.sub{color:#aab6c9;margin:0 0 26px;font-size:17px}
 h2{font-size:20px;margin:0 0 12px}.dots{height:54px;border:1px solid #344761;border-radius:12px;display:flex;align-items:center;justify-content:center;letter-spacing:14px;font-size:27px;margin-bottom:16px;background:#0a1220}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad button,.action{height:62px;border:1px solid #344761;border-radius:12px;background:#1a2940;color:white;font-size:25px;font-weight:700;cursor:pointer}.pad button:focus,.action:focus{outline:3px solid #75b4ff;outline-offset:2px}.pad button:active,.action:active{background:#294a70}.pad .small{font-size:16px}.hint{min-height:24px;color:#ffbd87;margin:12px 0 0;text-align:center}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad button,.action{height:62px;border:1px solid #344761;border-radius:12px;background:#1a2940;color:white;font-size:25px;font-weight:700;cursor:pointer}.pad button:focus,.action:focus{outline:3px solid #75b4ff;outline-offset:2px}
+button:focus{outline:3px solid #75b4ff;outline-offset:3px;scroll-margin:24px}.pad button:active,.action:active{background:#294a70}.pad .small{font-size:16px}.hint{min-height:24px;color:#ffbd87;margin:12px 0 0;text-align:center}
 .hidden{display:none}.items{display:grid;gap:12px;margin-top:18px}.item{padding:16px;border:1px solid #344761;border-radius:14px;background:#142137}.item b{display:block;font-size:18px;margin-bottom:5px}.item p{margin:0 0 12px;color:#aab6c9;line-height:1.45}.action{height:48px;width:100%;font-size:16px;background:#1765b7;border:0}.note{margin-top:20px;padding-top:16px;border-top:1px solid #293750;color:#9eacc1;font-size:14px;line-height:1.5}
 @media(max-width:420px){main{padding:22px}.mark{font-size:32px}.pad button{height:58px}}
 
@@ -181,10 +182,41 @@ document.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>{
 });
 document.getElementById("showLinks").onclick=()=>document.getElementById("links").classList.toggle("hidden");
 document.addEventListener("keydown",e=>{
- if(document.getElementById("gate").classList.contains("hidden"))return;
- if(/^\d$/.test(e.key)&&code.length<4){code+=e.key;draw();}
- if(e.key==="Backspace"){code=code.slice(0,-1);draw();}
- if(e.key==="Enter")document.getElementById("enter").click();
+ const gateVisible=!document.getElementById("gate").classList.contains("hidden");
+ if(gateVisible&&/^\\d$/.test(e.key)&&code.length<4&&e.target.tagName!=="BUTTON"){code+=e.key;draw();return;}
+ if(gateVisible&&e.key==="Backspace"&&e.target.tagName!=="BUTTON"){code=code.slice(0,-1);draw();return;}
+ const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
+ if(arrows.includes(e.key)){
+  const buttons=[...document.querySelectorAll("button:not(:disabled)")].filter(b=>b.getClientRects().length&&!b.closest(".hidden"));
+  if(!buttons.length)return;
+  const active=document.activeElement;
+  const current=buttons.indexOf(active);
+  if(current<0){buttons[0].focus();e.preventDefault();return;}
+  const a=buttons[current].getBoundingClientRect(), ax=a.left+a.width/2, ay=a.top+a.height/2;
+  let best=null,bestScore=Infinity;
+  for(const b of buttons){
+   if(b===buttons[current])continue;
+   const r=b.getBoundingClientRect(), dx=r.left+r.width/2-ax, dy=r.top+r.height/2-ay;
+   const primary=e.key==="ArrowRight"?dx:e.key==="ArrowLeft"?-dx:e.key==="ArrowDown"?dy:-dy;
+   const secondary=e.key==="ArrowRight"||e.key==="ArrowLeft"?Math.abs(dy):Math.abs(dx);
+   if(primary>2){const score=primary+secondary*2.2;if(score<bestScore){best=b;bestScore=score;}}
+  }
+  if(!best){
+   const edge=buttons.filter(b=>b!==buttons[current]).map(b=>{
+    const r=b.getBoundingClientRect(), x=r.left+r.width/2,y=r.top+r.height/2;
+    return {b,edge:e.key==="ArrowRight"?x:e.key==="ArrowLeft"?-x:e.key==="ArrowDown"?y:-y};
+   }).sort((x,y)=>x.edge-y.edge);
+   best=edge[0]?.b||null;
+  }
+  if(best)best.focus();
+  e.preventDefault();
+  return;
+ }
+ if((e.key==="Enter"||e.key===" ")&&e.target.tagName!=="INPUT"&&e.target.tagName!=="TEXTAREA"){
+  const active=document.activeElement;
+  if(active&&active.tagName==="BUTTON"){e.preventDefault();active.click();}
+  else if(gateVisible){e.preventDefault();document.getElementById("enter").click();}
+ }
 });
 </script>
 </body>
