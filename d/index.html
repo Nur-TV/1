@@ -103,34 +103,32 @@ body{display:block;padding:28px}
  .info-card p{font-size:14px}
 }
 
-/* TV-friendly focus: every selected control gets the same green highlight. */
-.center-panel button{transition:background-color .14s ease,filter .14s ease,border-color .14s ease}
-.center-panel button:focus,
-.center-panel button:focus-visible{
- outline:none!important;
- outline-offset:0!important;
- background:#16c75a!important;
- border-color:#7af0a5!important;
- color:#ffffff!important;
- filter:brightness(1.12);
- box-shadow:0 0 0 2px #16c75a55,0 0 18px #16c75a88!important;
+/* TV focus: solid bright-green fill, with absolutely no frame or outline. */
+.center-panel button{
+ transition:background-color .14s ease,filter .14s ease;
 }
-
-
-/* Bright, unmistakable focus state for primary download/action buttons. */
+.center-panel button:focus,
+.center-panel button:focus-visible,
 .center-panel .action:hover,
 .center-panel .action:focus,
-.center-panel .action:focus-visible{
+.center-panel .action:focus-visible,
+.center-panel .copy-link:focus,
+.center-panel .copy-link:focus-visible{
+ outline:none!important;
+ outline-offset:0!important;
+ border:0!important;
+ box-shadow:none!important;
  background:#16c75a!important;
- border-color:#7af0a5!important;
  color:#ffffff!important;
  filter:brightness(1.12);
- box-shadow:0 0 0 2px #16c75a55,0 0 18px #16c75a88!important;
 }
+.center-panel button:active,
 .center-panel .action:active{
+ outline:none!important;
+ border:0!important;
+ box-shadow:none!important;
  background:#0e9f45!important;
- border-color:#a0ffc0!important;
- filter:brightness(1.08);
+ color:#ffffff!important;
 }
 
 
