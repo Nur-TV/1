@@ -1,7 +1,7 @@
 const cors = {
   "Access-Control-Allow-Origin": "https://nur-tv.github.io",
-  "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Allow-Methods": "GET,HEAD,POST,OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Range",
   "Vary": "Origin"
 };
 const json = (obj, status=200) => new Response(JSON.stringify(obj), {
