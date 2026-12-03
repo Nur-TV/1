@@ -161,21 +161,9 @@ body{display:block;padding:28px}
   </aside>
   <div class="center-panel">
     <div class="logo">NUR-TV</div>
-    <section id="gate">
     <div class="mark">Загрузка</div>
-    <p class="sub">Введите код доступа</p>
-    <h2>Код</h2>
-    <div class="dots" id="dots" aria-label="Введённый код">○ ○ ○ ○</div>
-    <div class="pad" aria-label="Цифровая клавиатура">
-    <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
-    <button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
-    <button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
-    <button class="small" id="clear">СБРОС</button><button data-n="0">0</button><button class="small" id="back">←</button>
-    </div>
-    <p class="hint" id="hint" role="status"></p>
-    <button class="action" id="enter">ВОЙТИ</button>
-    </section>
-    <section id="downloads" class="hidden">
+    <p class="sub">Выберите нужный файл для скачивания</p>
+    <section id="downloads">
     <div class="items">
     <div class="item"><b>Android TV / приставка / телефон</b><p>Скачайте установочный файл Televizo (APK). После скачивания откройте его и подтвердите установку.</p><button class="action" data-file="dTelevizo.apk">СКАЧАТЬ APK</button></div>
     <div class="item"><b>Настройки Nur-TV</b><p>Резервная копия настроек Televizo</p><button class="action" data-file="zutelevizo.backup">СКАЧАТЬ КОПИЮ</button></div>
@@ -203,28 +191,16 @@ body{display:block;padding:28px}
   </aside>
 </main>
 <script>
-const API_BASE = "https://nur-tv-downloader.sverdlovivan87.workers.dev";
-let code = "";
-const dots = document.getElementById("dots"), hint = document.getElementById("hint");
-function draw(){dots.textContent = code.padEnd(4,"○").split("").join(" ");}
-document.querySelectorAll("[data-n]").forEach(b=>b.addEventListener("click",()=>{if(code.length<4){code+=b.dataset.n;draw();}}));
-document.getElementById("clear").onclick=()=>{code="";hint.textContent="";draw();};
-document.getElementById("back").onclick=()=>{code=code.slice(0,-1);draw();};
-document.getElementById("enter").onclick=async()=>{
- if(code.length!==4){hint.textContent="Введите 4 цифры";return;}
- hint.textContent="Проверка…";
- try{
-  const r=await fetch(API_BASE+"/api/login",{method:"POST",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify({code})});
-  const data=await r.json();
-  if(!r.ok)throw new Error(data.error||"Неверный код");
-  sessionStorage.setItem("nur_token",data.token);
-  document.getElementById("gate").classList.add("hidden");
-  document.getElementById("downloads").classList.remove("hidden");
- }catch(e){hint.textContent=e.message;code="";draw();}
+const FILES = {
+  "dTelevizo.apk": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/dTelevizo.apk",
+  "zutelevizo.backup": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/zutelevizo.backup",
+  "playlist.m3u": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/playlist.m3u"
 };
-document.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>{
- const token=sessionStorage.getItem("nur_token");
- location.href=API_BASE+"/api/file?name="+encodeURIComponent(b.dataset.file)+"&token="+encodeURIComponent(token);
+document.querySelectorAll("[data-file]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const url=FILES[button.dataset.file];
+  if(url) location.href=url;
+ });
 });
 document.getElementById("showLinks").onclick=()=>document.getElementById("links").classList.toggle("hidden");
 
