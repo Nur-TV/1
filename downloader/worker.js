@@ -34,32 +34,43 @@ export default {
       .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
     return json({token:payload+"."+await sign(payload,env.TOKEN_SECRET)});
   }
-  if (u.pathname === "/api/file" && request.method === "GET") {
+  if (u.pathname === "/api/file" && (request.method === "GET" || request.method === "HEAD")) {
     if (!await valid(u.searchParams.get("token")||"",env)) return json({error:"Сеанс истёк. Введите код снова."},401);
     const name = u.searchParams.get("name");
     const allowed = new Set(["dTelevizo.apk","zutelevizo.backup","playlist.m3u"]);
     if (!allowed.has(name)) return json({error:"Файл не найден"},404);
+
+    // Ask Yandex for a temporary source URL, but never redirect the user's browser there.
     const publicKey = env.YANDEX_PUBLIC_LINK;
     const api = "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key="+encodeURIComponent(publicKey)+"&path="+encodeURIComponent("/"+name);
     const y = await fetch(api);
     if (!y.ok) return json({error:"Не удалось получить файл из хранилища"},502);
     const info = await y.json();
-    // Proxy the file through this Worker instead of redirecting the browser to Yandex.
-    // Forward Range so Android DownloadManager can resume large downloads.
+
+    // Proxy the response through this Worker. Preserve byte ranges for mobile
+    // browsers and Android Download Manager, which may request partial content.
     const range = request.headers.get("Range");
-    const file = await fetch(info.href, { headers: range ? { Range: range } : {} });
+    const upstreamHeaders = range ? {Range:range} : {};
+    const file = await fetch(info.href, {
+      method: request.method,
+      headers: upstreamHeaders
+    });
     if (!file.ok && file.status !== 206) {
-      return json({error:"Яндекс Диск не смог передать файл", status:file.status},502);
+      return json({error:"Хранилище не смогло передать файл",status:file.status},502);
     }
+
     const headers = new Headers(cors);
     headers.set("Content-Type", file.headers.get("Content-Type") || "application/octet-stream");
     headers.set("Content-Disposition", 'attachment; filename="'+name+'"');
-    headers.set("Cache-Control", "no-store");
-    for (const h of ["Content-Length","Content-Range","Accept-Ranges"]) {
+    headers.set("Cache-Control", "no-store, no-transform");
+    headers.set("Accept-Ranges", file.headers.get("Accept-Ranges") || "bytes");
+    headers.set("Access-Control-Expose-Headers", "Content-Disposition, Content-Length, Content-Range, Accept-Ranges");
+    for (const h of ["Content-Length","Content-Range"]) {
       const v = file.headers.get(h);
       if (v) headers.set(h, v);
     }
-    return new Response(file.body, {status:file.status, headers});
+    // HEAD is used by some mobile download managers to inspect the file first.
+    return new Response(request.method === "HEAD" ? null : file.body, {status:file.status, headers});
   }
   return json({error:"Not found"},404);
  }
