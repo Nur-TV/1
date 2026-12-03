@@ -20,10 +20,11 @@ permissions:
 
 concurrency:
   group: nur-tv-main-playlist-update
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   update-playlist:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 180
 
