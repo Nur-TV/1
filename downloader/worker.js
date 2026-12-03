@@ -28,8 +28,8 @@ async function sign(payload, secret) {
   const data = new TextEncoder().encode(payload);
   const sig = await crypto.subtle.sign("HMAC", key, data);
   return btoa(String.fromCharCode(...new Uint8Array(sig)))
-    .replace(/\\+/g, "-")
-    .replace(/\\//g, "_")
+    .replaceAll("+", "-")
+    .replaceAll("/", "_")
     .replace(/=+$/, "");
 }
 
@@ -69,8 +69,8 @@ export default {
         const payload = btoa(JSON.stringify({
           exp: Math.floor(Date.now() / 1000) + 3600
         }))
-          .replace(/\\+/g, "-")
-          .replace(/\\//g, "_")
+          .replaceAll("+", "-")
+          .replaceAll("/", "_")
           .replace(/=+$/, "");
 
         return json({
