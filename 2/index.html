@@ -47,5 +47,48 @@ h1{font-size:30px;margin:12px 0 5px}
   </section>
   <div class="foot">Открытая страница загрузок Nur-TV · Прямые ссылки GitHub</div>
 </main>
+
+<script>
+(() => {
+  const buttons = Array.from(document.querySelectorAll("a.download"));
+  if (!buttons.length) return;
+
+  buttons.forEach((button, index) => {
+    button.setAttribute("tabindex", "0");
+    button.addEventListener("focus", () => {
+      button.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const key = event.key;
+    const directions = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"];
+    if (directions.includes(key)) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const current = buttons.indexOf(document.activeElement);
+      let next;
+      if (current === -1) {
+        next = (key === "ArrowUp" || key === "ArrowLeft") ? buttons.length - 1 : 0;
+      } else if (key === "ArrowUp" || key === "ArrowLeft") {
+        next = Math.max(0, current - 1);
+      } else {
+        next = Math.min(buttons.length - 1, current + 1);
+      }
+      buttons[next].focus();
+      return;
+    }
+
+    if (key === " " && buttons.includes(document.activeElement)) {
+      event.preventDefault();
+      document.activeElement.click();
+    }
+  }, true);
+
+  buttons[0].focus({ preventScroll: true });
+})();
+</script>
+
 </body>
 </html>
