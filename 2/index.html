@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Nur-TV — Загрузки</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#f7f8fc;background:#090d18}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px;background:radial-gradient(ellipse at top,#172b4b 0,#090d18 65%);display:grid;place-items:center}
+main{width:min(100%,620px);padding:28px;border:1px solid #293750;border-radius:22px;background:#101827;box-shadow:0 22px 70px #0008}
+.logo{font-size:13px;letter-spacing:5px;color:#9bb7df;font-weight:700}
+h1{font-size:30px;margin:12px 0 5px}
+.sub{color:#aab6c9;margin:0 0 22px;font-size:15px}
+.items{display:grid;gap:10px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1px solid #344761;border-radius:13px;background:#142137;min-width:0}
+.name{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.meta{font-size:12px;color:#9eacc1;margin-top:5px}
+button{flex:0 0 auto;min-width:112px;height:44px;padding:0 14px;border:0;border-radius:10px;background:#1765b7;color:#fff;font-size:13px;font-weight:800;cursor:pointer}
+button:focus,button:focus-visible{outline:none;background:#16c75a;box-shadow:0 0 0 2px #8cf5b0}
+button:active{background:#0e9f45}
+.status{min-height:22px;margin:14px 0 0;color:#ffbd87;font-size:13px;text-align:center}
+.foot{margin-top:18px;padding-top:14px;border-top:1px solid #293750;color:#9eacc1;font-size:12px;line-height:1.5}
+@media(max-width:480px){body{padding:12px}main{padding:18px;border-radius:17px}h1{font-size:25px}.item{padding:11px;gap:8px}.name{font-size:14px}button{min-width:94px;height:42px;padding:0 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">NUR-TV</div>
+  <h1>Загрузка файлов</h1>
+  <p class="sub">Выберите нужное приложение или файл</p>
+  <section class="items" id="items">
+    <div class="item"><div><div class="name">AFTV Launcher</div><div class="meta">APK · Android TV</div></div><button data-file="AFTvHome.apk">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">AFileManager+</div><div class="meta">APK · Android TV</div></div><button data-file="AFileManager+.apk">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">AmneziaWG</div><div class="meta">APK · Android</div></div><button data-file="AmneziaWG.apk">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">КиноТренд</div><div class="meta">APK · Android TV</div></div><button data-file="KinoTrend.apk">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">Zona</div><div class="meta">APK · Android TV</div></div><button data-file="ZonaFree.apk">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">Televizo</div><div class="meta">APK · Android TV / Android</div></div><button data-file="dTelevizo.apk">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">TorrServe</div><div class="meta">APK · Android TV</div></div><button data-file="nTorrServe.apk">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">Lean Keyboard</div><div class="meta">APK · Android TV</div></div><button data-file="nzzLeanKeyboard.apk">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">RuStore для Android TV</div><div class="meta">APK · Android TV</div></div><button data-file="nzzRuStoreATV.apk">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">YouTube для ТВ</div><div class="meta">APK · Android TV</div></div><button data-file="tyoutube.tv.apk">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">AIDA64</div><div class="meta">APK · Android</div></div><button data-file="zAIDA64.apk">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">APKPure</div><div class="meta">APK · Android</div></div><button data-file="zAPKPure_v3.20.6403_apkpure.com.apk">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">Экспорт AmneziaWG</div><div class="meta">ZIP · Конфигурация</div></div><button data-file="zuamneziawg-export.zip">СКАЧАТЬ</button></div>
+    <div class="item"><div><div class="name">Резервная копия Televizo</div><div class="meta">BACKUP · Настройки</div></div><button data-file="zutelevizo.backup">СКАЧАТЬ</button></div>
+  </section>
+  <p class="status" id="status" aria-live="polite"></p>
+  <div class="foot">Открытая страница загрузок Nur-TV</div>
+</main>
+<script>
+/* После публикации Worker вставьте сюда его адрес workers.dev без завершающего /. */
+const WORKER_URL = "PASTE_WORKER_URL_HERE";
+const statusEl = document.getElementById("status");
+document.querySelectorAll("[data-file]").forEach(button => {
+  button.addEventListener("click", () => {
+    const base = WORKER_URL.trim().replace(/\/$/, "");
+    if (!base || base.includes("PASTE_WORKER_URL_HERE")) {
+      statusEl.textContent = "Загрузки пока не подключены: ожидается публикация Worker.";
+      return;
+    }
+    const file = button.dataset.file;
+    statusEl.textContent = "Подготовка загрузки…";
+    const a = document.createElement("a");
+    a.href = base + "/download/" + encodeURIComponent(file);
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    statusEl.textContent = "";
+  });
+});
+</script>
+</body>
+</html>
