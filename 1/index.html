@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Nur-TV</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#f7f8fc;background:#090d18}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at top,#172b4b 0,#090d18 65%)}
+main{width:min(100%,560px);padding:30px;border:1px solid #293750;border-radius:24px;background:#101827;box-shadow:0 22px 70px #0008}
+.logo{font-size:14px;letter-spacing:5px;color:#9bb7df;font-weight:700}.mark{font-size:38px;font-weight:800;margin:12px 0 6px}.sub{color:#aab6c9;margin:0 0 26px;font-size:17px}
+h2{font-size:20px;margin:0 0 12px}.dots{height:54px;border:1px solid #344761;border-radius:12px;display:flex;align-items:center;justify-content:center;letter-spacing:14px;font-size:27px;margin-bottom:16px;background:#0a1220}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad button,.action{height:62px;border:1px solid #344761;border-radius:12px;background:#1a2940;color:white;font-size:25px;font-weight:700;cursor:pointer}.pad button:focus,.action:focus{outline:3px solid #75b4ff;outline-offset:2px}
+button:focus{outline:3px solid #75b4ff;outline-offset:3px;scroll-margin:24px}.pad button:active,.action:active{background:#294a70}.pad .small{font-size:16px}.hint{min-height:24px;color:#ffbd87;margin:12px 0 0;text-align:center}
+.hidden{display:none}.items{display:grid;gap:12px;margin-top:18px}.item{padding:16px;border:1px solid #344761;border-radius:14px;background:#142137}.item b{display:block;font-size:18px;margin-bottom:5px}.item p{margin:0 0 12px;color:#aab6c9;line-height:1.45}.action{height:48px;width:100%;font-size:16px;background:#1765b7;border:0}.note{margin-top:20px;padding-top:16px;border-top:1px solid #293750;color:#9eacc1;font-size:14px;line-height:1.5}
+@media(max-width:420px){main{padding:22px}.mark{font-size:32px}.pad button{height:58px}}
+
+.info-panel{margin-top:18px;padding:18px;border:1px solid #344761;border-radius:16px;background:linear-gradient(145deg,#172943,#111d30)}
+.info-block+.info-block{margin-top:17px;padding-top:16px;border-top:1px solid #344761}
+.info-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;margin:0 0 8px;color:#f7f8fc}
+.info-block p{margin:0;color:#b8c5d8;font-size:14px;line-height:1.6}
+.info-block p+p{margin-top:8px}
+.review{padding:13px;margin-top:10px;border-radius:12px;background:#1c3550;color:#e5f1ff;font-size:14px;line-height:1.5}
+
+/* Wide screens: downloads on the left, help panel always visible on the right. */
+@media(min-width:761px){
+ body{padding:28px}
+ main{width:min(100%,1120px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);column-gap:26px;row-gap:0;align-content:center}
+ main>.logo{grid-column:1;grid-row:1}
+ main>.mark{grid-column:1;grid-row:2}
+ main>.sub{grid-column:1;grid-row:3}
+ main>#gate,main>#downloads{grid-column:1;grid-row:4}
+ main>.info-panel{grid-column:2;grid-row:1 / span 4;margin-top:0;align-self:stretch}
+ main>.note{grid-column:1 / -1;grid-row:5}
+}
+@media(max-width:760px){
+ body{display:block;padding:14px}
+ main{width:min(100%,560px);margin:0 auto}
+ .info-panel{margin-top:18px}
+}
+
+/* Independent side cards keep the downloader panel compact and unchanged. */
+body{display:block;padding:28px}
+.page-layout{width:min(100%,1160px);margin:0 auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;display:grid;grid-template-columns:minmax(220px,270px) minmax(0,560px) minmax(220px,270px);gap:20px;align-items:center}
+.center-panel{width:100%;min-width:0;padding:30px;border:1px solid #293750;border-radius:24px;background:#101827;box-shadow:0 22px 70px #0008}
+.side-column{display:grid;gap:16px;align-content:center;min-width:0}
+.info-card{padding:18px;border:1px solid #344761;border-radius:16px;background:linear-gradient(145deg,#172943,#111d30);box-shadow:0 12px 32px #0003}
+.info-card h2{font-size:17px;line-height:1.35;margin:0 0 10px;color:#f7f8fc}
+.info-card p{margin:0;color:#b8c5d8;font-size:14px;line-height:1.55}
+.info-card p+p{margin-top:9px}
+.thank-card{text-align:center;background:linear-gradient(145deg,#1b3550,#14243a)}
+.thank-card p{color:#e5f1ff}
+@media(max-width:1080px){
+ .page-layout{grid-template-columns:minmax(0,560px);justify-content:center;gap:16px}
+ .center-panel{grid-row:1}
+ .left-column{grid-row:2}
+ .right-column{grid-row:3}
+ .side-column{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+}
+@media(max-width:600px){
+ body{padding:14px}
+ .center-panel{padding:22px}
+ .side-column{grid-template-columns:1fr;gap:12px}
+ .info-card{padding:16px}
+ .info-card p{font-size:14px}
+}
+
+/* Three balanced columns: two cards left, the downloader in the center, three cards right. */
+.page-layout{width:min(100%,1200px);margin:0 auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.center-panel{width:100%;min-width:0;align-self:stretch;padding:24px;border:1px solid #293750;border-radius:24px;background:#101827;box-shadow:0 22px 70px #0008}
+.side-column{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;align-content:stretch;align-self:stretch;height:100%;min-width:0}
+.right-column{grid-template-rows:repeat(3,minmax(0,1fr))}
+.side-column .info-card{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:17px}
+.info-card h2{font-size:17px;line-height:1.35;margin:0 0 10px;color:#f7f8fc}
+.info-card p{margin:0;color:#b8c5d8;font-size:14px;line-height:1.5}
+.info-card p+p{margin-top:8px}
+.thank-card{text-align:center;background:linear-gradient(145deg,#1b3550,#14243a)}
+.thank-card p{color:#e5f1ff}
+.device-note{display:flex;align-items:center;justify-content:center;padding:13px 16px;border:1px solid #344761;border-radius:14px;background:linear-gradient(145deg,#172943,#111d30);color:#b8c5d8;text-align:center;font-size:13px;line-height:1.45}
+.device-note strong{color:#f7f8fc}
+#gate .mark{display:block}
+#gate .sub{display:block}
+#gate h2{display:block}
+@media(max-width:1080px){
+ .page-layout{width:min(100%,560px);grid-template-columns:minmax(0,1fr);justify-content:center;gap:14px}
+ .center-panel{grid-row:1}
+ .left-column{grid-row:2}
+ .right-column{grid-row:3}
+ .side-column,.right-column{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;align-items:stretch}
+ .right-column .device-note{grid-column:1 / -1}
+ .side-column .info-card{height:auto;min-height:100%}
+}
+@media(max-width:760px){
+ body{display:block;padding:14px}
+ .page-layout{display:flex;flex-direction:column;width:min(100%,560px);gap:12px}
+ .center-panel{order:0;width:100%;padding:22px}
+ .left-column{order:1}
+ .right-column{order:2}
+ .side-column,.right-column{display:grid;grid-template-columns:1fr;grid-template-rows:none;height:auto;gap:12px}
+ .right-column .device-note{grid-column:auto}
+ .side-column .info-card{height:auto;min-height:0;padding:16px}
+ .info-card p{font-size:14px}
+}
+
+/* TV focus: solid bright-green fill, with absolutely no frame or outline. */
+.center-panel button{
+ transition:background-color .14s ease,filter .14s ease;
+}
+.center-panel button:focus,
+.center-panel button:focus-visible,
+.center-panel .action:hover,
+.center-panel .action:focus,
+.center-panel .action:focus-visible,
+.center-panel .copy-link:focus,
+.center-panel .copy-link:focus-visible{
+ outline:none!important;
+ outline-offset:0!important;
+ border:0!important;
+ box-shadow:none!important;
+ background:#16c75a!important;
+ color:#ffffff!important;
+ filter:brightness(1.12);
+}
+.center-panel button:active,
+.center-panel .action:active{
+ outline:none!important;
+ border:0!important;
+ box-shadow:none!important;
+ background:#0e9f45!important;
+ color:#ffffff!important;
+}
+
+
+/* Compact copy-link controls inside the Playlist / EPG links panel. */
+#links .copy-row{display:flex;align-items:center;justify-content:space-between;gap:12px}#links .copy-info{min-width:0;flex:1}#links .copy-info b{display:block;font-size:18px;margin:0 0 5px}#links .copy-info p{margin:0 0 0;color:#aab6c9;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#links .copy-row+.copy-row{margin-top:12px;padding-top:12px;border-top:1px solid #344761}
+#links .copy-row b{display:block;font-size:18px;margin:0;flex:1}
+.center-panel .copy-link{flex:0 0 auto;min-height:30px;height:30px;padding:0 11px;border:1px solid #4b83bb;border-radius:8px;background:#1765b7;color:#fff;font-size:11px;font-weight:700;letter-spacing:.15px;cursor:pointer;transition:background-color .14s ease,filter .14s ease,border-color .14s ease}
+.center-panel .copy-link:hover,.center-panel .copy-link:focus,.center-panel .copy-link:focus-visible,.center-panel .copy-link.copied{background:#16c75a!important;border-color:#7af0a5!important;color:#fff!important;filter:brightness(1.08);outline:none!important;box-shadow:0 0 0 2px #16c75a44!important}
+@media(max-width:420px){#links .copy-row{gap:8px}.center-panel .copy-link{padding:0 8px;font-size:10px}}
+
+</style>
+</head>
+<body>
+<main class="page-layout">
+  <aside class="side-column left-column">
+    <section class="info-card">
+      <h2>💬 Нужна помощь? Мы на связи!</h2>
+      <p>Если возникнут вопросы или сложности с настройкой, сначала посмотрите нашу видеоинструкцию — в ней разобраны самые частые ситуации и способы их решения.</p>
+      <p>Если после просмотра вопросы останутся, напишите нам в чат Авито. По возможности приложите скриншот или короткое видео проблемы: так мы сможем гораздо быстрее разобраться и помочь.</p>
+      <p>Написать нам обычно эффективнее, чем позвонить: по фото или видео мы сразу увидим, что происходит на экране, и сможем подсказать конкретное решение.</p>
+    </section>
+    <section class="info-card">
+      <h2>📺 Если какой-то канал не работает</h2>
+      <p>В таком большом плейлисте могут встречаться неработающие потоки. Для каналов предусмотрены дублирующие ссылки: если один поток не запускается, попробуйте его дубликат.</p>
+      <p>Как быстро находить рабочие дубликаты, показано в видеоинструкции, которую мы отправили вам в чате Авито.</p>
+    </section>
+  </aside>
+  <div class="center-panel">
+    <div class="logo">NUR-TV</div>
+    <div class="mark">Загрузка</div>
+    <p class="sub">Выберите нужный файл для скачивания</p>
+    <section id="downloads">
+    <div class="items">
+    <div class="item"><b>Android TV / приставка / телефон</b><p>Скачайте установочный файл Televizo (APK). После скачивания откройте его и подтвердите установку.</p><button class="action" data-file="dTelevizo.apk">СКАЧАТЬ APK</button></div>
+    <div class="item"><b>Настройки Nur-TV</b><p>Резервная копия настроек Televizo</p><button class="action" data-file="zutelevizo.backup">СКАЧАТЬ КОПИЮ</button></div>
+    <div class="item"><b>Плейлист Nur-TV</b><p>Если вы используете другой IPTV-плеер и не можете добавить плейлист по ссылке или в приложении нет такой возможности, скачайте плейлист файлом и импортируйте его в плеер.</p><button class="action" data-file="playlist.m3u">СКАЧАТЬ ПЛЕЙЛИСТ (.M3U)</button></div>
+    <div class="item"><b>Samsung / LG</b><p>Android APK на этих телевизорах не устанавливается. Используйте IPTV-приложение для Tizen или webOS и добавьте плейлист по ссылке.</p><button class="action" id="showLinks">ПОКАЗАТЬ ССЫЛКИ</button></div>
+    </div>
+    <div id="links" class="item hidden">
+      <div class="copy-row"><div class="copy-info"><b>Плейлист</b><p>https://nur-tv.github.io/1/playlist.m3u</p></div><button class="copy-link" data-copy="https://nur-tv.github.io/1/playlist.m3u" title="Скопировать ссылку на плейлист">СКОПИРОВАТЬ ССЫЛКУ</button></div>
+      <div class="copy-row"><div class="copy-info"><b>EPG</b><p>https://nur-tv.github.io/1/epg.xml.gz</p></div><button class="copy-link" data-copy="https://nur-tv.github.io/1/epg.xml.gz" title="Скопировать ссылку на EPG">СКОПИРОВАТЬ ССЫЛКУ</button></div>
+    </div>
+    </section>
+    
+    
+    
+  </div>
+  <aside class="side-column right-column">
+    <section class="info-card">
+      <h2>❤️ Поддержите нашу работу</h2>
+      <p>Будем очень благодарны, если вы оцените нашу работу и оставите положительный отзыв на Авито. Ваша обратная связь помогает нам развиваться и делать сервис ещё лучше.</p>
+    </section>
+    <section class="info-card thank-card">
+      <p>Спасибо, что выбрали Nur-TV! Желаем приятного просмотра, отличного настроения и побольше интересных передач и фильмов 😊</p>
+    </section>
+    <section class="device-note"><strong>Важно:</strong> Для Android используйте APK. Samsung и LG не поддерживают установку Android-приложений.</section>
+  </aside>
+</main>
+<script>
+const FILES = {
+  "dTelevizo.apk": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/dTelevizo.apk",
+  "zutelevizo.backup": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/zutelevizo.backup",
+  "playlist.m3u": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/playlist.m3u"
+};
+document.querySelectorAll("[data-file]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const url=FILES[button.dataset.file];
+  if(url) location.href=url;
+ });
+});
+document.getElementById("showLinks").onclick=()=>document.getElementById("links").classList.toggle("hidden");
+
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+ const url=button.dataset.copy;
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(url);
+  }else{
+   const field=document.createElement("textarea");
+   field.value=url;field.style.position="fixed";field.style.opacity="0";
+   document.body.appendChild(field);field.select();
+   const copied=document.execCommand("copy");field.remove();
+   if(!copied)throw new Error("Не удалось скопировать ссылку");
+  }
+  button.classList.add("copied");
+  button.textContent="СКОПИРОВАНО";
+  setTimeout(()=>{button.classList.remove("copied");button.textContent="СКОПИРОВАТЬ ССЫЛКУ";},1600);
+ }catch(e){
+  button.textContent="ОШИБКА";
+  setTimeout(()=>button.textContent="СКОПИРОВАТЬ ССЫЛКУ",1600);
+ }
+}));
+
+// Force a real filled focus state for Android TV / WebView remotes.
+const focusPanel=document.querySelector(".center-panel");
+function paintRemoteFocus(button){
+ if(!button || !button.matches("button"))return;
+ for(const [prop,value] of Object.entries({
+  "background-color":"#16c75a",
+  "color":"#ffffff",
+  "border-color":"transparent",
+  "outline":"none",
+  "box-shadow":"none",
+  "filter":"none",
+  "appearance":"none"
+ })) button.style.setProperty(prop,value,"important");
+}
+function clearRemoteFocus(button){
+ if(!button || !button.matches("button"))return;
+ for(const prop of ["background-color","color","border-color","outline","box-shadow","filter","appearance"]) button.style.removeProperty(prop);
+}
+focusPanel.addEventListener("focusin",e=>paintRemoteFocus(e.target));
+focusPanel.addEventListener("focusout",e=>clearRemoteFocus(e.target));
+
+// TV remote: navigate between controls; at the edge, let the page scroll.
+document.addEventListener("keydown",e=>{
+ const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
+ if(!arrows.includes(e.key))return;
+ const panel=document.querySelector(".center-panel");
+ const active=document.activeElement;
+ const activeIsPanelButton=active && active.matches(".center-panel button");
+ if(!activeIsPanelButton && active!==document.body && !panel.contains(active))return;
+ const buttons=[...panel.querySelectorAll("button:not(:disabled)")].filter(b=>{
+  return b.getClientRects().length && !b.closest(".hidden");
+ });
+ if(!buttons.length)return;
+ const current=buttons.indexOf(active);
+ if(current<0){
+  e.preventDefault();
+  buttons[0].focus();
+  return;
+ }
+ const from=buttons[current].getBoundingClientRect();
+ const cx=from.left+from.width/2, cy=from.top+from.height/2;
+ let target=null, bestScore=Infinity;
+ for(const button of buttons){
+  if(button===buttons[current])continue;
+  const rect=button.getBoundingClientRect();
+  const dx=rect.left+rect.width/2-cx;
+  const dy=rect.top+rect.height/2-cy;
+  const primary=e.key==="ArrowRight"?dx:e.key==="ArrowLeft"?-dx:e.key==="ArrowDown"?dy:-dy;
+  if(primary<=1)continue;
+  const secondary=(e.key==="ArrowLeft"||e.key==="ArrowRight")?Math.abs(dy):Math.abs(dx);
+  const score=primary+secondary*2.5;
+  if(score<bestScore){bestScore=score;target=button;}
+ }
+ if(target){
+  e.preventDefault();
+  target.focus(); // Keep the focused control visible while navigating.
+ }
+ // No control in this direction: do not cancel the key, so the page scrolls naturally.
+},{capture:true});
+</script>
+</body>
+</html>
