@@ -125,6 +125,15 @@ body{display:block;padding:28px}
  filter:brightness(1.08);
 }
 
+
+/* Compact copy-link controls inside the Playlist / EPG links panel. */
+#links .copy-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#links .copy-row+.copy-row{margin-top:12px;padding-top:12px;border-top:1px solid #344761}
+#links .copy-row b{display:block;font-size:18px;margin:0;flex:1}
+.center-panel .copy-link{flex:0 0 auto;min-height:30px;height:30px;padding:0 11px;border:1px solid #4b83bb;border-radius:8px;background:#1765b7;color:#fff;font-size:11px;font-weight:700;letter-spacing:.15px;cursor:pointer;transition:background-color .14s ease,filter .14s ease,border-color .14s ease}
+.center-panel .copy-link:hover,.center-panel .copy-link:focus,.center-panel .copy-link:focus-visible,.center-panel .copy-link.copied{background:#16c75a!important;border-color:#7af0a5!important;color:#fff!important;filter:brightness(1.08);outline:none!important;box-shadow:0 0 0 2px #16c75a44!important}
+@media(max-width:420px){#links .copy-row{gap:8px}.center-panel .copy-link{padding:0 8px;font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -165,7 +174,10 @@ body{display:block;padding:28px}
     <div class="item"><b>Плейлист Nur-TV</b><p>Если вы используете другой IPTV-плеер и не можете добавить плейлист по ссылке или в приложении нет такой возможности, скачайте плейлист файлом и импортируйте его в плеер.</p><button class="action" data-file="playlist.m3u">СКАЧАТЬ ПЛЕЙЛИСТ (.M3U)</button></div>
     <div class="item"><b>Samsung / LG</b><p>Android APK на этих телевизорах не устанавливается. Используйте IPTV-приложение для Tizen или webOS и добавьте плейлист по ссылке.</p><button class="action" id="showLinks">ПОКАЗАТЬ ССЫЛКИ</button></div>
     </div>
-    <div id="links" class="item hidden"><b>Плейлист</b><p>https://nur-tv.github.io/1/playlist.m3u</p><b>EPG</b><p>https://nur-tv.github.io/1/epg.xml.gz</p></div>
+    <div id="links" class="item hidden">
+      <div class="copy-row"><b>Плейлист</b><button class="copy-link" data-copy="https://nur-tv.github.io/1/playlist.m3u" title="Скопировать ссылку на плейлист">СКОПИРОВАТЬ ССЫЛКУ</button></div>
+      <div class="copy-row"><b>EPG</b><button class="copy-link" data-copy="https://nur-tv.github.io/1/epg.xml.gz" title="Скопировать ссылку на EPG">СКОПИРОВАТЬ ССЫЛКУ</button></div>
+    </div>
     </section>
     
     
@@ -207,6 +219,28 @@ document.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>{
  location.href=API_BASE+"/api/file?name="+encodeURIComponent(b.dataset.file)+"&token="+encodeURIComponent(token);
 });
 document.getElementById("showLinks").onclick=()=>document.getElementById("links").classList.toggle("hidden");
+
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+ const url=button.dataset.copy;
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(url);
+  }else{
+   const field=document.createElement("textarea");
+   field.value=url;field.style.position="fixed";field.style.opacity="0";
+   document.body.appendChild(field);field.select();
+   const copied=document.execCommand("copy");field.remove();
+   if(!copied)throw new Error("Не удалось скопировать ссылку");
+  }
+  button.classList.add("copied");
+  button.textContent="СКОПИРОВАНО";
+  setTimeout(()=>{button.classList.remove("copied");button.textContent="СКОПИРОВАТЬ ССЫЛКУ";},1600);
+ }catch(e){
+  button.textContent="ОШИБКА";
+  setTimeout(()=>button.textContent="СКОПИРОВАТЬ ССЫЛКУ",1600);
+ }
+}));
+
 // TV remote: navigate between controls; at the edge, let the page scroll.
 document.addEventListener("keydown",e=>{
  const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
