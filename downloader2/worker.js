@@ -28,8 +28,8 @@ function corsHeaders(origin) {
   };
 }
 
-function json(data, status, origin) {
-  return new Response(JSON.stringify(data), {
+function json(data, status, origin, method = "GET") {
+  return new Response(method === "HEAD" ? null : JSON.stringify(data), {
     status,
     headers: { "Content-Type": "application/json; charset=utf-8", ...corsHeaders(origin) }
   });
@@ -45,29 +45,29 @@ export default {
     }
 
     if (url.pathname === "/api/files" && (request.method === "GET" || request.method === "HEAD")) {
-      return json(FILES, 200, origin);
+      return json(FILES, 200, origin, request.method);
     }
 
     if (!["GET", "HEAD"].includes(request.method)) {
-      return json({ error: "Method not allowed" }, 405, origin);
+      return json({ error: "Method not allowed" }, 405, origin, request.method);
     }
 
     if (!url.pathname.startsWith("/download/")) {
-      return json({ error: "Not found" }, 404, origin);
+      return json({ error: "Not found" }, 404, origin, request.method);
     }
 
     let filename;
     try {
       filename = decodeURIComponent(url.pathname.slice("/download/".length));
     } catch {
-      return json({ error: "Invalid filename" }, 400, origin);
+      return json({ error: "Invalid filename" }, 400, origin, request.method);
     }
 
     if (!FILES.some(file => file.name === filename)) {
-      return json({ error: "File not found" }, 404, origin);
+      return json({ error: "File not found" }, 404, origin, request.method);
     }
     if (!env.GITHUB_TOKEN) {
-      return json({ error: "Downloader is not configured" }, 503, origin);
+      return json({ error: "Downloader is not configured" }, 503, origin, request.method);
     }
 
     const upstreamUrl = API_ROOT + encodeURIComponent(filename);
@@ -84,12 +84,12 @@ export default {
     try {
       upstream = await fetch(upstreamUrl, { method: request.method, headers, redirect: "follow" });
     } catch {
-      return json({ error: "Could not reach file storage" }, 502, origin);
+      return json({ error: "Could not reach file storage" }, 502, origin, request.method);
     }
 
     if (!upstream.ok) {
       const status = upstream.status === 404 ? 404 : 502;
-      return json({ error: status === 404 ? "File not found in storage" : "File storage error" }, status, origin);
+      return json({ error: status === 404 ? "File not found in storage" : "File storage error" }, status, origin, request.method);
     }
 
     const responseHeaders = new Headers({
