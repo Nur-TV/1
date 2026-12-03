@@ -1,5 +1,6 @@
-// Public API for the Nur-TV Downloader. Authentication is handled by a short-lived
-// signed token; the API does not use cookies, so wildcard CORS is appropriate.
+// Public API for the Nur-TV Downloader.
+// PIN login and short-lived signed tokens remain in this Worker.
+// Binary files are delivered directly by GitHub Releases (no Yandex proxying).
 const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
@@ -45,6 +46,12 @@ async function valid(token, env) {
   }
 }
 
+const FILES = Object.freeze({
+  "dTelevizo.apk": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/dTelevizo.apk",
+  "zutelevizo.backup": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/zutelevizo.backup",
+  "playlist.m3u": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/playlist.m3u"
+});
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
@@ -84,65 +91,24 @@ export default {
           return json({ error: "Сеанс истёк. Введите код снова." }, 401);
         }
 
-        const name = u.searchParams.get("name");
-        const allowed = new Set([
-          "dTelevizo.apk",
-          "zutelevizo.backup",
-          "playlist.m3u"
-        ]);
-        if (!allowed.has(name)) return json({ error: "Файл не найден" }, 404);
+        const name = u.searchParams.get("name") || "";
+        const target = FILES[name];
+        if (!target) return json({ error: "Файл не найден" }, 404);
 
-        // Obtain a temporary Yandex URL, but stream the file through this Worker.
-        const publicKey = env.YANDEX_PUBLIC_LINK;
-        const api =
-          "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=" +
-          encodeURIComponent(publicKey) + "&path=" + encodeURIComponent("/" + name);
-
-        const y = await fetch(api);
-        if (!y.ok) {
-          return json({ error: "Не удалось получить файл из хранилища" }, 502);
-        }
-
-        const info = await y.json();
-        const range = request.headers.get("Range");
-        const upstreamHeaders = range ? { Range: range } : {};
-        const file = await fetch(info.href, {
-          method: request.method,
-          headers: upstreamHeaders
-        });
-
-        if (!file.ok && file.status !== 206) {
-          return json({
-            error: "Хранилище не смогло передать файл",
-            status: file.status
-          }, 502);
-        }
-
-        const headers = new Headers(cors);
-        headers.set("Content-Type",
-          file.headers.get("Content-Type") || "application/octet-stream");
-        headers.set("Content-Disposition",
-          'attachment; filename="' + name + '"');
-        headers.set("Cache-Control", "no-store, no-transform");
-        headers.set("Accept-Ranges",
-          file.headers.get("Accept-Ranges") || "bytes");
-
-        for (const h of ["Content-Length", "Content-Range"]) {
-          const value = file.headers.get(h);
-          if (value) headers.set(h, value);
-        }
-
-        // Preserve streaming and byte-range responses for mobile download managers.
-        return new Response(request.method === "HEAD" ? null : file.body, {
-          status: file.status,
-          headers
+        // Redirect only after authorization. The token is never forwarded to GitHub.
+        return new Response(null, {
+          status: 302,
+          headers: {
+            ...cors,
+            "Location": target,
+            "Cache-Control": "no-store",
+            "Content-Disposition": 'attachment; filename="' + name + '"'
+          }
         });
       }
 
       return json({ error: "Not found" }, 404);
     } catch (error) {
-      // Keep CORS headers even for unexpected Worker errors so browsers can
-      // display the actual API error instead of the opaque "Failed to fetch".
       return json({
         error: "Внутренняя ошибка Downloader",
         detail: String(error && error.message ? error.message : error)
