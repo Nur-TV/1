@@ -1,13 +1,13 @@
 name: Update lightweight EPG
+# Runs at 09:00 and 21:00 local time (UTC+3), six hours after playlist refresh.
 
 on:
   push:
     paths:
-      - 'playlist.m3u'
       - '.github/workflows/update-epg.yml'
   workflow_dispatch:
   schedule:
-    - cron: "30 4,16 * * *"
+    - cron: "0 6,18 * * *"
 
 permissions:
   contents: write
