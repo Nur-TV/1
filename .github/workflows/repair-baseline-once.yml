@@ -1,0 +1,38 @@
+name: One-time repair of playlist monitoring baseline
+
+on:
+  push:
+    paths:
+      - ".github/workflows/repair-baseline-once.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Replace outdated baseline with verified main playlist
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASELINE="backups/playlist-monitoring-baseline-2026-11-24.m3u"
+          COUNT=$(grep -c '^#EXTINF:' playlist.m3u)
+          test "$COUNT" -eq 56645
+          cp playlist.m3u "$BASELINE"
+          BASE_COUNT=$(grep -c '^#EXTINF:' "$BASELINE")
+          test "$BASE_COUNT" -eq "$COUNT"
+          cmp -s playlist.m3u "$BASELINE"
+          git config user.name "IPTV Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add "$BASELINE"
+          git commit -m "Repair playlist monitoring baseline"
+          git fetch origin main
+          git rebase origin/main
+          git push origin HEAD:main
