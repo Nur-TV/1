@@ -223,6 +223,27 @@ document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener
  }
 }));
 
+// Force a real filled focus state for Android TV / WebView remotes.
+const focusPanel=document.querySelector(".center-panel");
+function paintRemoteFocus(button){
+ if(!button || !button.matches("button"))return;
+ for(const [prop,value] of Object.entries({
+  "background-color":"#16c75a",
+  "color":"#ffffff",
+  "border-color":"transparent",
+  "outline":"none",
+  "box-shadow":"none",
+  "filter":"none",
+  "appearance":"none"
+ })) button.style.setProperty(prop,value,"important");
+}
+function clearRemoteFocus(button){
+ if(!button || !button.matches("button"))return;
+ for(const prop of ["background-color","color","border-color","outline","box-shadow","filter","appearance"]) button.style.removeProperty(prop);
+}
+focusPanel.addEventListener("focusin",e=>paintRemoteFocus(e.target));
+focusPanel.addEventListener("focusout",e=>clearRemoteFocus(e.target));
+
 // TV remote: navigate between controls; at the edge, let the page scroll.
 document.addEventListener("keydown",e=>{
  const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
