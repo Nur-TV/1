@@ -1,7 +1,0 @@
-name: One-time repair of playlist monitoring baseline
-
-on:
-  workflow_dispatch:
-
-permissions:
-  contents: read
