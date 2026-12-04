@@ -10,17 +10,17 @@
 :root{font-family:Arial,sans-serif;color:#f7f8fc;background:#090d18}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;padding:24px 16px;background:radial-gradient(ellipse at top,#172b4b 0,#090d18 68%)}
-.page-layout{width:min(100%,1220px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:stretch}
-.side-column{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:13px;min-width:0}
-.right-column{grid-template-rows:repeat(3,minmax(0,1fr))}
+.page-layout{width:min(100%,900px);margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.side-column{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px;min-width:0;align-items:start}
+.right-column{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .info-card,.guide-card{min-width:0;padding:18px;border:1px solid #344761;border-radius:16px;background:linear-gradient(145deg,#172943,#111d30);box-shadow:0 12px 32px #0003}
-.info-card{display:flex;flex-direction:column;justify-content:center}
+.info-card{display:flex;flex-direction:column;justify-content:flex-start;align-self:start}
 .info-card h2,.guide-card h2{font-size:17px;line-height:1.35;margin:0 0 10px}
 .info-card p,.info-card li,.guide-card p,.guide-card li{margin:0;color:#c0ccdc;font-size:14px;line-height:1.58}
 .info-card p+p,.guide-card p+p{margin-top:9px}
 .info-card ul,.info-card ol,.guide-card ol{margin:8px 0 0;padding-left:20px}
 .info-card li+li,.guide-card li+li{margin-top:6px}
-.center-panel{width:100%;min-width:0;padding:30px;border:1px solid #293750;border-radius:24px;background:#101827;box-shadow:0 22px 70px #0008;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.center-panel{width:100%;max-width:900px;min-width:0;padding:24px;border:1px solid #293750;border-radius:24px;background:#101827;box-shadow:0 22px 70px #0008;display:flex;flex-direction:column;justify-content:center;text-align:center}
 .logo{font-size:13px;letter-spacing:5px;color:#9bb7df;font-weight:800}
 .app-mark{font-size:46px;font-weight:900;letter-spacing:-2px;margin:12px 0 0}
 .sub{color:#aab6c9;margin:7px 0 24px;font-size:16px;line-height:1.45}
@@ -32,7 +32,7 @@ body{margin:0;min-height:100vh;padding:24px 16px;background:radial-gradient(elli
 .trust strong{color:#fff}
 .note{margin-top:17px;color:#8fa1ba;font-size:12px;line-height:1.5}
 .small{font-size:12px!important;color:#91a5bf!important}
-.guide{width:min(100%,1220px);margin:22px auto 0}
+.guide{width:min(100%,900px);margin:22px auto 0}
 .guide-head{text-align:center;margin:0 auto 16px;max-width:820px}
 .guide-head h1{font-size:26px;margin:0 0 8px}
 .guide-head p{font-size:14px;line-height:1.6;color:#aebdd0;margin:0}
@@ -53,21 +53,16 @@ summary{cursor:pointer;color:#f2f6ff;font-size:14px;font-weight:800;line-height:
 details p{margin-top:8px!important}
 a.text-link{color:#8fc5ff;text-decoration:underline;text-underline-offset:3px}
 a.text-link:hover{color:#b4ffd0}
-footer{width:min(100%,1220px);margin:18px auto 0;text-align:center;color:#8395ad;font-size:11px;line-height:1.5}
+footer{width:min(100%,900px);margin:18px auto 0;text-align:center;color:#8395ad;font-size:11px;line-height:1.5}
 @media(max-width:1050px){
- .page-layout{width:min(100%,700px);grid-template-columns:minmax(0,1fr);gap:13px}
- .center-panel{grid-row:1}
- .left-column{grid-row:2}
- .right-column{grid-row:3}
- .side-column,.right-column{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}
+ .page-layout{width:min(100%,900px);gap:13px}
+ .side-column,.right-column{grid-template-columns:repeat(2,minmax(0,1fr))}
  .right-column .info-card:last-child{grid-column:1/-1}
 }
 @media(max-width:650px){
  body{padding:12px}
  .page-layout{display:flex;flex-direction:column;gap:12px}
- .center-panel{order:0;padding:24px 20px}
- .left-column{order:1}
- .right-column{order:2}
+ .center-panel{padding:24px 20px}
  .side-column,.right-column{display:grid;grid-template-columns:1fr;gap:12px}
  .right-column .info-card:last-child{grid-column:auto}
  .info-card{padding:16px}
@@ -78,11 +73,29 @@ footer{width:min(100%,1220px);margin:18px auto 0;text-align:center;color:#8395ad
  .guide-card{padding:15px}
  .step-grid{grid-template-columns:1fr}
 }
-a:focus-visible,summary:focus-visible{outline:2px solid #16c75a;outline-offset:3px;border-radius:8px}
+/* Подсветка для пульта и клавиатуры — ярко-зелёная, без прямоугольной рамки. */
+a,summary{scroll-margin:18px}
+a:focus,a:focus-visible,summary:focus,summary:focus-visible{outline:none!important;box-shadow:none}
+.download:hover,.download:focus,.download:focus-visible{background:#16c75a;color:#06150b;box-shadow:0 0 0 3px #16c75a55,0 0 22px #16c75a88}
+summary:focus-visible{background:#16c75a;color:#07170c;border-radius:8px;padding:7px 9px;margin-left:-9px}
+.text-link:focus-visible{background:#16c75a;color:#07170c;border-radius:6px;padding:3px 5px}
+.read-first{width:min(100%,900px);margin:0 auto 16px;padding:16px 18px;border:1px solid #a47737;border-radius:14px;background:linear-gradient(120deg,#392d19,#202333);color:#fff3d4;font-size:15px;line-height:1.6;text-align:center;box-shadow:0 8px 26px #0004}
+.read-first strong{color:#ffe09a;font-size:17px}
+.translation{display:block;margin-top:5px;color:#d9e8ff;font-size:12px;line-height:1.5}
 </style>
 </head>
 <body>
+<div class="read-first"><strong>ВАЖНО! ОБЯЗАТЕЛЬНО ПРОЛИСТАЙТЕ ЭТУ СТРАНИЦУ ДО САМОГО НИЗА И ИЗУЧИТЕ ВСЮ ИНСТРУКЦИЮ.</strong><br>Здесь подробно разобраны установка, настройка и частые проблемы. Если после этого появятся вопросы — вернитесь на эту страницу и найдите ответ здесь. Сначала внимательно изучите материал, пожалуйста.</div>
 <main class="page-layout">
+  <section class="center-panel">
+    <div class="logo">NUR-TV · УДАЛЁННАЯ ПОМОЩЬ</div>
+    <div class="app-mark">AnyDesk</div>
+    <p class="sub">Для удалённой помощи на Android-смартфонах, планшетах и ТВ-приставках</p>
+    <a class="download" href="https://download.anydesk.com/anydesk.apk" rel="noopener">⬇ СКАЧАТЬ ANYDESK</a>
+    <div class="version">Официальный APK с сайта AnyDesk · актуальная версия разработчика</div>
+    <div class="trust"><strong>Важно:</strong> подключение начинается только после вашего подтверждения. Во время сеанса специалист сможет видеть содержимое экрана, а при включённом плагине — управлять устройством. Не принимайте запросы от незнакомых людей.</div>
+    <div class="note">На компьютер специалист устанавливает AnyDesk для Windows. Клиенту на Android Windows-версия не нужна.</div>
+  </section>
   <aside class="side-column left-column">
     <section class="info-card">
       <h2>📲 Как установить AnyDesk</h2>
@@ -101,15 +114,6 @@ a:focus-visible,summary:focus-visible{outline:2px solid #16c75a;outline-offset:3
       <p>Когда появится входящий запрос, проверьте его и нажмите «Принять» только если сами договорились об удалённой помощи.</p>
     </section>
   </aside>
-  <section class="center-panel">
-    <div class="logo">NUR-TV · УДАЛЁННАЯ ПОМОЩЬ</div>
-    <div class="app-mark">AnyDesk</div>
-    <p class="sub">Для удалённой помощи на Android-смартфонах, планшетах и ТВ-приставках</p>
-    <a class="download" href="https://download.anydesk.com/anydesk.apk" rel="noopener">⬇ СКАЧАТЬ ANYDESK</a>
-    <div class="version">Официальный APK с сайта AnyDesk · актуальная версия разработчика</div>
-    <div class="trust"><strong>Важно:</strong> подключение начинается только после вашего подтверждения. Во время сеанса специалист сможет видеть содержимое экрана, а при включённом плагине — управлять устройством. Не принимайте запросы от незнакомых людей.</div>
-    <div class="note">На компьютер специалист устанавливает AnyDesk для Windows. Клиенту на Android Windows-версия не нужна.</div>
-  </section>
   <aside class="side-column right-column">
     <section class="info-card">
       <h2>🔐 Какие разрешения нужны</h2>
@@ -139,7 +143,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #16c75a;outline-offset:3
 <section class="guide">
   <header class="guide-head">
     <h1>Пошаговая настройка плагина AnyDesk</h1>
-    <p>Пройдите шаги по порядку. На картинках показаны реальные экраны Android и AnyDesk; на вашем телефоне внешний вид и названия пунктов могут немного отличаться.</p>
+    <p>Пройдите шаги по порядку. На иллюстрациях показаны экраны AnyDesk и Android. Если на исходном снимке встречается английская надпись, её русский перевод указан сразу под картинкой. На вашем устройстве меню может немного отличаться.</p>
   </header>
 
   <article class="guide-card">
@@ -148,12 +152,12 @@ a:focus-visible,summary:focus-visible{outline:2px solid #16c75a;outline-offset:3
       <div class="step">
         <h3>1. Найдите значок настройки</h3>
         <p>Откройте AnyDesk. На главном экране нажмите значок настройки — он может выглядеть как оранжевый значок со списком и предупреждением. Если появится окно «Setup incomplete», нажмите <b>OK</b>.</p>
-        <figure><img src="https://cdn.document360.io/b94c9ac2-20ec-4c7e-b325-135b0ed113f9/Images/Documentation/0.%20android%20ad%20home%20page.png" alt="Главный экран AnyDesk с выделенным значком настройки" loading="lazy"><figcaption>Главный экран AnyDesk: значок Setup выделен рамкой.</figcaption></figure>
+        <figure><img src="https://cdn.document360.io/b94c9ac2-20ec-4c7e-b325-135b0ed113f9/Images/Documentation/0.%20android%20ad%20home%20page.png" alt="Главный экран AnyDesk с выделенным значком настройки" loading="lazy"><figcaption>Главный экран AnyDesk: значок Setup выделен рамкой.<span class="translation">Перевод надписей: Setup — «Настройка». Нажмите на значок настроек.</span></figcaption></figure>
       </div>
       <div class="step">
         <h3>2. Найдите Plugin AD1</h3>
         <p>В списке Setup прокрутите экран вниз до раздела <b>Incoming Connections / Входящие подключения</b>. Рядом с Plugin AD1 нажмите красную надпись <b>Install! / Установить</b>.</p>
-        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_install_app.png" alt="Настройки AnyDesk с красной кнопкой Install возле Plugin AD1" loading="lazy"><figcaption>Нажмите Install! напротив плагина, который предложило приложение.</figcaption></figure>
+        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_install_app.png" alt="Настройки AnyDesk с красной кнопкой Install возле Plugin AD1" loading="lazy"><figcaption>Нажмите Install! напротив плагина, который предложило приложение.<span class="translation">Перевод надписей: Incoming Connections — «Входящие подключения»; Install! — «Установить».</span></figcaption></figure>
       </div>
     </div>
   </article>
@@ -164,12 +168,12 @@ a:focus-visible,summary:focus-visible{outline:2px solid #16c75a;outline-offset:3
       <div class="step">
         <h3>3. Нажмите «Установить»</h3>
         <p>Откроется Google Play с приложением <b>AnyDesk plugin</b>. Нажмите синюю кнопку <b>Install / Установить</b> и дождитесь завершения загрузки.</p>
-        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_install_app2.png" alt="Страница AnyDesk plugin ad1 в Google Play с кнопкой Install" loading="lazy"><figcaption>Пример страницы плагина в Google Play. Название плагина может отличаться для вашей модели.</figcaption></figure>
+        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_install_app2.png" alt="Страница AnyDesk plugin ad1 в Google Play с кнопкой Install" loading="lazy"><figcaption>Пример страницы плагина в Google Play. Название плагина может отличаться для вашей модели.<span class="translation">Перевод надписи: Install — «Установить». Устанавливайте только плагин, который предложил AnyDesk.</span></figcaption></figure>
       </div>
       <div class="step">
         <h3>4. Вернитесь в AnyDesk и нажмите «Активировать»</h3>
         <p>После установки вернитесь в приложение AnyDesk. В разделе Plugin появится красная надпись <b>Activate! / Активировать</b>. Нажмите её.</p>
-        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_install_app3.png" alt="Настройки AnyDesk с красной кнопкой Activate возле Plugin AD1" loading="lazy"><figcaption>Кнопка Activate! появляется после установки плагина.</figcaption></figure>
+        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_install_app3.png" alt="Настройки AnyDesk с красной кнопкой Activate возле Plugin AD1" loading="lazy"><figcaption>Кнопка Activate! появляется после установки плагина.<span class="translation">Перевод надписи: Activate! — «Активировать».</span></figcaption></figure>
       </div>
     </div>
   </article>
@@ -180,22 +184,22 @@ a:focus-visible,summary:focus-visible{outline:2px solid #16c75a;outline-offset:3
       <div class="step">
         <h3>5. Откройте службу AnyDesk</h3>
         <p>Android откроет раздел <b>Специальные возможности / Accessibility</b>. Найдите в списке загруженных служб <b>AnyDesk Control Service AD1</b> и нажмите на него.</p>
-        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_anydesk.png" alt="Список специальных возможностей Android с AnyDesk Control Service AD1" loading="lazy"><figcaption>Выберите службу AnyDesk Control Service AD1.</figcaption></figure>
+        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_anydesk.png" alt="Список специальных возможностей Android с AnyDesk Control Service AD1" loading="lazy"><figcaption>Выберите службу AnyDesk Control Service AD1.<span class="translation">Перевод надписи: Accessibility — «Специальные возможности»; AnyDesk Control Service — «Служба управления AnyDesk».</span></figcaption></figure>
       </div>
       <div class="step">
         <h3>6. Включите переключатель</h3>
         <p>Переведите переключатель <b>Use AnyDesk Control Service AD1</b> в положение «Включено».</p>
-        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_turn_on.png" alt="Экран Android с переключателем Use AnyDesk Control Service AD1" loading="lazy"><figcaption>Включите службу управления AnyDesk.</figcaption></figure>
+        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_turn_on.png" alt="Экран Android с переключателем Use AnyDesk Control Service AD1" loading="lazy"><figcaption>Включите службу управления AnyDesk.<span class="translation">Перевод надписи: Use AnyDesk Control Service AD1 — «Использовать службу управления AnyDesk AD1».</span></figcaption></figure>
       </div>
       <div class="step">
         <h3>7. Подтвердите разрешение</h3>
         <p>Появится системное предупреждение Android о полном управлении устройством. Прочитайте его и нажмите <b>Allow / Разрешить</b>, если вы сами обратились за помощью к Nur-TV.</p>
-        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_turn_on2.png" alt="Системное окно Android с запросом разрешить AnyDesk Control Service управлять устройством" loading="lazy"><figcaption>Android предупреждает, что служба сможет видеть экран и выполнять действия.</figcaption></figure>
+        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_turn_on2.png" alt="Системное окно Android с запросом разрешить AnyDesk Control Service управлять устройством" loading="lazy"><figcaption>Android предупреждает, что служба сможет видеть экран и выполнять действия.<span class="translation">Перевод надписи: Allow — «Разрешить». Включайте только для помощи, которую вы сами запросили.</span></figcaption></figure>
       </div>
       <div class="step">
         <h3>8. Вернитесь в AnyDesk</h3>
         <p>Нажмите «Назад» несколько раз, пока снова не вернётесь в приложение AnyDesk и список Setup.</p>
-        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_turn_on3.png" alt="Настройки AnyDesk после включения службы, следующий пункт Consent" loading="lazy"><figcaption>После включения службы вернитесь к настройкам плагина.</figcaption></figure>
+        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_turn_on3.png" alt="Настройки AnyDesk после включения службы, следующий пункт Consent" loading="lazy"><figcaption>После включения службы вернитесь к настройкам плагина.<span class="translation">Перевод надписи: Consent! — «Согласиться».</span></figcaption></figure>
       </div>
     </div>
   </article>
@@ -206,14 +210,14 @@ a:focus-visible,summary:focus-visible{outline:2px solid #16c75a;outline-offset:3
       <div class="step">
         <h3>9. Нажмите «Согласиться»</h3>
         <p>В строке Plugin AD1 нажмите <b>Consent! / Согласиться</b>. Подтвердите согласие в появившемся окне кнопкой <b>Agree / Согласен</b>.</p>
-        <figure><img src="https://cdn.document360.io/b94c9ac2-20ec-4c7e-b325-135b0ed113f9/Images/Documentation/2.%20plugin%20consent%281%29.png" alt="Экран Setup AnyDesk с кнопкой Consent для плагина AD1" loading="lazy"><figcaption>Нажмите Consent! напротив установленного плагина.</figcaption></figure>
+        <figure><img src="https://cdn.document360.io/b94c9ac2-20ec-4c7e-b325-135b0ed113f9/Images/Documentation/2.%20plugin%20consent%281%29.png" alt="Экран Setup AnyDesk с кнопкой Consent для плагина AD1" loading="lazy"><figcaption>Нажмите Consent! напротив установленного плагина.<span class="translation">Перевод надписей: Consent! — «Согласиться»; Agree — «Подтвердить / Согласен».</span></figcaption></figure>
       </div>
       <div class="step">
         <h3>10. Разрешите отображение поверх других окон</h3>
         <p>Если AnyDesk попросит разрешение Overlays, нажмите <b>OK</b>. В системном списке выберите AnyDesk и включите <b>Allow display over other apps / Поверх других приложений</b>.</p>
-        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_overlay.png" alt="Запрос AnyDesk на разрешение отображения поверх других приложений" loading="lazy"><figcaption>Подтвердите переход к настройке наложения окон.</figcaption></figure>
-        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_installapp4.png" alt="Настройки Android Display over other apps со строкой AnyDesk" loading="lazy"><figcaption>Выберите AnyDesk в списке приложений.</figcaption></figure>
-        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_install_app6.png" alt="Переключатель Allow display over other apps для AnyDesk" loading="lazy"><figcaption>Включите разрешение и вернитесь в AnyDesk.</figcaption></figure>
+        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_overlay.png" alt="Запрос AnyDesk на разрешение отображения поверх других приложений" loading="lazy"><figcaption>Подтвердите переход к настройке наложения окон.<span class="translation">Перевод надписи: Overlay — «Отображение поверх других приложений».</span></figcaption></figure>
+        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_installapp4.png" alt="Настройки Android Display over other apps со строкой AnyDesk" loading="lazy"><figcaption>Выберите AnyDesk в списке приложений.<span class="translation">Перевод надписи: Display over other apps — «Отображение поверх других приложений».</span></figcaption></figure>
+        <figure><img src="https://res.cloudinary.com/juniper-systems/image/upload/support-17114-AnyDesk-android_install_app6.png" alt="Переключатель Allow display over other apps для AnyDesk" loading="lazy"><figcaption>Включите разрешение и вернитесь в AnyDesk.<span class="translation">Перевод надписи: Allow display over other apps — «Разрешить отображение поверх других приложений».</span></figcaption></figure>
       </div>
     </div>
     <div class="tip"><strong>Готово!</strong> Вернитесь в AnyDesk. Если возле плагина отображается установленная версия и зелёная галочка, настройка завершена. Теперь сообщите специалисту свой ID подключения.</div>
