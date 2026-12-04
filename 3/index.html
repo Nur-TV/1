@@ -3,226 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#090d18">
 <title>AnyDesk — удалённая помощь | Nur-TV</title>
 <style>
-:root{font-family:Arial,sans-serif;color:#f5f7fb;background:#090d18}
-*{box-sizing:border-box}
-body{margin:0;padding:18px 12px 32px;background:radial-gradient(ellipse at top,#172b4b 0,#090d18 65%);line-height:1.55}
-.wrap{width:min(100%,760px);margin:0 auto}
-.notice,.panel,.step,.faq,.warning,.download-panel{width:100%;margin:0 0 14px;border:1px solid #344761;border-radius:14px;background:#142238;padding:18px}
-.notice{border-color:#a47737;background:#332a1d;color:#fff0ce;text-align:center}
-.notice strong{display:block;color:#ffe09a;font-size:17px;margin-bottom:6px}
-h1{font-size:25px;line-height:1.25;text-align:center;margin:20px 0 8px}
-.intro{text-align:center;color:#afbdd0;margin:0 auto 18px}
-.download-panel{text-align:center;background:#101827;padding:22px}
-.brand{font-size:12px;letter-spacing:4px;color:#a8c4ed;font-weight:bold}
-.app-name{font-size:40px;font-weight:900;margin:5px 0}
-.download{display:flex;align-items:center;justify-content:center;min-height:62px;padding:14px 18px;border-radius:12px;background:#1765b7;color:white;text-decoration:none;font-size:18px;font-weight:900;margin-top:12px;transition:background .12s,box-shadow .12s}
-.download:focus,.download:focus-visible,.download:hover{outline:none!important;background:#16c75a;color:#06150b;box-shadow:0 0 24px #16c75a99}
-.small{font-size:12px;color:#aab8ca;margin:10px 0 0}
-h2{font-size:19px;line-height:1.35;margin:0 0 10px}
-h3{font-size:16px;line-height:1.4;margin:0 0 7px}
-p,li{font-size:14px;color:#d0d9e7;margin:0 0 8px}
-p:last-child{margin-bottom:0}
-ol,ul{padding-left:21px;margin:8px 0 0}
-li+li{margin-top:5px}
-.step{padding:18px;background:linear-gradient(145deg,#172943,#111d30)}
-.step-number{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#24466d;color:#fff;font-weight:bold;margin:0 8px 0 0}
-.screen{margin-top:13px;border:1px solid #50627b;border-radius:12px;background:#edf1f7;color:#152238;padding:13px;max-width:100%}
-.screen-top{font-size:11px;color:#506078;border-bottom:1px solid #c8d1df;padding-bottom:8px;margin-bottom:10px}
-.screen-title{font-size:15px;font-weight:bold;margin-bottom:9px;color:#182a42}
-.screen-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;margin:7px 0;border-radius:8px;background:#fff;border:1px solid #d5dce7;font-size:13px;color:#1b2b42}
-.screen-row.active{border:2px solid #168b4b;background:#e8f8ed}
-.mock-button{display:inline-block;background:#1765b7;color:#fff;border-radius:7px;padding:7px 12px;font-size:12px;font-weight:bold;white-space:nowrap}
-.mock-button.green{background:#159447}
-.mock-toggle{width:40px;height:23px;border-radius:20px;background:#159447;position:relative;flex:none}
-.mock-toggle:after{content:"";position:absolute;width:17px;height:17px;right:3px;top:3px;border-radius:50%;background:#fff}
-.screen-hint{font-size:12px;color:#56667c;margin-top:8px}
-figcaption{font-size:12px;color:#aebdd0;margin-top:7px}
+:root{color-scheme:dark;font-family:Arial,sans-serif;background:#090d18;color:#f4f7fc}
+*{box-sizing:border-box}body{margin:0;padding:16px 12px 34px;background:radial-gradient(ellipse at top,#172b4b 0,#090d18 65%);line-height:1.55}
+.wrap{width:min(100%,760px);margin:auto}.notice,.panel,.step,.download-panel,.warning,.faq{width:100%;margin:0 0 14px;padding:18px;border:1px solid #344761;border-radius:14px;background:#142238}
+.notice{background:#332a1d;border-color:#a47737;color:#fff0ce;text-align:center}.notice strong{display:block;color:#ffe09a;font-size:17px;margin-bottom:6px}
+h1{font-size:25px;line-height:1.25;text-align:center;margin:22px 0 8px}h2{font-size:19px;line-height:1.35;margin:0 0 10px}h3{font-size:16px;line-height:1.4;margin:0 0 8px}
+p,li{font-size:14px;color:#d0d9e7;margin:0 0 8px}p:last-child{margin-bottom:0}ol,ul{padding-left:21px;margin:8px 0 0}li+li{margin-top:5px}
+.download-panel{text-align:center;background:#101827;padding:22px}.brand{font-size:12px;letter-spacing:4px;color:#a8c4ed;font-weight:bold}.app{font-size:40px;font-weight:900;margin:5px 0}
+.download{display:flex;align-items:center;justify-content:center;min-height:62px;padding:14px 18px;border-radius:12px;background:#1765b7;color:#fff;text-decoration:none;font-size:18px;font-weight:900;margin-top:12px}
+.download:focus,.download:hover{outline:none;background:#16c75a;color:#06150b;box-shadow:0 0 24px #16c75a99}
+.small{font-size:12px;color:#aab8ca;margin-top:10px}.intro{text-align:center;color:#afbdd0;margin:0 auto 18px}
+.step{padding:18px;background:linear-gradient(145deg,#172943,#111d30)}.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#24466d;margin-right:8px;font-weight:bold}
+.shot{display:block;width:min(100%,520px);height:auto;margin:14px auto 8px;border:1px solid #63758d;border-radius:9px;background:#fff}.shot.wide{width:min(100%,650px)}
+figcaption{font-size:12px;color:#aebdd0;text-align:center;margin:0 auto 10px;max-width:620px}
 .tip{margin-top:12px;padding:12px;border-radius:9px;background:#20344c;color:#e3edf9;font-size:13px}
-.warning{border-color:#765b35;background:#2c271f}
-details{border-top:1px solid #344761;padding:12px 0 0;margin-top:10px}
-summary{cursor:pointer;color:#f5f7fb;font-weight:bold;font-size:14px;padding:4px 2px}
-details p{margin-top:8px}
-footer{text-align:center;color:#8495ac;font-size:12px;margin:20px auto 0}
-a:focus,a:focus-visible,summary:focus,summary:focus-visible{outline:none!important}
-summary:focus-visible{background:#16c75a;color:#07170c;border-radius:7px;padding:8px}
-.text-link{color:#9bcaff}
-@media(max-width:520px){body{padding:10px 9px 24px}.notice,.panel,.step,.faq,.warning,.download-panel{padding:15px}h1{font-size:22px}.app-name{font-size:35px}.download{font-size:16px}.screen-row{font-size:12px;padding:8px}}
+.warning{border-color:#765b35;background:#2c271f}details{border-top:1px solid #344761;padding:12px 0 0;margin-top:10px}summary{cursor:pointer;color:#f5f7fb;font-weight:bold;font-size:14px;padding:5px 2px}details p{margin-top:8px}
+a:focus,a:focus-visible,summary:focus,summary:focus-visible{outline:none!important}summary:focus-visible{background:#16c75a;color:#07170c;border-radius:7px;padding:8px}
+footer{text-align:center;color:#8495ac;font-size:12px;margin:20px auto 0}footer a{color:#9bcaff}
+@media(max-width:520px){body{padding:10px 9px 24px}.notice,.panel,.step,.faq,.warning,.download-panel{padding:15px}h1{font-size:22px}.app{font-size:35px}.download{font-size:16px}}
 </style>
 </head>
-<body>
-<main class="wrap">
-  <div class="notice"><strong>ВАЖНО! ОБЯЗАТЕЛЬНО ПРОЛИСТАЙТЕ ЭТУ СТРАНИЦУ ДО САМОГО НИЗА И ИЗУЧИТЕ ВСЮ ИНСТРУКЦИЮ.</strong>Здесь разобраны скачивание, установка, настройка и частые проблемы. Если возникнут вопросы — вернитесь на эту страницу и найдите ответ здесь. Пожалуйста, сначала внимательно изучите материал.</div>
-
-  <section class="download-panel">
-    <div class="brand">NUR-TV · УДАЛЁННАЯ ПОМОЩЬ</div>
-    <div class="app-name">AnyDesk</div>
-    <p>Приложение для удалённой помощи на Android-смартфонах, планшетах и ТВ-приставках.</p>
-    <a class="download" href="https://download.anydesk.com/anydesk.apk" rel="noopener">⬇ СКАЧАТЬ ANYDESK</a>
-    <p class="small">Официальный APK с сайта разработчика. На компьютер специалист устанавливает версию AnyDesk для Windows — клиенту она не нужна.</p>
-  </section>
-
-  <section class="panel">
-    <h2>1. Установка приложения</h2>
-    <ol>
-      <li>Нажмите кнопку «Скачать AnyDesk» выше.</li>
-      <li>Откройте загруженный APK-файл и нажмите «Установить».</li>
-      <li>Если Android попросит разрешить установку из этого источника, разрешите её для браузера или файлового менеджера, которым открываете файл.</li>
-      <li>После установки откройте AnyDesk.</li>
-    </ol>
-    <p class="small">Если AnyDesk уже установлен, повторно скачивать приложение не нужно.</p>
-  </section>
-
-  <section class="panel">
-    <h2>2. Где найти ваш ID подключения</h2>
-    <p>Откройте AnyDesk. На главном экране найдите раздел «Ваш адрес» — это ваш ID подключения.</p>
-    <p>Сообщите специалисту Nur-TV только этот ID. Не отправляйте пароли от телефона, SMS-коды или данные личных аккаунтов.</p>
-    <p>Входящий запрос принимайте только тогда, когда сами договорились об удалённой помощи.</p>
-  </section>
-
-  <section class="panel">
-    <h2>3. Какие разрешения понадобятся</h2>
-    <ul>
-      <li><b>Трансляция экрана</b> — чтобы специалист видел экран.</li>
-      <li><b>Специальные возможности</b> — чтобы разрешить удалённые нажатия.</li>
-      <li><b>Поверх других приложений</b> — если AnyDesk попросит такое разрешение.</li>
-    </ul>
-    <p class="small">Включайте разрешения только для сеанса помощи, который вы сами запросили.</p>
-  </section>
-
-  <h1>Пошаговая настройка управления</h1>
-  <p class="intro">Выполняйте действия строго по порядку. Ниже — русские схемы экранов, а не английские скриншоты. На вашем устройстве расположение пунктов может немного отличаться.</p>
-
-  <article class="step">
-    <h3><span class="step-number">1</span>Откройте настройки AnyDesk</h3>
-    <p>Запустите AnyDesk и нажмите значок настройки. Если появится сообщение о незавершённой настройке, подтвердите его кнопкой «ОК».</p>
-    <div class="screen">
-      <div class="screen-top">AnyDesk · Главный экран</div>
-      <div class="screen-title">Удалённое подключение</div>
-      <div class="screen-row active"><span>⚙ Настройка приложения</span><span class="mock-button green">ОТКРЫТЬ</span></div>
-      <div class="screen-row"><span>Ваш адрес подключения</span><b>123 456 789</b></div>
-      <div class="screen-hint">Нажмите «Настройка приложения» — это пример расположения пункта.</div>
-    </div>
-  </article>
-
-  <article class="step">
-    <h3><span class="step-number">2</span>Найдите предложенный плагин</h3>
-    <p>В настройках прокрутите вниз до раздела «Входящие подключения». Найдите строку плагина, который предлагает AnyDesk. Часто это AD1, но на некоторых устройствах название будет другим.</p>
-    <div class="screen">
-      <div class="screen-top">Настройка приложения</div>
-      <div class="screen-title">Входящие подключения</div>
-      <div class="screen-row active"><span>Плагин управления AD1</span><span class="mock-button">УСТАНОВИТЬ</span></div>
-      <div class="screen-hint">Нажмите «Установить» напротив плагина, который определило приложение.</div>
-    </div>
-    <div class="tip">Не скачивайте случайные плагины самостоятельно. AnyDesk должен сам предложить подходящий вариант.</div>
-  </article>
-
-  <article class="step">
-    <h3><span class="step-number">3</span>Установите плагин</h3>
-    <p>Откроется страница плагина в Google Play. Нажмите «Установить» и дождитесь завершения загрузки.</p>
-    <div class="screen">
-      <div class="screen-top">Магазин приложений</div>
-      <div class="screen-title">Плагин управления AnyDesk</div>
-      <div class="screen-row"><span>Дополнение для удалённого управления</span><span class="mock-button">УСТАНОВИТЬ</span></div>
-      <div class="screen-hint">Название дополнения может отличаться в зависимости от модели устройства.</div>
-    </div>
-  </article>
-
-  <article class="step">
-    <h3><span class="step-number">4</span>Вернитесь в AnyDesk и активируйте плагин</h3>
-    <p>После установки вернитесь в AnyDesk. В строке плагина нажмите «Активировать».</p>
-    <div class="screen">
-      <div class="screen-top">Настройка приложения · Плагины</div>
-      <div class="screen-row active"><span>Плагин управления AD1</span><span class="mock-button green">АКТИВИРОВАТЬ</span></div>
-    </div>
-  </article>
-
-  <article class="step">
-    <h3><span class="step-number">5</span>Откройте специальные возможности</h3>
-    <p>Android откроет системные настройки. Найдите службу «Служба управления AnyDesk» и нажмите на неё.</p>
-    <div class="screen">
-      <div class="screen-top">Настройки Android</div>
-      <div class="screen-title">Специальные возможности</div>
-      <div class="screen-row active"><span>Служба управления AnyDesk</span><span>›</span></div>
-    </div>
-  </article>
-
-  <article class="step">
-    <h3><span class="step-number">6</span>Включите службу управления</h3>
-    <p>Включите переключатель службы AnyDesk.</p>
-    <div class="screen">
-      <div class="screen-top">Служба управления AnyDesk</div>
-      <div class="screen-row active"><span>Использовать службу</span><span class="mock-toggle"></span></div>
-      <div class="screen-hint">Зелёный переключатель означает, что служба включена.</div>
-    </div>
-  </article>
-
-  <article class="step">
-    <h3><span class="step-number">7</span>Подтвердите системное предупреждение</h3>
-    <p>Android предупредит, что служба сможет видеть содержимое экрана и выполнять действия. Прочитайте предупреждение. Если вы сами запросили помощь, нажмите «Разрешить».</p>
-    <div class="screen">
-      <div class="screen-top">Системное предупреждение Android</div>
-      <div class="screen-title">Разрешить службе управления AnyDesk?</div>
-      <p style="color:#33445b">Служба сможет просматривать экран и выполнять действия на устройстве.</p>
-      <div class="screen-row"><span>Отмена</span><span class="mock-button green">РАЗРЕШИТЬ</span></div>
-    </div>
-  </article>
-
-  <article class="step">
-    <h3><span class="step-number">8</span>Вернитесь в приложение AnyDesk</h3>
-    <p>Нажмите системную кнопку «Назад», пока снова не вернётесь к настройкам AnyDesk.</p>
-    <div class="screen">
-      <div class="screen-top">AnyDesk · Настройка приложения</div>
-      <div class="screen-row active"><span>Служба управления</span><b>ВКЛЮЧЕНА ✓</b></div>
-      <div class="screen-hint">После включения службы вернитесь к списку настроек плагина.</div>
-    </div>
-  </article>
-
-  <article class="step">
-    <h3><span class="step-number">9</span>Подтвердите согласие в AnyDesk</h3>
-    <p>В строке установленного плагина нажмите «Согласиться». Если появится дополнительное окно, нажмите «Согласен».</p>
-    <div class="screen">
-      <div class="screen-top">AnyDesk · Настройка плагина</div>
-      <div class="screen-row active"><span>Плагин управления AD1</span><span class="mock-button green">СОГЛАСИТЬСЯ</span></div>
-      <div class="screen-row"><span>Подтвердить действие?</span><span class="mock-button">СОГЛАСЕН</span></div>
-    </div>
-  </article>
-
-  <article class="step">
-    <h3><span class="step-number">10</span>Разрешите отображение поверх других приложений</h3>
-    <p>Если AnyDesk попросит дополнительное разрешение, нажмите «ОК». В системном списке выберите AnyDesk и включите «Разрешить поверх других приложений».</p>
-    <div class="screen">
-      <div class="screen-top">Настройки Android</div>
-      <div class="screen-title">Отображение поверх других приложений</div>
-      <div class="screen-row active"><span>AnyDesk</span><span>›</span></div>
-      <div class="screen-row"><span>Разрешить поверх других приложений</span><span class="mock-toggle"></span></div>
-    </div>
-  </article>
-
-  <section class="panel">
-    <h2>Готово — настройка завершена</h2>
-    <p>Вернитесь в AnyDesk. Если плагин отображается как установленный и служба включена, сообщите специалисту свой ID подключения.</p>
-  </section>
-
-  <section class="warning">
-    <h2>Важно перед подключением</h2>
-    <p>Плагин специальных возможностей позволяет не только видеть экран, но и выполнять действия на устройстве. Включайте его только для помощи, которую вы сами запросили. Не принимайте неожиданные запросы и не сообщайте пароли или SMS-коды.</p>
-    <p>Некоторые Android TV и ТВ-приставки не разрешают удалённое управление. В таком случае AnyDesk может показывать экран, но не реагировать на нажатия. Это ограничение конкретного устройства.</p>
-  </section>
-
-  <section class="faq">
-    <h2>Частые вопросы и решения</h2>
-    <details><summary>Приложение не устанавливается</summary><p>Откройте настройки Android → Приложения → Специальный доступ → Установка неизвестных приложений. Разрешите установку для браузера или файлового менеджера, которым открываете APK. После установки разрешение можно отключить.</p></details>
-    <details><summary>Специалист видит экран, но не может нажимать</summary><p>Проверьте, установлен ли предложенный AnyDesk плагин и включена ли служба управления AnyDesk в разделе «Специальные возможности». Некоторые производители блокируют удалённое управление — тогда доступен только просмотр.</p></details>
-    <details><summary>Не получается активировать плагин</summary><p>Вернитесь в AnyDesk → Настройка приложения и проверьте статус плагина. Иногда помогает перезагрузка. Если Android не позволяет включить службу, модель может не поддерживать удалённое управление.</p></details>
-    <details><summary>У меня Android TV или ТВ-приставка</summary><p>На некоторых телевизорах и приставках производитель отключает специальные возможности. AnyDesk может работать только в режиме просмотра экрана.</p></details>
-    <details><summary>Связь постоянно обрывается</summary><p>Проверьте интернет и отключите энергосбережение для AnyDesk, если Android закрывает приложение в фоне.</p></details>
-  </section>
-
-  <footer>Это русские схематичные примеры экранов для ориентира. Названия пунктов и внешний вид меню могут отличаться в зависимости от версии Android и модели устройства. <a class="text-link" href="https://support.anydesk.com/anydesk-for-android" target="_blank" rel="noopener">Официальная справка AnyDesk для Android</a>.</footer>
-</main>
-</body>
-</html>
+<body><main class="wrap">
+<div class="notice"><strong>ВАЖНО! ОБЯЗАТЕЛЬНО ПРОЛИСТАЙТЕ СТРАНИЦУ ДО САМОГО НИЗА И ИЗУЧИТЕ ИНСТРУКЦИЮ.</strong>Здесь показаны реальные экраны AnyDesk и объяснено, что нажимать. Если появится вопрос — сначала вернитесь к нужному шагу и проверьте инструкцию.</div>
+<section class="download-panel">
+<div class="brand">NUR-TV · УДАЛЁННАЯ ПОМОЩЬ</div><div class="app">AnyDesk</div>
+<p>Приложение для удалённой помощи на Android-смартфонах, планшетах и ТВ-приставках.</p>
+<a class="download" href="https://anydesk.com/en/downloads/android" target="_blank" rel="noopener">⬇ СКАЧАТЬ ANYDESK</a>
+<p class="small">Официальная страница AnyDesk. Нажмите Download APK или установите приложение из Google Play. Версия и вид кнопок на сайте могут меняться.</p>
+</section>
+<section class="panel"><h2>1. Установите приложение</h2>
+<ol><li>Нажмите «Скачать AnyDesk» выше.</li><li>Если открылась страница разработчика, нажмите Download APK. Также можно установить AnyDesk из Google Play.</li><li>Откройте скачанный файл и нажмите «Установить». Если Android запросит разрешение на установку из этого источника, разрешите его для браузера или файлового менеджера.</li><li>После установки запустите AnyDesk.</li></ol></section>
+<section class="step"><h3><span class="num">2</span>Откройте главный экран AnyDesk</h3>
+<p>На главном экране отображается ваш адрес (ID). Он нужен специалисту, чтобы найти ваше устройство. На официальном скриншоте ниже адрес специально скрыт разработчиком.</p>
+<img class="shot" src="https://cdn.document360.io/b94c9ac2-20ec-4c7e-b325-135b0ed113f9/Images/Documentation/0.%20android%20ad%20home%20page.png" alt="Настоящий скриншот главного экрана AnyDesk для Android">
+<figcaption>Реальный экран из официальной документации AnyDesk. Ваш ID будет показан в области «Your Address» («Ваш адрес»).</figcaption>
+<p>Сообщите специалисту Nur-TV только этот ID. Не отправляйте пароли от телефона, SMS-коды и данные личных аккаунтов.</p></section>
+<section class="step"><h3><span class="num">3</span>Запустите первоначальную настройку</h3>
+<p>Если появится окно «Setup Incomplete» («Настройка не завершена»), нажмите OK. Если окно уже закрыли, откройте значок списка настройки на главном экране AnyDesk — он отмечен на следующем настоящем скриншоте.</p>
+<img class="shot" src="https://cdn.document360.io/b94c9ac2-20ec-4c7e-b325-135b0ed113f9/Images/Documentation/1.%20setup%20incomplete%20popup.png" alt="Настоящее предупреждение Setup Incomplete в AnyDesk">
+<figcaption>Настоящее окно AnyDesk. Нажмите OK — приложение откроет список необходимых действий.</figcaption>
+<img class="shot" src="https://cdn.document360.io/b94c9ac2-20ec-4c7e-b325-135b0ed113f9/Images/Documentation/0.%20android%20ad%20home%20page.png" alt="Главный экран AnyDesk с выделенной кнопкой списка настройки">
+<figcaption>Значок со списком и предупреждением под ID открывает настройку, если вы закрыли первое окно.</figcaption></section>
+<section class="step"><h3><span class="num">4</span>Выполняйте пункты из списка настройки</h3>
+<p>В актуальных версиях AnyDesk есть встроенный список Setup («Настройка»). В нём приложение само показывает, какие разрешения ещё не выданы. Нажимайте на каждый пункт с предупреждением — AnyDesk объяснит его назначение и откроет нужный раздел настроек Android.</p>
+<img class="shot" src="https://cdn.document360.io/b94c9ac2-20ec-4c7e-b325-135b0ed113f9/Images/Documentation/7.%20allow%20file%20access%201%281%29.png" alt="Настоящий экран Setup Checklist AnyDesk">
+<figcaption>Реальный экран списка настройки из официальной документации. Зелёная галочка означает, что пункт выполнен; значок предупреждения — что требуется действие. Названия пунктов на вашем устройстве могут отличаться.</figcaption>
+<ul><li><b>Notifications</b> — уведомления AnyDesk.</li><li><b>File Access</b> — доступ к файлам, если он требуется.</li><li><b>Battery Optimization</b> — исключение из ограничений батареи, чтобы Android не закрывал приложение в фоне.</li><li><b>Plugin AD1 / Consent!</b> — согласие и установка универсального плагина управления, если приложение его запросило.</li></ul>
+<div class="tip">Важно: не ищите плагин вручную в интернете. AnyDesk сам определяет, нужен ли AD1 или специальный плагин производителя, и предлагает подходящий вариант.</div></section>
+<section class="step"><h3><span class="num">5</span>Если AnyDesk предлагает Plugin AD1</h3>
+<p>Нажмите на строку Plugin AD1 или Consent! в списке настройки. Следуйте подсказкам приложения и установите плагин из предложенного магазина. После установки вернитесь в AnyDesk и продолжите шаги, которые показывает сам Setup Checklist.</p>
+<img class="shot" src="https://cdn.document360.io/b94c9ac2-20ec-4c7e-b325-135b0ed113f9/Images/Documentation/2.%20plugin%20consent%281%29.png" alt="Настоящий экран AnyDesk с пунктом Plugin AD1 и Consent">
+<figcaption>Реальный скриншот AnyDesk: строка Plugin AD1 и действие Consent! («Согласиться»). Это пример интерфейса; на новой версии приложение может показывать другой статус или название плагина.</figcaption>
+<p>Если Android откроет раздел «Специальные возможности», найдите службу управления AnyDesk или установленного плагина и включите её. Подтвердите системное предупреждение только если вы сами запросили помощь и понимаете, что разрешаете удалённое управление.</p></section>
+<section class="step"><h3><span class="num">6</span>Подтвердите показ экрана</h3>
+<p>При первом подключении Android 10 и новее может показать системное окно трансляции экрана. Это обязательное подтверждение самой системы. Нажмите «Начать сейчас» / «Start now», когда специалист Nur-TV согласовал подключение с вами.</p>
+<img class="shot wide" src="https://cdn.document360.io/b94c9ac2-20ec-4c7e-b325-135b0ed113f9/Images/Documentation/android%20broadcasting%20security%20message.png" alt="Настоящее системное окно Android Start recording or casting with AnyDesk">
+<figcaption>Реальный системный запрос Android. В русской локализации кнопка обычно называется «Начать сейчас».</figcaption>
+<div class="tip">Это окно может появляться при каждом новом сеансе. Его нельзя убрать обычной настройкой AnyDesk — подтверждение требует сам Android.</div></section>
+<section class="panel"><h2>7. Как понять, что всё готово</h2>
+<p>Вернитесь в AnyDesk. Если список настройки больше не показывает обязательных предупреждений, отправьте специалисту свой ID. Когда специалист начнёт подключение, подтвердите входящий запрос и системный запрос показа экрана, если они появятся.</p></section>
+<section class="warning"><h2>Важное предупреждение о безопасности</h2>
+<p>Разрешение специальных возможностей может дать специалисту возможность выполнять действия на устройстве, а трансляция экрана позволяет видеть его содержимое. Включайте эти разрешения только для помощи, которую вы сами запросили. Не принимайте неожиданные подключения и не сообщайте пароли или SMS-коды.</p>
+<p><b>ТВ-приставки:</b> некоторые Android TV и Fire TV блокируют специальные возможности на уровне производителя. В таком случае AnyDesk сможет показывать экран, но удалённые нажатия работать не будут. Это ограничение устройства, а не ошибка настройки.</p></section>
+<section class="faq"><h2>Частые вопросы</h2>
+<details><summary>Я не вижу пункт Setup или список настройки</summary><p>На главном экране AnyDesk нажмите значок настройки со списком и предупреждением под вашим адресом. Если его нет, откройте меню приложения и проверьте, не завершена ли первоначальная настройка.</p></details>
+<details><summary>AnyDesk видит экран, но специалист не может нажимать</summary><p>Проверьте, установлен ли предложенный приложением плагин и включена ли его служба в разделе «Специальные возможности». На некоторых приставках производитель полностью запрещает удалённое управление.</p></details>
+<details><summary>Плагин не активируется</summary><p>Следуйте пунктам Setup Checklist. На некоторых моделях помогает перезагрузка устройства. Если Android не разрешает включить службу, это может быть ограничение производителя.</p></details>
+<details><summary>Почему снова появляется окно «Начать сейчас»?</summary><p>Android требует подтверждать захват экрана при запуске сеанса. Это системная защита, и обычно пользователь должен нажать кнопку на самом устройстве.</p></details>
+<details><summary>Специалист не может подключиться</summary><p>Проверьте интернет, правильность ID и подтвердите входящий запрос в AnyDesk. Не сообщайте ID посторонним людям.</p></details>
+</section>
+<footer>Изображения выше — настоящие скриншоты из официальной документации AnyDesk, не нарисованные макеты. Интерфейс и названия пунктов могут отличаться в зависимости от версии приложения, Android и модели устройства. <a href="https://support.anydesk.com/anydesk-for-android" target="_blank" rel="noopener">Официальная инструкция AnyDesk для Android</a>.</footer>
+</main></body></html>
