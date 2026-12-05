@@ -55,3 +55,10 @@
 .site-video{width:100%;aspect-ratio:16/9;min-height:180px;max-height:70vh;object-fit:contain;background:#000}
 .modal-group-title{font-size:11px;color:#a6f36b;letter-spacing:1.4px;padding:8px 0;border-bottom:1px solid #294258}
 .type-tag{font-size:9px;padding:4px 7px}
+
+/* Preview images inside the material panel instead of forcing a download */
+.image-preview{margin:0;padding:12px;border:1px solid #294258;border-radius:14px;background:#08111f;text-align:center}
+.image-preview img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;margin:0 auto;border-radius:8px}
+.image-preview figcaption{margin-top:9px;color:#aab8ca;font-size:12px;overflow-wrap:anywhere}
+.modal-group-title{margin-top:18px;padding:10px 0 8px;border-bottom:1px solid #294258;color:#a6f36b;font-size:11px;font-weight:800;letter-spacing:1.2px}
+.asset-missing{display:inline-block;color:#ffca83;font-size:12px;line-height:1.45}
