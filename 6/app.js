@@ -169,7 +169,7 @@ async function watch(path){
   host.innerHTML='<div class="video-shell"><video class="site-video" controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata"></video><div class="video-help" id="videoHelp" hidden></div></div>';
   const v=host.querySelector('video');v.src=src;v.load();revealViewer();v.addEventListener('contextmenu',e=>e.preventDefault());
   const fallback=()=>{const h=$('#videoHelp');if(!h||!h.hidden)return;h.hidden=false;h.innerHTML='<strong>Не удалось показать изображение?</strong><p>Возможно, видео использует кодек, который не поддерживает браузер вашего устройства. Скачайте файл и откройте его через VLC или другой видеоплеер. На некоторых телевизорах звук может воспроизводиться без изображения.</p><button data-download="'+path.replace(/"/g,'&quot;')+'">Скачать видео</button>';};
-  v.addEventListener('error',fallback,{once:true});v.addEventListener('loadedmetadata',()=>{if(!v.videoWidth||!v.videoHeight)fallback();});setTimeout(()=>{if(!v.videoWidth)fallback();},5000);
+  v.addEventListener('error',fallback,{once:true});v.addEventListener('loadedmetadata',()=>{if(!v.videoWidth||!v.videoHeight)fallback();});setTimeout(()=>{if(v.readyState>=1&&!v.videoWidth)fallback();},8000);
  }catch(e){host.innerHTML='<p class="player-error">'+esc(e.message)+' Для просмотра нужен стабильный интернет.</p><button data-download="'+path.replace(/"/g,'&quot;')+'">Скачать видео</button>';revealViewer();}
 }
 let currentDocText='';
