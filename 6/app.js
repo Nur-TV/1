@@ -27,14 +27,111 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-zа-я�
 const size=n=>n>1073741824?(n/1073741824).toFixed(2)+' ГБ':n>1048576?(n/1048576).toFixed(1)+' МБ':Math.max(1,Math.round(n/1024))+' КБ';
 const kind=k=>({app:'Приложение',video:'Видеоинструкция',playlist:'Плейлист',game:'Игра',document:'Текстовая инструкция',file:'Файл'}[k]||'Файл');
 const url=a=>a.url||RELEASE_BASE+encodeURIComponent(a.name);
-function resolve(){const byName=new Map(assets.map(a=>[a.name,a])),used=new Set();for(const x of data.items){if(CHUNKS[x.path]){resolved.set(x.path,{chunks:CHUNKS[x.path].map(n=>byName.get(n)).filter(Boolean)});CHUNKS[x.path].forEach(n=>used.add(n));continue;}const retry=RETRIES[x.name];if(retry&&byName.has(retry)){resolved.set(x.path,{asset:byName.get(retry)});used.add(retry);continue;}let c=assets.filter(a=>Number(a.size)===Number(x.size)&&!used.has(a.name));if(!c.length){resolved.set(x.path,null);continue;}const n=norm(x.name);c.sort((a,b)=>{const score=a=>{const v=norm(a.name);return v.includes(n)?100+n.length:0;};return score(b)-score(a);});resolved.set(x.path,{asset:c[0]});used.add(c[0].name);}}
-function filtered(){return data.items.filter(x=>!RELATED_VIDEO_PATHS.has(x.path)&&(active==='all'||x.category===active)&&(`${x.name} ${x.path} ${kind(x.kind)}`).toLowerCase().includes(query.toLowerCase()));}
-function render(){const xs=filtered();$('#resultsCount').textContent=`${xs.length} материалов`;$('#resultsTitle').textContent=query?'Результаты поиска':active==='all'?'Весь каталог':CAT[active]?.title||'Каталог';$('#itemsGrid').innerHTML=xs.map(x=>`<article class="item-card"><div class="item-icon">${ICON[x.kind]||'↗'}</div><div class="item-info"><strong>${esc(x.name)}</strong><small>${kind(x.kind)} · ${size(x.size)}</small></div><button class="item-action" data-file="${esc(x.path)}">${x.kind==='video'?'Смотреть':'Подробнее'}</button></article>`).join('');$('#emptyState').hidden=xs.length>0;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.cat===active));}
-function openModal(title,desc,items,cat){$('#modalEyebrow').textContent=cat==='adult'?'ТОЛЬКО ДЛЯ СОВЕРШЕННОЛЕТНИХ':'КАТАЛОГ NUR-TV';$('#modalTitle').textContent=title;$('#modalDesc').textContent=desc;$('#videoPlayer').innerHTML='';const visibleItems=items.filter(x=>!(cat!=='item'&&RELATED_VIDEO_PATHS.has(x.path)));const rows=visibleItems.map(x=>{const info=resolved.get(x.path);let action=x.kind==='video'?`<button data-watch="${esc(x.path)}">Смотреть</button>`:info?(x.kind==='document'?`<button data-read="${esc(x.path)}">Читать</button>`:`<button data-download="${esc(x.path)}">Скачать</button>`):'<span class="asset-missing">Файл пока недоступен</span>';const related=(x.kind==='app'?(APP_VIDEOS[x.path]||[]):[]).map(p=>data.items.find(v=>v.path===p)).filter(Boolean).map(v=>`<div class="related-video"><span>▶ Видеоинструкция: ${esc(v.name)}</span><button data-watch="${esc(v.path)}">Смотреть</button></div>`).join('');return `<div class="modal-row"><div><b>${esc(x.name)}</b><small>${kind(x.kind)} · ${size(x.size)}</small>${related}</div>${action}</div>`;}).join('')||'<p>Материалы этого раздела пока не добавлены.</p>';if(cat==='adult'){$('#modalItems').innerHTML='<div class="adult-warning">Раздел предназначен только для лиц старше 18 лет. Продолжая, вы подтверждаете своё совершеннолетие и соблюдение законодательства вашей страны.</div><button class="item-action" id="adultConfirm">Мне есть 18 лет — продолжить</button><div id="adultContent" hidden></div>';$('#adultConfirm').addEventListener('click',()=>{$('#adultContent').innerHTML=rows;$('#adultContent').hidden=false;$('#adultConfirm').hidden=true;});}else $('#modalItems').innerHTML=rows;$('#modal').hidden=false;$('#modalClose').focus();}
+function resolve(){
+ const byName=new Map(assets.map(a=>[a.name,a])),used=new Set();
+ for(const x of data.items){
+  if(x.content){resolved.set(x.path,{inline:true});continue;}
+  if(CHUNKS[x.path]){
+   const parts=CHUNKS[x.path].map(n=>byName.get(n)||null);
+   resolved.set(x.path,{chunks:parts});
+   CHUNKS[x.path].forEach(n=>used.add(n));
+   continue;
+  }
+  const retry=RETRIES[x.name];
+  if(retry&&byName.has(retry)){resolved.set(x.path,{asset:byName.get(retry)});used.add(retry);continue;}
+  const candidates=assets.filter(a=>Number(a.size)===Number(x.size)&&!used.has(a.name));
+  if(!candidates.length){resolved.set(x.path,null);continue;}
+  const n=norm(x.name);
+  candidates.sort((a,b)=>{
+   const score=v=>{const z=norm(v.name);return z===n?10000:z.endsWith(n)?5000:z.includes(n)?1000:0;};
+   return score(b)-score(a);
+  });
+  resolved.set(x.path,{asset:candidates[0]});used.add(candidates[0].name);
+ }
+}
+function filtered(){
+ if(!query.trim())return [];
+ return data.items.filter(x=>(active==='all'||x.category===active)&&(`${x.name} ${x.path} ${kind(x.kind)}`).toLowerCase().includes(query.toLowerCase()));
+}
+function render(){
+ const xs=filtered();$('#resultsCount').textContent=query?`${xs.length} материалов`:'';
+ $('#resultsTitle').textContent=query?'Результаты поиска':'Выберите нужный раздел';
+ $('#itemsGrid').innerHTML=xs.map(x=>`<article class="item-card"><div class="item-icon">${ICON[x.kind]||'↗'}</div><div class="item-info"><strong>${esc(x.name)}</strong><small><span class="type-tag ${x.kind==='document'||x.kind==='video'?'instruction-tag':'file-tag'}">${x.kind==='document'||x.kind==='video'?'ИНСТРУКЦИЯ':'ФАЙЛ'}</span> ${kind(x.kind)} · ${size(x.size)}</small></div><button class="item-action" data-file="${esc(x.path)}">Открыть</button></article>`).join('');
+ $('#emptyState').hidden=xs.length>0||!query;
+ $('#emptyState').textContent=query?'Ничего не найдено. Попробуйте другое название.':'Введите название в поиск или откройте нужный раздел выше.';
+ document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.cat===active));
+}
+function fileHint(x){
+ if(x.kind==='document')return 'Текстовая инструкция. Сначала откройте и прочитайте её; если внутри есть ссылка, скопируйте её кнопкой рядом.';
+ if(x.kind==='video')return 'Видеоинструкция. Откройте видео и повторяйте действия по порядку.';
+ if(x.kind==='playlist')return 'Это файл плейлиста — список каналов. Скачайте его или откройте текст и скопируйте ссылку, затем добавьте плейлист в IPTV-плеер.';
+ if(x.kind==='game')return 'Это файл игры. Сначала установите эмулятор подходящей системы (Денди или SEGA), затем откройте игру через эмулятор.';
+ if(x.extension==='.apk')return 'Это установочный файл Android-приложения. Скачайте его на устройство, откройте файл и подтвердите установку. Если система попросит разрешение — разрешите установку для приложения, которым открываете файл.';
+ if(x.extension==='.exe')return 'Это программа для компьютера Windows. Скачивайте и запускайте её только на ПК, не на телевизоре или Android-приставке.';
+ return 'Это файл из выбранного раздела. Скачайте его и используйте по инструкции этого раздела.';
+}
+function openModal(title,desc,items,cat){
+ $('#modalEyebrow').textContent=cat==='adult'?'ТОЛЬКО ДЛЯ СОВЕРШЕННОЛЕТНИХ':'МАТЕРИАЛЫ NUR-TV';
+ $('#modalTitle').textContent=title;$('#modalDesc').textContent=desc;$('#videoPlayer').innerHTML='';
+ const visibleItems=items.filter(x=>!(cat!=='item'&&RELATED_VIDEO_PATHS.has(x.path)));
+ const makeRow=x=>{
+  const info=resolved.get(x.path);
+  let action=x.kind==='video'?'<button data-watch="'+esc(x.path)+'">Смотреть</button>':
+   x.kind==='document'?'<div class="doc-actions"><button data-read="'+esc(x.path)+'">Открыть</button><button data-download="'+esc(x.path)+'">Скачать</button></div>':
+   info||x.content?'<button data-download="'+esc(x.path)+'">Скачать</button>':'<span class="asset-missing">Файл пока недоступен</span>';
+  const related=(x.kind==='app'?(APP_VIDEOS[x.path]||[]):[]).map(p=>data.items.find(v=>v.path===p)).filter(Boolean).map(v=>{const vi=resolved.get(v.path);return `<div class="related-video"><span>▶ ${esc(v.name)}</span>${vi||v.content?'<button data-watch="'+esc(v.path)+'">Смотреть</button>':'<span class="asset-missing">Видео отсутствует в загрузке</span>'}</div>`;}).join('');
+  return `<div class="modal-row"><div><span class="type-tag ${x.kind==='document'||x.kind==='video'?'instruction-tag':'file-tag'}">${x.kind==='document'||x.kind==='video'?'ИНСТРУКЦИЯ':'ФАЙЛ'}</span><b>${esc(x.name)}</b><small>${kind(x.kind)} · ${size(x.size)}</small><p class="item-hint">${esc(fileHint(x))}</p>${related}</div>${action}</div>`;
+ };
+ const instructions=visibleItems.filter(x=>x.kind==='document'||x.kind==='video');
+ const files=visibleItems.filter(x=>x.kind!=='document'&&x.kind!=='video');
+ const rows=(instructions.length?'<div class="modal-group-title">ИНСТРУКЦИИ И ВИДЕО</div>'+instructions.map(makeRow).join(''):'')+
+  (files.length?'<div class="modal-group-title">ФАЙЛЫ ДЛЯ СКАЧИВАНИЯ</div>'+files.map(makeRow).join(''):'')||
+  '<p>Материалы этого раздела пока не добавлены.</p>';
+ if(cat==='adult'){
+  $('#modalItems').innerHTML='<div class="adult-warning">Раздел предназначен только для лиц старше 18 лет. Продолжая, вы подтверждаете своё совершеннолетие и соблюдение законодательства своей страны.</div><button class="item-action" id="adultConfirm">Мне есть 18 лет — продолжить</button><div id="adultContent" hidden></div>';
+  $('#adultConfirm').addEventListener('click',()=>{$('#adultContent').innerHTML=rows;$('#adultContent').hidden=false;$('#adultConfirm').hidden=true;});
+ }else $('#modalItems').innerHTML=rows;
+ $('#modal').hidden=false;$('#modalClose').focus();
+}
 async function combine(info,mime){const parts=[];for(let i=0;i<info.chunks.length;i++){const a=info.chunks[i];if(!a)throw Error('Не найден фрагмент файла в релизе.');const r=await fetch(url(a));if(!r.ok)throw Error('Не удалось получить часть файла.');parts.push(await r.blob());}return URL.createObjectURL(new Blob(parts,{type:mime||'application/octet-stream'}));}
 async function watch(path){const x=data.items.find(y=>y.path===path),info=resolved.get(path),host=$('#videoPlayer');host.innerHTML='<div class="player-loading">Подготавливаем видео…</div>';try{let src;if(info?.asset)src=url(info.asset);else if(info?.chunks?.length)src=await combine(info,'video/mp4');else throw Error('Видео пока отсутствует в хранилище.');host.innerHTML='<video class="site-video" controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata"></video>';const v=host.querySelector('video');v.src=src;v.addEventListener('contextmenu',e=>e.preventDefault());v.play().catch(()=>{});v.addEventListener('error',()=>host.insertAdjacentHTML('beforeend','<p class="player-error">Браузер не смог воспроизвести это видео. Попробуйте другой браузер или устройство.</p>'),{once:true});}catch(e){host.innerHTML=`<p class="player-error">${esc(e.message)} Для просмотра нужен стабильный интернет.</p>`;}}
-async function readDoc(path){const x=data.items.find(y=>y.path===path),info=resolved.get(path),host=$('#videoPlayer');try{let href;if(info?.asset)href=url(info.asset);else if(info?.chunks?.length)href=await combine(info,'text/plain');else throw Error('Инструкция пока отсутствует в хранилище.');const r=await fetch(href);if(!r.ok)throw Error('Не удалось открыть текст.');const txt=await r.text();host.innerHTML=`<pre class="doc-content">${esc(txt)}</pre>`;}catch(e){const a=info?.asset?url(info.asset):null;if(a)window.open(a,'_blank','noopener');else host.innerHTML=`<p class="player-error">${esc(e.message)}</p>`;}}
-async function download(path){const x=data.items.find(y=>y.path===path),info=resolved.get(path);try{let href;if(info?.asset)href=url(info.asset);else if(info?.chunks?.length)href=await combine(info,'application/octet-stream');else throw Error('Файл пока отсутствует в хранилище.');const a=document.createElement('a');a.href=href;a.download=x.name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}catch(e){alert(e.message);}}
-document.addEventListener('click',e=>{const f=e.target.closest('.filter');if(f){active=f.dataset.cat;render();return;}const c=e.target.closest('[data-open]');if(c){const k=c.dataset.open;openModal(CAT[k].title,CAT[k].desc,data.items.filter(x=>x.category===k),k);return;}const b=e.target.closest('[data-file]');if(b){const x=data.items.find(y=>y.path===b.dataset.file);if(x)openModal(x.name,`${kind(x.kind)} · ${size(x.size)}. Исходное расположение: ${x.path}`,[x],x.category);return;}const w=e.target.closest('[data-watch]');if(w){watch(w.dataset.watch);return;}const read=e.target.closest('[data-read]');if(read){readDoc(read.dataset.read);return;}const d=e.target.closest('[data-download]');if(d)download(d.dataset.download);});
+let currentDocText='';
+function renderDocument(txt){
+ currentDocText=txt;
+ const lines=txt.split(/\\r?\\n/).map(line=>{
+  const match=line.match(/https?:\\/\\/[^\\s<>"']+/i);
+  if(!match)return `<div class="doc-line">${esc(line)||'&nbsp;'}</div>`;
+  const link=match[0].replace(/[),.;!?]+$/,'');
+  return `<div class="doc-line">${esc(line)} <button class="copy-link" data-copy="${esc(link)}">Копировать ссылку</button></div>`;
+ }).join('');
+ $('#videoPlayer').innerHTML=`<div class="doc-toolbar"><button class="copy-all" data-copy-all="1">Скопировать весь текст</button><span id="copyStatus" aria-live="polite"></span></div><div class="doc-content">${lines}</div>`;
+}
+async function readDoc(path){
+ const x=data.items.find(y=>y.path===path),info=resolved.get(path),host=$('#videoPlayer');
+ try{
+  if(x?.content){renderDocument(x.content);return;}
+  let href;if(info?.asset)href=url(info.asset);else if(info?.chunks?.length&&info.chunks.every(Boolean))href=await combine(info,'text/plain');else throw Error('Текстовая инструкция пока отсутствует в хранилище.');
+  const r=await fetch(href);if(!r.ok)throw Error('Не удалось открыть текст.');renderDocument(await r.text());
+ }catch(e){host.innerHTML=`<p class="player-error">${esc(e.message)}</p>`;}
+}
+async function copyToClipboard(value,button){
+ let ok=false;
+ try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);ok=true;}}catch(e){}
+ if(!ok){
+  const area=document.createElement('textarea');area.value=value;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();area.setSelectionRange(0,area.value.length);
+  try{ok=document.execCommand('copy');}catch(e){}area.remove();
+ }
+ const status=$('#copyStatus');if(status)status.textContent=ok?'Скопировано':'Выделите текст и скопируйте вручную';
+ if(button){const before=button.textContent;button.textContent=ok?'Скопировано':'Выделить';setTimeout(()=>button.textContent=before,1800);}
+}
+async function download(path){
+ const x=data.items.find(y=>y.path===path),info=resolved.get(path);
+ try{
+  let href;if(x?.content)href=URL.createObjectURL(new Blob([x.content],{type:'text/plain;charset=utf-8'}));
+  else if(info?.asset)href=url(info.asset);else if(info?.chunks?.length&&info.chunks.every(Boolean))href=await combine(info,'application/octet-stream');else throw Error('Файл пока отсутствует в хранилище.');
+  const a=document.createElement('a');a.href=href;a.download=x.siteFile?x.siteFile.split('/').pop():x.name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+ }catch(e){alert(e.message);}
+}
+document.addEventListener('click',e=>{const copy=e.target.closest('[data-copy]');if(copy){copyToClipboard(copy.dataset.copy,copy);return;}const all=e.target.closest('[data-copy-all]');if(all){copyToClipboard(currentDocText,all);return;}const f=e.target.closest('.filter');if(f){active=f.dataset.cat;render();return;}const c=e.target.closest('[data-open]');if(c){const k=c.dataset.open;openModal(CAT[k].title,CAT[k].desc,data.items.filter(x=>x.category===k),k);return;}const b=e.target.closest('[data-file]');if(b){const x=data.items.find(y=>y.path===b.dataset.file);if(x)openModal(x.name,`${kind(x.kind)} · ${size(x.size)}. ${fileHint(x)}`,[x],'item');return;}const w=e.target.closest('[data-watch]');if(w){watch(w.dataset.watch);return;}const read=e.target.closest('[data-read]');if(read){readDoc(read.dataset.read);return;}const d=e.target.closest('[data-download]');if(d)download(d.dataset.download);});
 $('#search').addEventListener('input',e=>{query=e.target.value;render();});$('#modalClose').addEventListener('click',()=>$('#modal').hidden=true);$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').hidden=true;});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true;});
 Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('release-assets.json').then(r=>r.json())]).then(([d,a])=>{data=d;assets=Array.isArray(a)?a:[];resolve();render();}).catch(()=>{$('#itemsGrid').innerHTML='<p class="empty-state">Не удалось загрузить каталог или список файлов GitHub. Обновите страницу через минуту.</p>';});
