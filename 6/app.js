@@ -140,7 +140,7 @@ function showGuide(path){const x=data.items.find(y=>y.path===path);if(!x)return;
 function openModal(title,desc,items,cat){
   stopVideo();
  $('#modalEyebrow').textContent=cat==='adult'?'ТОЛЬКО ДЛЯ СОВЕРШЕННОЛЕТНИХ':'МАТЕРИАЛЫ NUR-TV';
- $('#modalTitle').textContent=title;$('#modalDesc').textContent=desc;$('#videoPlayer').innerHTML='';
+ $('#modalTitle').textContent=title;$('#modalDesc').textContent=desc;$('#installNotice').hidden=cat!=='install';$('#videoPlayer').innerHTML='';
  const visibleItems=items.filter(x=>!(cat!=='item'&&RELATED_VIDEO_PATHS.has(x.path)));
  const makeRow=x=>{
   const info=resolved.get(x.path);
