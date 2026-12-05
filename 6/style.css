@@ -123,3 +123,38 @@ body{font-size:16px;line-height:1.55;letter-spacing:.005em}
 .video-grid .video-card{padding:18px;border-radius:15px}.video-card-info strong{font-size:14px}.video-card-info small,.video-note{font-size:12px}.doc-content{font-size:14px;line-height:1.85}.video-thumb{background:linear-gradient(145deg,#1a4568,#132b42);color:#a9d7ff}
 @media(max-width:850px){.hero-copy>p{font-size:16px}.category-card{min-height:180px}.modal{padding:25px}}
 @media(max-width:560px){body{font-size:15px}.hero{padding-top:48px}.hero-copy>p{font-size:15px}.hero-facts span{font-size:10px}.hero-facts b{font-size:12px}.notice-strip p{font-size:13px}.section-head h2{font-size:29px}.section-head>p{font-size:13px}.category-grid,.items-grid{grid-template-columns:1fr}.category-card{min-height:145px;padding:18px}.category-card strong{font-size:18px}.category-card small{font-size:13px}.cat-count{font-size:10px}.filter{font-size:12px}.item-info strong{font-size:14px}.item-info small{font-size:11px}.modal{padding:23px 16px}.modal h2{font-size:25px}.modal>p{font-size:14px}.modal-row{flex-direction:column;gap:12px}.modal-row>div:first-child{width:100%}.row-actions{width:100%;min-width:0}.modal-row .doc-actions{flex-direction:row;flex-wrap:wrap}.modal-row .doc-actions button{flex:1}.install-notice{padding:17px}.install-notice-title{font-size:19px}.install-notice p,.install-notice li{font-size:14px}.video-card-info strong{font-size:13px}}
+
+/* Nur-TV Premium: final visible hierarchy and type colors */
+body{font-size:17px!important;line-height:1.62}
+.hero-copy>p{font-size:18px!important}
+.section-head h2{font-size:clamp(34px,3.4vw,42px)!important}
+.section-head>p,.notice-strip p,.faq-list details p{font-size:15px!important}
+.category-card{padding:24px!important;min-height:205px!important}
+.category-card strong{font-size:21px!important}
+.category-card small{font-size:14px!important;line-height:1.7}
+.cat-count{font-size:12px!important}
+.modal h2{font-size:32px!important}
+.modal>p{font-size:16px!important}
+.modal-row b{font-size:17px!important}
+.modal-row small,.item-hint{font-size:14px!important}
+.type-tag{font-size:11px!important;padding:6px 10px!important}
+.modal-row.kind-video{background:linear-gradient(110deg,#183b5a,#12283e)!important;border-color:#477ba6!important}
+.modal-row.kind-file,.modal-row.kind-game{background:linear-gradient(110deg,#40351f,#252b32)!important;border-color:#9b7b3d!important}
+.modal-row.kind-document{background:linear-gradient(110deg,#183c35,#142b2c)!important;border-color:#47816d!important}
+.modal-row.kind-app{background:linear-gradient(110deg,#302849,#1b263b)!important;border-color:#715c9a!important}
+.modal-row.kind-playlist{background:linear-gradient(110deg,#173b45,#142c3c)!important;border-color:#478394!important}
+.kind-tag-video{background:#1b4b73!important;color:#d0eaff!important;border-color:#548bb8!important}
+.kind-tag-file,.kind-tag-game{background:#59451f!important;color:#ffe4a6!important;border-color:#a8843e!important}
+.kind-tag-document{background:#205344!important;color:#c5f3df!important;border-color:#55977e!important}
+.kind-tag-app{background:#40315e!important;color:#e3d5ff!important;border-color:#8068ae!important}
+.install-notice:not([hidden]){display:block!important;visibility:visible!important;margin:22px 0 26px;padding:25px 27px!important;border:2px solid #e1ad4e!important;border-radius:16px;background:linear-gradient(130deg,#45351e,#29251e)!important;color:#fff3d8!important;box-shadow:0 12px 32px #0006}
+.install-notice[hidden]{display:none!important}
+.install-notice-title{font-size:clamp(22px,2.7vw,29px)!important;font-weight:900;color:#ffe09a!important}
+.install-notice p,.install-notice li{font-size:17px!important;line-height:1.75!important}
+@media(max-width:560px){
+ body{font-size:16px!important}.category-card{min-height:160px!important;padding:19px!important}
+ .category-card strong{font-size:20px!important}.category-card small{font-size:14px!important}
+ .modal h2{font-size:27px!important}.modal-row b{font-size:16px!important}
+ .install-notice{padding:18px!important}.install-notice-title{font-size:21px!important}
+ .install-notice p,.install-notice li{font-size:15px!important}
+}
