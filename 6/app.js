@@ -120,11 +120,11 @@ function renderDocument(txt){
  currentDocText=txt;
  const lines=txt.split(/\r?\n/).map(line=>{
   const match=line.match(/https?:\/\/[^\s<>"']+/i);
-  if(!match)return \`<div class="doc-line">\${esc(line)||'&nbsp;'}</div>\`;
+  if(!match)return `<div class="doc-line">${esc(line)||'&nbsp;'}</div>`;
   const link=match[0].replace(/[),.;!?]+$/,'');
-  return \`<div class="doc-line">\${esc(line)} <button class="copy-link" data-copy="\${esc(link)}">Копировать ссылку</button></div>\`;
+  return `<div class="doc-line">${esc(line)} <button class="copy-link" data-copy="${esc(link)}">Копировать ссылку</button></div>`;
  }).join('');
- $('#videoPlayer').innerHTML=\`<div class="doc-toolbar"><button class="copy-all" data-copy-all="1">Скопировать весь текст</button><span id="copyStatus" aria-live="polite"></span></div><div class="doc-content">\${lines}</div>\`;
+ $('#videoPlayer').innerHTML=`<div class="doc-toolbar"><button class="copy-all" data-copy-all="1">Скопировать весь текст</button><span id="copyStatus" aria-live="polite"></span></div><div class="doc-content">${lines}</div>`;
 }
 async function readDoc(path){
  const x=data.items.find(y=>y.path===path),info=resolved.get(path),host=$('#videoPlayer');
