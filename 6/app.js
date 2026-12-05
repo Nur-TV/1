@@ -8,6 +8,24 @@ const CHUNKS={
 'Премиум +/3) Кинотеатры/NUM Кино.apk':['PART_003____NURTV_SPLIT____file_000046_chunk_0001.bin','PART_004____NURTV_SPLIT____file_000046_chunk_0002.bin'],
 'Премиум +/3) Кинотеатры/Просмотр Торрентов для Яндекс, Сбер и Ноу Нейм Китайцев/1.2) TorrServe на Android.mp4':['PART_004____NURTV_SPLIT____file_000056_chunk_0001.bin','PART_005____NURTV_SPLIT____file_000056_chunk_0002.bin'],
 'Премиум +/5) 18+/Каналы и Казино/Плеера/OTT-Navigator-1.7.3.1.apk':['PART_005____NURTV_SPLIT____file_000077_chunk_0001.bin','PART_006____NURTV_SPLIT____file_000077_chunk_0002.bin']};
+const VIDEO_ASSETS={
+'Как скачать на Телефон.mp4':'PART_002__.mp4',
+'Премиум +/1) Инструкции по установке/Сбербокс.MP4':'PART_002__.+__1.__.MP4',
+'Премиум +/1) Инструкции по установке/СПОСОБ 2.mp4':'PART_002__.+__1.__.2.mp4',
+'Премиум +/1) Инструкции по установке/СПОСОБ 3.mp4':'PART_002__.+__1.__.3.mp4',
+'Премиум +/3) Кинотеатры/Lampa/Lampa Настройка.mp4':'PART_003__.+__3.__Lampa__Lampa.mp4',
+'Премиум +/3) Кинотеатры/NUM Настройка.mp4':'PART_004__.+__3.__NUM.mp4',
+'Премиум +/3) Кинотеатры/TorrServe Matrix/TorrServe Matrix Настройка.mp4':'PART_004__.+__3.__TorrServe.Matrix__TorrServe.Matrix.mp4',
+'Премиум +/3) Кинотеатры/TorrServe Matrix/Просмотр Торрентов Инструкция.MP4':'PART_004__.+__3.__TorrServe.Matrix__.MP4',
+'Премиум +/3) Кинотеатры/VimuMedia Плеер Настройка.mp4':'PART_004__.+__3.__VimuMedia.mp4',
+'Премиум +/3) Кинотеатры/Просмотр Торрентов для Яндекс, Сбер и Ноу Нейм Китайцев/1.1) TorrServer на ПК.mp4':'PART_004__.+__3.__.__1.1.TorrServer.mp4',
+'Премиум +/3) Кинотеатры/Просмотр Торрентов для Яндекс, Сбер и Ноу Нейм Китайцев/2) Добавляем ссылку.mp4':'PART_005__.+__3.__.__2.mp4',
+'Премиум +/4) Ютуб и другое/ByeByeDPI.mp4':'PART_005__.+__4.__ByeByeDPI.mp4',
+'Премиум +/5) 18+/Lampa 18+.mp4':'PART_005__.+__5.18+__Lampa.18+.mp4',
+'Премиум +/5) 18+/Каналы и Казино/IPTV Инструкция.mp4':'PART_005__.+__5.18+__.__IPTV.mp4',
+'Премиум +/Ускорение и оптимизация ТВ/Ускорение и оптимизация.mp4':'PART_006__.+__.__.mp4'
+};
+const MISSING_VIDEO_PATHS=new Set(['Премиум +/3) Кинотеатры/Lampa/Lampa Инструкция по пользованию.mp4']);
 const RETRIES={
 'Batman 3 [p1].nes':'retry_001_Batman_3_p1.nes','Battle City (j) [p1][o2].nes':'retry_002_Battle_City_j_p1_o2.nes','Contra Force (u) [o1].nes':'retry_003_Contra_Force_u_o1.nes','Duck Tales 2 (u) [o2].nes':'retry_004_Duck_Tales_2_u_o2.nes','Lode Runner (u) [o1].nes':'retry_005_Lode_Runner_u_o1.nes','Robocop (e) [!].nes':'retry_006_Robocop_e.nes','Super C (u) [b2].nes':'retry_007_Super_C_u_b2.nes','Super Mario Bros (ju) [p1].nes':'retry_008_Super_Mario_Bros_ju_p1.nes','Super Mario Bros (ju) [p1].ns1':'retry_009_Super_Mario_Bros_ju_p1.ns1','Super Mario Bros (ju) [p1].ns9':'retry_010_Super_Mario_Bros_ju_p1.ns9',
 'Aladdin (U) [T+Rus SergeyK(NewGame) (25.02.2002)].gen':'retry_011_Aladdin_RU.gen','Alien 3 (UE) (REV00) [T+Rus Pirate (03.01.2005)].gen':'retry_012_Alien_3_RU.gen','Batman - The Video Game (U) [T+Rus Pirate].gen':'retry_013_Batman_Video_Game_RU.gen','Battletoads & Double Dragon (U) [c][T+Rus NewGame (30.05.2003)][p1].gen':'retry_014_Battletoads_Double_Dragon_RU.gen','Battletoads (W) [T+Rus Pirate].gen':'retry_015_Battletoads_RU.gen','Castlevania - Bloodlines (U) [T+Rus SergeyK(NewGame) (27.11.2003)][p1].gen':'retry_016_Castlevania_Bloodlines_RU.gen','Comix Zone (U) [T-Rus Shedevr&Pirate].gen':'retry_017_Comix_Zone_RU.gen','Duke Nukem 3D (B) [T+Rus Shedevr].gen':'retry_018_Duke_Nukem_3D_RU.gen','Earthworm Jim 2 (U) [T+Rus SergeyK(NewGame) (07.01.2002)].gen':'retry_019_Earthworm_Jim_2_RU.gen','Flintstones (U) [c][T+Rus2.0 Shedevr (19.03.2001)].gen':'retry_020_Flintstones_RU.gen','Mortal Kombat (W) (REV00) [T+Rus Pirate].gen':'retry_021_Mortal_Kombat_RU.gen','Mortal Kombat 3 (U) [T+Rus Pirate].gen':'retry_022_Mortal_Kombat_3_RU.gen','Mortal Kombat II (W) [T+Rus Pirate].gen':'retry_023_Mortal_Kombat_2_RU.gen','Prince of Persia (U) [T+Rus_Shedevr].gen':'retry_024_Prince_of_Persia_RU.gen','Sylvester & Tweety in Cagey Capers (UE) [T+Rus SergeyK&Pirate].gen':'retry_025_Sylvester_Tweety_RU.gen','Teenage Mutant Ninja Turtles - Hyperstone Heist (U) [T+Rus SergeyK(NewGame) (17.07.2003)][p1].gen':'retry_026_TMNT_Hyperstone_Heist_RU.gen',"Tiny Toon Adventures - Buster's Hidden Treasure (U) [T+Rus MagicGame (27.12.2010)].gen":'retry_027_Tiny_Toon_Busters_RU.gen','Ultimate Mortal Kombat 3 (U) [T+Rus Pirate].gen':'retry_028_Ultimate_MK3_RU.gen'};
@@ -31,6 +49,8 @@ function resolve(){
  const byName=new Map(assets.map(a=>[a.name,a])),used=new Set();
  for(const x of data.items){
   if(x.content){resolved.set(x.path,{inline:true});continue;}
+  if(MISSING_VIDEO_PATHS.has(x.path)){resolved.set(x.path,null);continue;}
+  if(VIDEO_ASSETS[x.path]){const a=byName.get(VIDEO_ASSETS[x.path]);resolved.set(x.path,a?{asset:a}:null);if(a)used.add(a.name);continue;}
   if(CHUNKS[x.path]){
    const parts=CHUNKS[x.path].map(n=>byName.get(n)||null);
    resolved.set(x.path,{chunks:parts});
