@@ -27,7 +27,7 @@ const VIDEO_ASSETS={
 };
 const DIRECT_ASSETS={
 'Премиум +/3) Кинотеатры/Lampa/Lampa Инструкция по пользованию.mp4':'Lampa.mp4',
-'Премиум +/2) Телевидение/IPTV/Плейлисты файлами/Плейлист любительский.m3u':'default.m3u'
+'Премиум +/2) Телевидение/IPTV/Плейлисты файлами/Плейлист любительский .m3u':'default.m3u'
 };
 const RETRIES={
 'Batman 3 [p1].nes':'retry_001_Batman_3_p1.nes','Battle City (j) [p1][o2].nes':'retry_002_Battle_City_j_p1_o2.nes','Contra Force (u) [o1].nes':'retry_003_Contra_Force_u_o1.nes','Duck Tales 2 (u) [o2].nes':'retry_004_Duck_Tales_2_u_o2.nes','Lode Runner (u) [o1].nes':'retry_005_Lode_Runner_u_o1.nes','Robocop (e) [!].nes':'retry_006_Robocop_e.nes','Super C (u) [b2].nes':'retry_007_Super_C_u_b2.nes','Super Mario Bros (ju) [p1].nes':'retry_008_Super_Mario_Bros_ju_p1.nes','Super Mario Bros (ju) [p1].ns1':'retry_009_Super_Mario_Bros_ju_p1.ns1','Super Mario Bros (ju) [p1].ns9':'retry_010_Super_Mario_Bros_ju_p1.ns9',
