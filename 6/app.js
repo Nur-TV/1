@@ -74,7 +74,7 @@ function resolve(){
 function fileHint(x){
  if(x.kind==='document')return 'Текстовая инструкция. Сначала откройте и прочитайте её; если внутри есть ссылка, скопируйте её кнопкой рядом.';
  if(x.kind==='video')return 'Видеоинструкция. Откройте видео и повторяйте действия по порядку.';
- if(x.kind==='playlist')return 'Это файл плейлиста — список каналов. Скачайте его или откройте текст и скопируйте ссылку, затем добавьте плейлист в IPTV-плеер.';
+ if(x.kind==='playlist')return 'Это файл плейлиста — список каналов. Скачайте его, затем в IPTV-плеере выберите добавление плейлиста из файла. Если плеер поддерживает ссылку, используйте адрес из соответствующей текстовой инструкции.';
  if(x.kind==='game')return 'Это файл игры. Сначала установите эмулятор подходящей системы (Денди или SEGA), затем откройте игру через эмулятор.';
  if(x.extension==='.apk'){if(x.category==='iptv')return 'Это приложение для просмотра ТВ или IPTV-плеер. Скачайте APK, установите его и затем добавьте плейлист из этого раздела: откройте настройки плеера и выберите «Добавить плейлист».';if(x.category==='cinema')return 'Это приложение для фильмов и сериалов. Скачайте APK и установите его. Если ниже показана видеоинструкция, откройте её после установки и повторяйте шаги.';if(x.category==='youtube')return 'Это приложение для просмотра видео. Скачайте APK, установите его и откройте. Для дополнительных настроек сначала прочитайте инструкцию и посмотрите приложенное видео.';if(x.category==='games')return 'Это эмулятор или игровая программа. Установите её, затем откройте игровой файл подходящей системы из раздела игр.';if(x.category==='tools')return 'Это вспомогательная программа. Перед установкой прочитайте назначение файла и убедитесь, что он подходит вашей модели устройства.';return 'Это установочный файл Android-приложения. Скачайте его на устройство, откройте файл и подтвердите установку. Если система попросит разрешение — разрешите установку для приложения, которым открываете файл.';}
  if(x.extension==='.exe')return 'Это программа для компьютера Windows. Скачивайте и запускайте её только на ПК, не на телевизоре или Android-приставке.';
@@ -126,12 +126,17 @@ function renderDocument(txt){
  }).join('');
  $('#videoPlayer').innerHTML=`<div class="doc-toolbar"><button class="copy-all" data-copy-all="1">Скопировать весь текст</button><span id="copyStatus" aria-live="polite"></span></div><div class="doc-content">${lines}</div>`;
 }
+function renderPlaylist(txt){
+ currentDocText=txt;
+ $('#videoPlayer').innerHTML='<div class="doc-toolbar"><button class="copy-all" data-copy-all="1">Скопировать плейлист</button><span id="copyStatus" aria-live="polite"></span></div><textarea class="playlist-preview" readonly spellcheck="false" aria-label="Содержимое плейлиста"></textarea>';
+ $('#videoPlayer').querySelector('.playlist-preview').value=txt;
+}
 async function readDoc(path){
  const x=data.items.find(y=>y.path===path),info=resolved.get(path),host=$('#videoPlayer');
  try{
-  if(x?.content){renderDocument(x.content);return;}
+  if(x?.content){if(x.kind==='playlist')renderPlaylist(x.content);else renderDocument(x.content);return;}
   let href;if(info?.asset)href=url(info.asset);else if(info?.chunks?.length&&info.chunks.every(Boolean))href=await combine(info,'text/plain');else throw Error('Текстовая инструкция пока отсутствует в хранилище.');
-  const r=await fetch(href);if(!r.ok)throw Error('Не удалось открыть текст.');renderDocument(await r.text());
+  const r=await fetch(href);if(!r.ok)throw Error('Не удалось открыть текст.');const text=await r.text();if(x.kind==='playlist')renderPlaylist(text);else renderDocument(text);
  }catch(e){host.innerHTML=`<p class="player-error">${esc(e.message)}</p>`;}
 }
 async function copyToClipboard(value,button){
