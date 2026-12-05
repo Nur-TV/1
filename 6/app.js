@@ -77,7 +77,7 @@ function render(){
  const xs=filtered();$('#resultsCount').textContent=query?`${xs.length} материалов`:'';
  $('#resultsTitle').textContent=query?'Результаты поиска':'Выберите нужный раздел';
  $('#itemsGrid').innerHTML=xs.map(x=>`<article class="item-card"><div class="item-icon">${ICON[x.kind]||'↗'}</div><div class="item-info"><strong>${esc(x.name)}</strong><small><span class="type-tag ${x.kind==='document'||x.kind==='video'?'instruction-tag':'file-tag'}">${x.kind==='document'||x.kind==='video'?'ИНСТРУКЦИЯ':'ФАЙЛ'}</span> ${kind(x.kind)} · ${size(x.size)}</small></div><button class="item-action" data-file="${esc(x.path)}">Открыть</button></article>`).join('');
- $('#emptyState').hidden=xs.length>0||!query;
+ $('#emptyState').hidden=xs.length>0;
  $('#emptyState').textContent=query?'Ничего не найдено. Попробуйте другое название.':'Введите название в поиск или откройте нужный раздел выше.';
  document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.cat===active));
 }
@@ -96,7 +96,7 @@ function openModal(title,desc,items,cat){
  const visibleItems=items.filter(x=>!(cat!=='item'&&RELATED_VIDEO_PATHS.has(x.path)));
  const makeRow=x=>{
   const info=resolved.get(x.path);
-  let action=x.kind==='video'?'<button data-watch="'+esc(x.path)+'">Смотреть</button>':
+  let action=x.kind==='video'?(info?'<button data-watch="'+esc(x.path)+'">Смотреть</button>':'<span class="asset-missing">Видео отсутствует в загрузке</span>'):
    x.kind==='document'?'<div class="doc-actions"><button data-read="'+esc(x.path)+'">Открыть</button><button data-download="'+esc(x.path)+'">Скачать</button></div>':
    info||x.content?'<button data-download="'+esc(x.path)+'">Скачать</button>':'<span class="asset-missing">Файл пока недоступен</span>';
   const related=(x.kind==='app'?(APP_VIDEOS[x.path]||[]):[]).map(p=>data.items.find(v=>v.path===p)).filter(Boolean).map(v=>{const vi=resolved.get(v.path);return `<div class="related-video"><span>▶ ${esc(v.name)}</span>${vi||v.content?'<button data-watch="'+esc(v.path)+'">Смотреть</button>':'<span class="asset-missing">Видео отсутствует в загрузке</span>'}</div>`;}).join('');
