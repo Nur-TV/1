@@ -64,3 +64,18 @@
 .asset-missing{display:inline-block;color:#ffca83;font-size:12px;line-height:1.45}
 
 .playlist-preview{display:block;width:100%;min-height:220px;max-height:62vh;resize:vertical;box-sizing:border-box;padding:12px;border:1px solid #294258;border-radius:10px;background:#07101b;color:#dce7f3;font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow:auto}
+
+/* Nur-TV usability improvements */
+.modal{scroll-behavior:smooth;scroll-padding-top:12px}
+#videoPlayer{scroll-margin-top:12px}
+.row-actions{display:flex;flex-direction:column;align-items:stretch;gap:7px;flex:none}
+.modal-row .guide-open{background:#193a2d;border-color:#5a9b69;color:#b8f2c5;font-weight:700}
+.modal-row .row-actions button{white-space:normal;max-width:210px}
+.guide-actions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.guide-link{border:1px solid #55764e;color:#b8ed9c;background:#102b22;border-radius:9px;padding:10px 13px;font-size:12px;cursor:pointer}
+.video-shell{display:grid;gap:10px}
+.site-video{width:100%;height:auto;max-height:68vh;aspect-ratio:16/9;object-fit:contain;background:#000}
+.video-help{padding:14px;border:1px solid #9a7142;background:#2c2419;border-radius:10px;color:#f3d9b2;font-size:12px;line-height:1.6}
+.video-help p{margin:6px 0 12px}
+.video-help button{border:1px solid #9a7142;border-radius:8px;padding:9px 13px;background:#49351e;color:#fff;cursor:pointer}
+@media(max-width:560px){.modal-row{align-items:stretch}.row-actions{width:100%;flex-direction:row;flex-wrap:wrap}.modal-row .row-actions button{max-width:none;flex:1}.site-video{max-height:55vh}}
