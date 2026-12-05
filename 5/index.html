@@ -14,7 +14,7 @@ h2{font-size:22px;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}p{font-size:1
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{padding:19px;background:#17283d;border:1px solid #304761;border-radius:15px;min-width:0}
 .card p{font-size:13px}.card ul,.card ol{padding-left:21px;color:#c5d2e1;font-size:13px;line-height:1.68}.card li{margin:5px 0}
 .feature{grid-column:1/-1;border-color:#47715e}.label{font-size:10px;letter-spacing:1.5px;color:#8ce5b5;font-weight:900;margin-bottom:9px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 13px;border-radius:9px;background:#167a4b;border:1px solid #2ca96f;color:white;text-decoration:none;font-size:12px;font-weight:800;text-align:center}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 13px;border-radius:9px;background:#167a4b;border:1px solid #2ca96f;color:white;text-decoration:none;font-size:12px;font-weight:800;text-align:center}
 a.btn.alt{background:#1d3854;border-color:#41617f}a.btn.gold{background:#76531c;border-color:#b88837}.small{font-size:11px!important;color:#91a7be!important}
 .steps{counter-reset:step;list-style:none;padding:0!important}.steps li{counter-increment:step;position:relative;padding-left:34px;margin:11px 0}
 .steps li:before{content:counter(step);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:7px;background:#216b9f;color:white;display:grid;place-items:center;font-size:11px;font-weight:900}
@@ -23,7 +23,16 @@ a.btn.alt{background:#1d3854;border-color:#41617f}a.btn.gold{background:#76531c;
 details{border-top:1px solid #30465e;padding:14px 0}details:last-child{border-bottom:1px solid #30465e}summary{cursor:pointer;font-size:14px;font-weight:800;color:#edf5ff;line-height:1.5}
 details p,details ul,details ol{margin:10px 0 0}details ul,details ol{padding-left:21px;color:#c5d2e1;font-size:13px;line-height:1.7}
 footer{padding:18px 0 28px;border-top:1px solid #31445b;color:#8ea2b9;font-size:12px;line-height:1.7}
-a:focus-visible,summary:focus-visible{outline:2px solid #8ce5b5;outline-offset:3px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #8ce5b5;outline-offset:3px}
+.viewer-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(3,9,17,.86);display:none;align-items:center;justify-content:center;padding:16px}
+.viewer-backdrop.open{display:flex}.viewer{width:min(900px,100%);max-height:92vh;overflow:auto;background:#14263a;border:1px solid #45617c;border-radius:16px;padding:18px;box-shadow:0 24px 80px #0009}
+.viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.viewer-head h2{margin:0;font-size:19px}
+.viewer-close{width:40px;height:40px;border:1px solid #49627c;border-radius:10px;background:#203950;color:#fff;font-size:25px;cursor:pointer}
+.viewer-video{width:100%;max-height:70vh;background:#000;border-radius:10px;display:block}
+.viewer-doc{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1b2b;border:1px solid #304761;border-radius:10px;padding:16px;color:#e3edf8;font-size:14px;line-height:1.75;max-height:68vh;overflow:auto}
+.viewer-status{color:#9eb2c9;font-size:13px;margin:8px 0}
+.viewer-error{color:#ffd4b9;background:#39261f;border:1px solid #704536;padding:12px;border-radius:9px}
+@media(max-width:650px){.viewer{padding:13px}.viewer-head h2{font-size:16px}.viewer-video{max-height:55vh}}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.feature{grid-column:auto}.intro{padding:16px}.card{padding:16px}}
 </style></head><body>
 <header><div class="wrap"><div class="brand">NUR-TV</div><h1>МАТЕРИАЛЫ NUR-TV</h1></div></header>
@@ -33,11 +42,11 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8ce5b5;outline-offset:3
 <section class="section"><div class="section-head"><h2>Приложения и файлы</h2><p>Все приложения из раздела «4) Ютуб и другое» основного каталога. Каждый файл можно скачать отдельно.</p></div>
 <div class="grid">
 <article class="card"><div class="label">ДЛЯ ANDROID TV И ПРИСТАВОК</div><h3>SmartTube</h3><p>Клиент для просмотра YouTube на Android TV. Обычно удобнее всего управлять им с телевизионного пульта. На обычном телефоне интерфейс может быть неудобен.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__SmartTube.apk">Скачать SmartTube APK · 21,6 МБ</a></div></article>
-<article class="card"><div class="label">YOUTUBE</div><h3>YouTube</h3><p>Отдельный APK с названием YouTube из каталога Nur-TV. Если он не подходит устройству или не запускается, можно попробовать другой вариант ниже.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__YouTube.apk">Скачать YouTube APK · 23,3 МБ</a></div></article>
-<article class="card feature"><div class="label">ОТДЕЛЬНОЕ ПРИЛОЖЕНИЕ ИЗ ВАШЕГО КАТАЛОГА</div><h3>«Установи это, чтобы работал YouTube»</h3><p>Это ещё один самостоятельный APK-файл. Он не тот же файл, что предыдущий YouTube. Скачайте именно его, если хотите проверить этот вариант из набора Nur-TV.</p><div class="actions"><a class="btn gold" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__.YouTube.apk">Скачать «Установи это…» APK · 25,2 МБ</a></div><p class="small">Ориентируйтесь на размер: этот файл около 25,2 МБ, обычный YouTube APK — около 23,3 МБ.</p></article>
+
+<article class="card feature"><div class="label">ОТДЕЛЬНОЕ ПРИЛОЖЕНИЕ ИЗ ВАШЕГО КАТАЛОГА</div><h3>«Установи это, чтобы работал YouTube»</h3><p>Это отдельный дополнительный APK из набора Nur-TV для решения проблемы с работой YouTube. Это не само приложение YouTube и не видеоплеер. Скачайте его только если следуете инструкции по настройке.</p><div class="actions"><a class="btn gold" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__.YouTube.apk">Скачать «Установи это…» APK · 25,2 МБ</a></div><p class="small">Это дополнительный установочный компонент размером около 25,2 МБ. Не путайте его с видеоплеером YouTube.</p></article>
 <article class="card"><div class="label">ВИДЕОСЕРВИС</div><h3>RuTube</h3><p>Приложение видеосервиса RuTube для просмотра доступного в самом сервисе контента.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__RuTube.apk">Скачать RuTube APK · 37,8 МБ</a></div></article>
 <article class="card"><div class="label">ВИДЕОСЕРВИС</div><h3>VK Видео</h3><p>Приложение VK Видео для просмотра роликов и другого контента платформы.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__VKVideo.apk">Скачать VK Видео APK · 36,3 МБ</a></div></article>
-<article class="card feature"><div class="label">ПРИЛОЖЕНИЕ + ИНСТРУКЦИЯ + ВИДЕО</div><h3>ByeByeDPI</h3><p>В каталоге рядом с приложением находятся текстовая инструкция по YouTube и видеоинструкция. Сначала ознакомьтесь с инструкцией, затем переходите к установке и проверке работы.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.apk">Скачать ByeByeDPI APK · 5,8 МБ</a><a class="btn alt" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__.YouTube.txt">Открыть текстовую инструкцию</a><a class="btn alt" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.mp4">Открыть видеоинструкцию · 82,8 МБ</a></div><div class="notice">Видеоинструкция весит около 83 МБ. Если она не открывается сразу, дождитесь загрузки файла или скачайте его заранее при стабильном интернете.</div></article>
+<article class="card feature"><div class="label">ПРИЛОЖЕНИЕ + ИНСТРУКЦИЯ + ВИДЕО</div><h3>ByeByeDPI</h3><p>В каталоге рядом с приложением находятся текстовая инструкция по YouTube и видеоинструкция. Сначала ознакомьтесь с инструкцией, затем переходите к установке и проверке работы.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.apk">Скачать ByeByeDPI APK · 5,8 МБ</a><button class="btn alt" type="button" data-open-document>Открыть текстовую инструкцию</button><button class="btn alt" type="button" data-open-video>Смотреть видеоинструкцию · 82,8 МБ</button></div><div class="notice">Видео открывается прямо на этой странице в видеоплеере. Текстовая инструкция также показывается здесь — скачивать эти материалы отдельно не нужно.</div></article>
 </div></section>
 
 <section class="section"><div class="section-head"><h2>Как установить приложение на телефон Android</h2><p>Если хотите смотреть видео непосредственно на смартфоне, скачивайте APK на сам телефон.</p></div><div class="card">
@@ -50,7 +59,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8ce5b5;outline-offset:3
 <li><strong>Откройте приложение.</strong> Нажмите «Открыть» или найдите значок в списке всех приложений.</li>
 <li><strong>Проверьте работу.</strong> Для онлайн-видеосервисов нужен интернет. Если приложение предлагает вход, вводите данные только на понятном вам экране авторизации и только от своего аккаунта.</li>
 </ol>
-<div class="info"><strong>Важно для телефона:</strong> SmartTube в первую очередь рассчитан на Android TV и управление пультом. Для смартфона удобнее проверить обычный YouTube APK или второй вариант «Установи это, чтобы работал YouTube». Совместимость зависит от версии Android и самого устройства.</div>
+<div class="info"><strong>Важно для телефона:</strong> SmartTube в первую очередь рассчитан на Android TV и управление пультом. Для смартфона используйте подходящее приложение из набора и следуйте текстовой инструкции рядом с ByeByeDPI. Совместимость зависит от версии Android и самого устройства.</div>
 </div></section>
 
 <section class="section"><div class="section-head"><h2>Как установить приложение на Android TV или ТВ-приставку</h2><p>Подойдёт для Android TV и Google TV. Внешний вид меню зависит от производителя телевизора и приставки.</p></div>
@@ -90,5 +99,29 @@ a:focus-visible,summary:focus-visible{outline:2px solid #8ce5b5;outline-offset:3
 <details><summary>Нужно ли устанавливать все приложения из раздела?</summary><p>Нет. Выберите только нужные. Например, для YouTube на приставке начните со SmartTube; остальные варианты можно оставить как альтернативу.</p></details>
 </div></section>
 </main>
+<div class="viewer-backdrop" id="viewerBackdrop" aria-hidden="true"><section class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle"><div class="viewer-head"><h2 id="viewerTitle">Материал Nur-TV</h2><button class="viewer-close" type="button" id="viewerClose" aria-label="Закрыть">×</button></div><div id="viewerContent"></div></section></div>
 <footer><div class="wrap">Nur-TV · Материалы YouTube и видеосервисов.<br>Совместимость приложений и доступность онлайн-сервисов зависят от устройства, версии системы, сети, провайдера и региона.</div></footer>
+<script>
+(()=> {
+ const backdrop=document.getElementById('viewerBackdrop'),content=document.getElementById('viewerContent'),title=document.getElementById('viewerTitle');
+ const videoUrl='https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.mp4';
+ const textUrl='https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__.YouTube.txt';
+ function openViewer(label){title.textContent=label;backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+ function closeViewer(){const v=content.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();}content.replaceChildren();backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ document.getElementById('viewerClose').addEventListener('click',closeViewer);
+ backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeViewer();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('open'))closeViewer();});
+ document.querySelector('[data-open-video]').addEventListener('click',()=>{
+  openViewer('Видеоинструкция ByeByeDPI');
+  const v=document.createElement('video');v.className='viewer-video';v.controls=true;v.playsInline=true;v.preload='metadata';v.controlsList='nodownload noplaybackrate';v.disablePictureInPicture=true;v.src=videoUrl;
+  const note=document.createElement('p');note.className='viewer-status';note.textContent='Видео воспроизводится прямо на странице. Если изображение не появляется, возможно, браузер устройства не поддерживает видеокодек.';
+  content.replaceChildren(v,note);v.load();
+ });
+ document.querySelector('[data-open-document]').addEventListener('click',async()=>{
+  openViewer('Текстовая инструкция по YouTube');content.innerHTML='<p class="viewer-status">Загружаем текстовую инструкцию…</p>';
+  try{const response=await fetch(textUrl);if(!response.ok)throw new Error('HTTP '+response.status);const text=await response.text();const doc=document.createElement('div');doc.className='viewer-doc';doc.textContent=text;content.replaceChildren(doc);}
+  catch(error){content.innerHTML='<p class="viewer-error">Не удалось загрузить текстовую инструкцию. Проверьте подключение и попробуйте ещё раз.</p><button class="btn alt" id="retryDocument" type="button">Повторить загрузку</button>';document.getElementById('retryDocument').addEventListener('click',()=>document.querySelector('[data-open-document]').click());}
+ });
+})();
+</script>
 </body></html>
