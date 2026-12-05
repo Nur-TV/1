@@ -1,60 +1,94 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101b2b">
-<meta name="description" content="Материалы Nur-TV: YouTube и видеосервисы.">
-<title>МАТЕРИАЛЫ NUR-TV</title>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2b"><meta name="description" content="Материалы Nur-TV: YouTube, SmartTube, ByeByeDPI, RuTube и VK Видео. Инструкции для телефона, Android TV и приставки.">
+<title>МАТЕРИАЛЫ NUR-TV — YouTube и видеосервисы</title>
 <style>
-:root{color-scheme:dark;font-family:Arial, sans-serif;background:#101b2b;color:#f4f7fb}
-*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:Arial,sans-serif;background:#101b2b;color:#f4f7fb}*{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse at 50% 0,#203d5d 0,#101b2b 62%);min-height:100vh}
-.wrap{width:min(900px,calc(100% - 30px));margin:auto}
-header{padding:27px 0 20px;border-bottom:1px solid #31445b}
-.brand{font-size:13px;font-weight:900;letter-spacing:3px;color:#8ce5b5}
-h1{font-size:clamp(28px,5vw,42px);margin:10px 0 0;letter-spacing:.3px}
-main{padding:28px 0 45px}
-.intro{padding:19px 20px;background:#17283d;border:1px solid #304761;border-radius:16px;margin-bottom:20px}
-h2{font-size:22px;margin:0 0 12px}
-p{font-size:15px;line-height:1.65;color:#c5d2e1;margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{padding:18px;background:#17283d;border:1px solid #304761;border-radius:15px;min-width:0}
-.card h3{margin:0 0 8px;font-size:18px}
-.card p{font-size:13px;margin-bottom:13px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 13px;border-radius:9px;background:#167a4b;border:1px solid #2ca96f;color:white;text-decoration:none;font-size:13px;font-weight:800}
-a.btn.alt{background:#1d3854;border-color:#41617f}
-.feature{grid-column:1/-1;border-color:#47715e}
-.label{font-size:10px;letter-spacing:1.5px;color:#8ce5b5;font-weight:900;margin-bottom:9px}
-footer{padding:18px 0 28px;border-top:1px solid #31445b;color:#8ea2b9;font-size:12px}
-a:focus-visible{outline:2px solid #8ce5b5;outline-offset:3px}
-@media(max-width:620px){.grid{grid-template-columns:1fr}.feature{grid-column:auto}.intro{padding:16px}}
-</style>
-</head>
-<body>
+.wrap{width:min(1040px,calc(100% - 30px));margin:auto}header{padding:25px 0 20px;border-bottom:1px solid #31445b}
+.brand{font-size:13px;font-weight:900;letter-spacing:3px;color:#8ce5b5}h1{font-size:clamp(28px,5vw,43px);margin:10px 0 0}
+main{padding:26px 0 46px}.intro{padding:20px;background:#17283d;border:1px solid #304761;border-radius:16px;margin-bottom:20px}
+h2{font-size:22px;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}p{font-size:14px;line-height:1.68;color:#c5d2e1;margin:0 0 10px}.intro p{font-size:15px;margin:0}
+.section{margin:27px 0}.section-head{margin-bottom:13px}.section-head p{margin:5px 0 0;color:#9eb2c9}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{padding:19px;background:#17283d;border:1px solid #304761;border-radius:15px;min-width:0}
+.card p{font-size:13px}.card ul,.card ol{padding-left:21px;color:#c5d2e1;font-size:13px;line-height:1.68}.card li{margin:5px 0}
+.feature{grid-column:1/-1;border-color:#47715e}.label{font-size:10px;letter-spacing:1.5px;color:#8ce5b5;font-weight:900;margin-bottom:9px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 13px;border-radius:9px;background:#167a4b;border:1px solid #2ca96f;color:white;text-decoration:none;font-size:12px;font-weight:800;text-align:center}
+a.btn.alt{background:#1d3854;border-color:#41617f}a.btn.gold{background:#76531c;border-color:#b88837}.small{font-size:11px!important;color:#91a7be!important}
+.steps{counter-reset:step;list-style:none;padding:0!important}.steps li{counter-increment:step;position:relative;padding-left:34px;margin:11px 0}
+.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:7px;background:#216b9f;color:white;display:grid;place-items:center;font-size:11px;font-weight:900}
+.notice{padding:13px 15px;border-radius:11px;background:#292619;border:1px solid #725d31;color:#f0dfb8;font-size:13px;line-height:1.6;margin:13px 0}
+.info{padding:13px 15px;border-radius:11px;background:#102b3c;border:1px solid #28546c;color:#c6e4f2;font-size:13px;line-height:1.6;margin:13px 0}
+details{border-top:1px solid #30465e;padding:14px 0}details:last-child{border-bottom:1px solid #30465e}summary{cursor:pointer;font-size:14px;font-weight:800;color:#edf5ff;line-height:1.5}
+details p,details ul,details ol{margin:10px 0 0}details ul,details ol{padding-left:21px;color:#c5d2e1;font-size:13px;line-height:1.7}
+footer{padding:18px 0 28px;border-top:1px solid #31445b;color:#8ea2b9;font-size:12px;line-height:1.7}
+a:focus-visible,summary:focus-visible{outline:2px solid #8ce5b5;outline-offset:3px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.feature{grid-column:auto}.intro{padding:16px}.card{padding:16px}}
+</style></head><body>
 <header><div class="wrap"><div class="brand">NUR-TV</div><h1>МАТЕРИАЛЫ NUR-TV</h1></div></header>
 <main class="wrap">
-<section class="intro">
-<h2>YouTube и видеосервисы</h2>
-<p>Выберите нужное приложение, скачайте APK и установите его. Для YouTube откройте текстовую инструкцию и видео рядом с ByeByeDPI. Если видео или сервис не загружается, результат зависит от сети, провайдера и региона.</p>
-</section>
-<section class="grid" aria-label="Приложения и инструкции">
-<article class="card"><div class="label">ДЛЯ ANDROID TV</div><h3>SmartTube</h3><p>Приложение для просмотра YouTube на Android TV и приставках.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__SmartTube.apk">Скачать APK</a></div></article>
-<article class="card"><div class="label">YOUTUBE</div><h3>YouTube</h3><p>Приложение YouTube из материалов Nur-TV.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__.YouTube.apk">Скачать APK</a></div></article>
-<article class="card"><div class="label">ВИДЕОСЕРВИС</div><h3>RuTube</h3><p>Приложение видеосервиса RuTube.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__RuTube.apk">Скачать APK</a></div></article>
-<article class="card"><div class="label">ВИДЕОСЕРВИС</div><h3>VK Видео</h3><p>Приложение VK Видео.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__VKVideo.apk">Скачать APK</a></div></article>
-<article class="card feature">
-<div class="label">МАТЕРИАЛЫ ДЛЯ YOUTUBE</div><h3>ByeByeDPI</h3>
-<p>Здесь находятся приложение, текстовая инструкция и видеоинструкция. Откройте инструкцию и видео перед использованием.</p>
-<div class="actions">
-<a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.apk">Скачать ByeByeDPI APK</a>
-<a class="btn alt" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__.YouTube.txt">Открыть текстовую инструкцию</a>
-<a class="btn alt" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.mp4">Открыть видеоинструкцию</a>
+<section class="intro"><h2>YouTube и видеосервисы</h2><p>Выберите нужное приложение, скачайте APK и установите его. Для YouTube откройте текстовую инструкцию и видео рядом с ByeByeDPI. Если видео или сервис не загружается, результат зависит от сети, провайдера и региона.</p></section>
+
+<section class="section"><div class="section-head"><h2>Приложения и файлы</h2><p>Все приложения из раздела «4) Ютуб и другое» основного каталога. Каждый файл можно скачать отдельно.</p></div>
+<div class="grid">
+<article class="card"><div class="label">ДЛЯ ANDROID TV И ПРИСТАВОК</div><h3>SmartTube</h3><p>Клиент для просмотра YouTube на Android TV. Обычно удобнее всего управлять им с телевизионного пульта. На обычном телефоне интерфейс может быть неудобен.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__SmartTube.apk">Скачать SmartTube APK · 21,6 МБ</a></div></article>
+<article class="card"><div class="label">YOUTUBE</div><h3>YouTube</h3><p>Отдельный APK с названием YouTube из каталога Nur-TV. Если он не подходит устройству или не запускается, можно попробовать другой вариант ниже.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__YouTube.apk">Скачать YouTube APK · 23,3 МБ</a></div></article>
+<article class="card feature"><div class="label">ОТДЕЛЬНОЕ ПРИЛОЖЕНИЕ ИЗ ВАШЕГО КАТАЛОГА</div><h3>«Установи это, чтобы работал YouTube»</h3><p>Это ещё один самостоятельный APK-файл. Он не тот же файл, что предыдущий YouTube. Скачайте именно его, если хотите проверить этот вариант из набора Nur-TV.</p><div class="actions"><a class="btn gold" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__.YouTube.apk">Скачать «Установи это…» APK · 25,2 МБ</a></div><p class="small">Ориентируйтесь на размер: этот файл около 25,2 МБ, обычный YouTube APK — около 23,3 МБ.</p></article>
+<article class="card"><div class="label">ВИДЕОСЕРВИС</div><h3>RuTube</h3><p>Приложение видеосервиса RuTube для просмотра доступного в самом сервисе контента.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__RuTube.apk">Скачать RuTube APK · 37,8 МБ</a></div></article>
+<article class="card"><div class="label">ВИДЕОСЕРВИС</div><h3>VK Видео</h3><p>Приложение VK Видео для просмотра роликов и другого контента платформы.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__VKVideo.apk">Скачать VK Видео APK · 36,3 МБ</a></div></article>
+<article class="card feature"><div class="label">ПРИЛОЖЕНИЕ + ИНСТРУКЦИЯ + ВИДЕО</div><h3>ByeByeDPI</h3><p>В каталоге рядом с приложением находятся текстовая инструкция по YouTube и видеоинструкция. Сначала ознакомьтесь с инструкцией, затем переходите к установке и проверке работы.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.apk">Скачать ByeByeDPI APK · 5,8 МБ</a><a class="btn alt" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__.YouTube.txt">Открыть текстовую инструкцию</a><a class="btn alt" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.mp4">Открыть видеоинструкцию · 82,8 МБ</a></div><div class="notice">Видеоинструкция весит около 83 МБ. Если она не открывается сразу, дождитесь загрузки файла или скачайте его заранее при стабильном интернете.</div></article>
+</div></section>
+
+<section class="section"><div class="section-head"><h2>Как установить приложение на телефон Android</h2><p>Если хотите смотреть видео непосредственно на смартфоне, скачивайте APK на сам телефон.</p></div><div class="card">
+<ol class="steps">
+<li><strong>Откройте эту страницу на телефоне.</strong> Подключитесь к Wi-Fi или мобильному интернету. Найдите карточку приложения и нажмите «Скачать APK».</li>
+<li><strong>Дождитесь окончания загрузки.</strong> Файл обычно появится в папке «Загрузки» / Download.</li>
+<li><strong>Откройте скачанный файл.</strong> Нажмите на уведомление о завершении загрузки или откройте приложение «Файлы» → «Загрузки» и выберите APK.</li>
+<li><strong>Разрешите установку, если Android спросит.</strong> Нажмите «Настройки» и включите разрешение «Разрешить установку из этого источника» для браузера или файлового менеджера, через который вы открыли файл. Названия пунктов могут отличаться.</li>
+<li><strong>Вернитесь к установке.</strong> После выдачи разрешения вернитесь к APK и нажмите «Установить». Дождитесь окончания процесса.</li>
+<li><strong>Откройте приложение.</strong> Нажмите «Открыть» или найдите значок в списке всех приложений.</li>
+<li><strong>Проверьте работу.</strong> Для онлайн-видеосервисов нужен интернет. Если приложение предлагает вход, вводите данные только на понятном вам экране авторизации и только от своего аккаунта.</li>
+</ol>
+<div class="info"><strong>Важно для телефона:</strong> SmartTube в первую очередь рассчитан на Android TV и управление пультом. Для смартфона удобнее проверить обычный YouTube APK или второй вариант «Установи это, чтобы работал YouTube». Совместимость зависит от версии Android и самого устройства.</div>
+</div></section>
+
+<section class="section"><div class="section-head"><h2>Как установить приложение на Android TV или ТВ-приставку</h2><p>Подойдёт для Android TV и Google TV. Внешний вид меню зависит от производителя телевизора и приставки.</p></div>
+<div class="grid">
+<article class="card"><div class="label">СПОСОБ 1 · СКАЧАТЬ ПРЯМО НА ПРИСТАВКУ</div><h3>Через браузер телевизора</h3><ol class="steps">
+<li>Подключите телевизор или приставку к интернету.</li><li>Откройте браузер на устройстве. Если браузера нет, используйте один из способов переноса ниже.</li><li>Откройте страницу Nur-TV и перейдите к нужному приложению.</li><li>Нажмите кнопку скачивания APK и дождитесь завершения загрузки.</li><li>Откройте приложение «Загрузки» или файловый менеджер.</li><li>Выберите APK. Если Android запросит разрешение на установку из этого источника, разрешите его для браузера или файлового менеджера.</li><li>Вернитесь к APK, нажмите «Установить», дождитесь завершения и выберите «Открыть».</li>
+</ol></article>
+<article class="card"><div class="label">СПОСОБ 2 · ЧЕРЕЗ USB-ФЛЕШКУ</div><h3>Перенести APK с компьютера или телефона</h3><ol class="steps">
+<li>Скачайте нужный APK на компьютер или телефон.</li><li>Скопируйте файл на USB-флешку. Не меняйте расширение .apk и не распаковывайте файл.</li><li>Безопасно извлеките флешку и подключите её к USB-порту телевизора или приставки.</li><li>Откройте файловый менеджер и найдите USB-накопитель.</li><li>Выберите APK-файл и нажмите «Установить».</li><li>Если система попросит разрешение на установку из этого источника, разрешите его для файлового менеджера, затем повторите открытие APK.</li><li>После установки приложение появится в списке программ.</li>
+</ol></article>
+<article class="card"><div class="label">СПОСОБ 3 · С ТЕЛЕФОНА НА ПРИСТАВКУ</div><h3>Передача файла по Wi-Fi</h3><ol class="steps">
+<li>Подключите телефон и приставку к одной домашней сети Wi-Fi.</li><li>Скачайте APK на телефон и убедитесь, что он находится в папке «Загрузки».</li><li>Используйте приложение для передачи файлов по локальной сети, установленное на обоих устройствах. Если такого приложения нет, его нужно отдельно установить; в этот набор Nur-TV оно не входит.</li><li>На телефоне выберите отправку файла и укажите нужный APK. На приставке откройте приём и подтвердите передачу.</li><li>После передачи откройте на приставке папку, куда был сохранён файл, и запустите APK.</li><li>Разрешите установку из этого источника, если Android попросит, и завершите установку.</li>
+</ol><div class="info">Если передача по Wi-Fi не получается, воспользуйтесь USB-флешкой: этот способ часто проще для устройств, которые не поддерживают передачу файлов между телефоном и телевизором.</div></article>
+<article class="card"><div class="label">ПОСЛЕ УСТАНОВКИ</div><h3>Где найти приложение на телевизоре</h3><ol class="steps">
+<li>Нажмите кнопку «Домой» на пульте.</li><li>Откройте раздел «Приложения» или «Все приложения».</li><li>Найдите установленную программу и запустите её.</li><li>Если приложение поддерживает добавление на главный экран, откройте его меню и выберите похожий пункт.</li><li>Для SmartTube используйте пульт: стрелки перемещают выбор, центральная кнопка подтверждает действие, кнопка «Назад» возвращает на предыдущий экран.</li>
+</ol></article>
 </div>
-</article>
+<div class="notice"><strong>Обратите внимание:</strong> APK предназначены для Android. На телевизорах Samsung с Tizen, LG с webOS, Apple TV и других устройствах без Android APK обычным способом не устанавливаются. На некоторых приставках производитель может ограничивать установку сторонних приложений.</div>
 </section>
+
+<section class="section"><div class="section-head"><h2>Как выбрать приложение</h2><p>Необязательно устанавливать всё сразу. Начните с одного приложения и проверьте его работу.</p></div><div class="card"><ul>
+<li><strong>Для Android TV и приставки:</strong> сначала попробуйте SmartTube — его интерфейс ориентирован на телевизор и пульт.</li>
+<li><strong>Для смартфона:</strong> попробуйте YouTube APK или отдельный вариант «Установи это, чтобы работал YouTube». SmartTube на телефоне может быть неудобен.</li>
+<li><strong>Если нужен другой видеосервис:</strong> установите RuTube или VK Видео.</li>
+<li><strong>Если YouTube не загружается:</strong> откройте текстовую инструкцию и видео рядом с ByeByeDPI. Результат сетевых настроек не гарантируется и зависит от провайдера, региона и подключения.</li>
+</ul></div></section>
+
+<section class="section"><div class="section-head"><h2>Если приложение не устанавливается или не работает</h2><p>Проверьте пункты по порядку, не меняя несколько настроек одновременно.</p></div><div class="card">
+<details><summary>Нажимаю «Скачать», но загрузка не начинается</summary><p>Проверьте интернет и свободное место. Попробуйте открыть ссылку ещё раз в другом браузере. На телевизоре загрузка больших файлов может идти медленно — дождитесь завершения и проверьте папку «Загрузки».</p></details>
+<details><summary>Файл скачался, но при открытии ничего не происходит</summary><p>Откройте файловый менеджер вручную и найдите APK в папке Download / Загрузки. Убедитесь, что имя файла заканчивается на .apk. Если загрузка оборвалась, скачайте файл повторно.</p></details>
+<details><summary>Появляется сообщение «Установка запрещена»</summary><p>Откройте настройки Android из сообщения и разрешите установку неизвестных приложений для программы, которой открываете APK: браузера, файлового менеджера или приложения передачи файлов. После этого вернитесь назад и повторите установку. Не включайте разрешение для приложений, которыми не пользуетесь.</p></details>
+<details><summary>Появляется «Приложение не установлено»</summary><ul><li>Проверьте свободную память.</li><li>Убедитесь, что APK полностью скачался.</li><li>Проверьте версию Android и совместимость приложения.</li><li>Если уже установлена другая версия приложения, возможен конфликт подписи или версии. Не удаляйте важные приложения, пока не понимаете последствия.</li></ul></details>
+<details><summary>Приложение установилось, но не открывается</summary><p>Перезагрузите устройство и попробуйте снова. Проверьте обновления системы, свободную память и дату/время. Некоторые APK не подходят отдельным моделям приставок или версиям Android.</p></details>
+<details><summary>YouTube открывается, но видео не воспроизводится</summary><p>Проверьте, воспроизводится ли видео в другом приложении и работает ли интернет на других сайтах. Откройте текстовую инструкцию и видео рядом с ByeByeDPI. Доступность YouTube зависит от сети, провайдера и региона.</p></details>
+<details><summary>На телевизоре неудобно управлять приложением</summary><p>Используйте приложение, рассчитанное на Android TV, например SmartTube. Если интерфейс APK создан для сенсорного телефона, некоторые кнопки могут быть недоступны с обычного пульта. Это может быть ограничением самого приложения.</p></details>
+<details><summary>Можно ли установить эти APK на любой телевизор?</summary><p>Нет. Набор предназначен прежде всего для Android, Android TV и Google TV. На Samsung Tizen, LG webOS и Apple TV APK напрямую не устанавливаются. Совместимость зависит от модели, версии Android, архитектуры и прошивки.</p></details>
+<details><summary>Нужно ли устанавливать все приложения из раздела?</summary><p>Нет. Выберите только нужные. Например, для YouTube на приставке начните со SmartTube; остальные варианты можно оставить как альтернативу.</p></details>
+</div></section>
 </main>
-<footer><div class="wrap">Nur-TV · Материалы YouTube и видеосервисов</div></footer>
-</body>
-</html>
+<footer><div class="wrap">Nur-TV · Материалы YouTube и видеосервисов.<br>Совместимость приложений и доступность онлайн-сервисов зависят от устройства, версии системы, сети, провайдера и региона.</div></footer>
+</body></html>
