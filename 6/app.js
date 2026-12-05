@@ -153,7 +153,7 @@ function openModal(title,desc,items,cat){
   const related=(x.kind==='app'?(APP_VIDEOS[x.path]||[]):[]).map(p=>data.items.find(v=>v.path===p)).filter(Boolean).map(v=>{const vi=resolved.get(v.path);return `<div class="related-video"><span>▶ ${esc(v.name)}</span>${isAvailable(v,vi)?'<button data-watch="'+esc(v.path)+'">Смотреть видео</button>':'<span class="asset-missing">Видео пока не опубликовано</span>'}</div>`;}).join('');
   const guideAction='<button class="guide-open" data-guide="'+esc(x.path)+'">Как использовать этот файл</button>';
   const labels={video:'ВИДЕОИНСТРУКЦИЯ',document:'ТЕКСТОВЫЙ ДОКУМЕНТ',app:'ПРИЛОЖЕНИЕ',playlist:'ПЛЕЙЛИСТ',game:'ИГРА',file:'ФАЙЛ'};
-   return `<div class="modal-row kind-${x.kind}"><div><span class="type-tag kind-tag-${x.kind} ${x.kind==='document'||x.kind==='video'?'instruction-tag':'file-tag'}>${labels[x.kind]||'ФАЙЛ'}</span><b>${esc(x.name)}</b><small>${kind(x.kind)} · ${size(x.size)}</small><p class="item-hint">${esc(fileHint(x))}</p>${related}</div><div class="row-actions">${guideAction}${action}</div></div>`;
+   return `<div class="modal-row kind-${x.kind}"><div><span class="type-tag kind-tag-${x.kind} ${x.kind==='document'||x.kind==='video'?'instruction-tag':'file-tag'}">${labels[x.kind]||'ФАЙЛ'}</span><b>${esc(x.name)}</b><small>${kind(x.kind)} · ${size(x.size)}</small><p class="item-hint">${esc(fileHint(x))}</p>${related}</div><div class="row-actions">${guideAction}${action}</div></div>`;
  };
  const instructions=visibleItems.filter(x=>x.kind==='document'||x.kind==='video');
  const files=visibleItems.filter(x=>x.kind!=='document'&&x.kind!=='video');
