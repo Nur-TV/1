@@ -158,3 +158,15 @@ body{font-size:17px!important;line-height:1.62}
  .install-notice{padding:18px!important}.install-notice-title{font-size:21px!important}
  .install-notice p,.install-notice li{font-size:15px!important}
 }
+
+
+/* Главная страница: обязательное предупреждение до каталога */
+.landing-warning{max-width:1160px;margin:22px auto 0;padding:22px 25px;border:2px solid #d6a64f;background:linear-gradient(110deg,#3b2e1b,#28251f);box-shadow:0 12px 30px #0004;align-items:center;gap:18px}
+.landing-warning .notice-icon{width:42px;height:42px;font-size:23px;border:2px solid #e1ad4e;color:#ffe09a}
+.landing-warning-copy{flex:1;min-width:0}
+.landing-warning-copy strong{display:block;color:#ffe09a;font-size:18px;line-height:1.35;font-weight:900}
+.landing-warning-copy p{margin:6px 0 0;color:#fff0d0;font-size:15px;line-height:1.65}
+.landing-warning-link{flex:none;padding:13px 17px;border-radius:10px;background:#ffe09a;color:#241b0e;font-size:13px;font-weight:900;white-space:nowrap}
+.landing-warning-link span{margin-left:8px;font-size:17px}
+@media(max-width:850px){.landing-warning{margin:16px 16px 0;align-items:flex-start;flex-wrap:wrap}.landing-warning-copy{flex:1 1 calc(100% - 65px)}.landing-warning-link{margin-left:60px}}
+@media(max-width:560px){.landing-warning{padding:16px;margin:12px 12px 0;gap:12px}.landing-warning .notice-icon{width:34px;height:34px;font-size:19px}.landing-warning-copy{flex-basis:calc(100% - 48px)}.landing-warning-copy strong{font-size:16px}.landing-warning-copy p{font-size:14px;line-height:1.6}.landing-warning-link{margin-left:46px;padding:12px 14px;font-size:13px}}
