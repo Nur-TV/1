@@ -80,8 +80,10 @@
 .video-help button{border:1px solid #9a7142;border-radius:8px;padding:9px 13px;background:#49351e;color:#fff;cursor:pointer}
 @media(max-width:560px){.modal-row{align-items:stretch}.row-actions{width:100%;flex-direction:row;flex-wrap:wrap}.modal-row .row-actions button{max-width:none;flex:1}.site-video{max-height:55vh}}
 
-.device-step{display:flex;flex-direction:column;align-items:flex-start}
-.device-label{font-size:11px;color:#a8bacb;margin:4px 0}
-.device-select{width:100%;padding:11px 12px;border:1px solid #45627a;border-radius:9px;background:#0b1a2a;color:#e5eef7;font:inherit;font-size:12px}
-.device-advice{min-height:68px;font-size:11px!important;line-height:1.6!important;color:#a9c2d5!important}
-.device-next{border:1px solid #5b9669;border-radius:9px;background:#183628;color:#c3f1c8;padding:10px 12px;font-size:11px;cursor:pointer}
+.install-notice{margin:18px 0 20px;padding:20px 22px;border:2px solid #d59a43;border-radius:14px;background:linear-gradient(135deg,#332817,#241f19);color:#fff1d6;box-shadow:0 8px 26px rgba(0,0,0,.2)}
+.install-notice-title{font-size:clamp(18px,2.4vw,25px);font-weight:900;line-height:1.25;letter-spacing:.02em;color:#ffd27d;margin-bottom:12px}
+.install-notice p{font-size:15px;line-height:1.55;margin:8px 0}
+.install-notice ol{margin:12px 0;padding-left:23px}
+.install-notice li{font-size:15px;line-height:1.6;margin:8px 0;padding-left:3px}
+.install-notice-foot{border-top:1px solid rgba(255,210,125,.25);padding-top:10px;color:#ffdca2;font-weight:700}
+@media(max-width:560px){.install-notice{padding:16px}.install-notice-title{font-size:19px}.install-notice p,.install-notice li{font-size:14px}}
