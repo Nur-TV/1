@@ -39,7 +39,7 @@ const APP_VIDEOS={
 'Премиум +/5) 18+/Lampa.apk':['Премиум +/5) 18+/Lampa 18+.mp4']
 };
 const RELATED_VIDEO_PATHS=new Set(Object.values(APP_VIDEOS).flat());
-let data=null,assets=[],resolved=new Map(),active='all',query='';const $=s=>document.querySelector(s);
+let data=null,assets=[],resolved=new Map();const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-zа-яё0-9]/gi,'');
 const size=n=>n>1073741824?(n/1073741824).toFixed(2)+' ГБ':n>1048576?(n/1048576).toFixed(1)+' МБ':Math.max(1,Math.round(n/1024))+' КБ';
@@ -68,18 +68,6 @@ function resolve(){
   });
   resolved.set(x.path,{asset:candidates[0]});used.add(candidates[0].name);
  }
-}
-function filtered(){
- if(!query.trim())return [];
- return data.items.filter(x=>(active==='all'||x.category===active)&&(`${x.name} ${x.path} ${kind(x.kind)}`).toLowerCase().includes(query.toLowerCase()));
-}
-function render(){
- const xs=filtered();$('#resultsCount').textContent=query?`${xs.length} материалов`:'';
- $('#resultsTitle').textContent=query?'Результаты поиска':'Выберите нужный раздел';
- $('#itemsGrid').innerHTML=xs.map(x=>`<article class="item-card"><div class="item-icon">${ICON[x.kind]||'↗'}</div><div class="item-info"><strong>${esc(x.name)}</strong><small><span class="type-tag ${x.kind==='document'||x.kind==='video'?'instruction-tag':'file-tag'}">${x.kind==='document'||x.kind==='video'?'ИНСТРУКЦИЯ':'ФАЙЛ'}</span> ${kind(x.kind)} · ${size(x.size)}</small></div><button class="item-action" data-file="${esc(x.path)}">Открыть</button></article>`).join('');
- $('#emptyState').hidden=xs.length>0;
- $('#emptyState').textContent=query?'Ничего не найдено. Попробуйте другое название.':'Введите название в поиск или откройте нужный раздел выше.';
- document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.cat===active));
 }
 function fileHint(x){
  if(x.kind==='document')return 'Текстовая инструкция. Сначала откройте и прочитайте её; если внутри есть ссылка, скопируйте её кнопкой рядом.';
@@ -152,6 +140,5 @@ async function download(path){
   const a=document.createElement('a');a.href=href;a.download=x.siteFile?x.siteFile.split('/').pop():x.name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
  }catch(e){alert(e.message);}
 }
-document.addEventListener('click',e=>{const copy=e.target.closest('[data-copy]');if(copy){copyToClipboard(copy.dataset.copy,copy);return;}const all=e.target.closest('[data-copy-all]');if(all){copyToClipboard(currentDocText,all);return;}const f=e.target.closest('.filter');if(f){active=f.dataset.cat;render();return;}const c=e.target.closest('[data-open]');if(c){const k=c.dataset.open;openModal(CAT[k].title,CAT[k].desc,data.items.filter(x=>x.category===k),k);return;}const b=e.target.closest('[data-file]');if(b){const x=data.items.find(y=>y.path===b.dataset.file);if(x)openModal(x.name,`${kind(x.kind)} · ${size(x.size)}. ${fileHint(x)}`,[x],'item');return;}const w=e.target.closest('[data-watch]');if(w){watch(w.dataset.watch);return;}const read=e.target.closest('[data-read]');if(read){readDoc(read.dataset.read);return;}const d=e.target.closest('[data-download]');if(d)download(d.dataset.download);});
-$('#search').addEventListener('input',e=>{query=e.target.value;render();});$('#modalClose').addEventListener('click',()=>$('#modal').hidden=true);$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').hidden=true;});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true;});
-Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('release-assets.json').then(r=>r.json())]).then(([d,a])=>{data=d;assets=Array.isArray(a)?a:[];resolve();render();}).catch(()=>{$('#itemsGrid').innerHTML='<p class="empty-state">Не удалось загрузить каталог или список файлов GitHub. Обновите страницу через минуту.</p>';});
+document.addEventListener('click',e=>{const copy=e.target.closest('[data-copy]');if(copy){copyToClipboard(copy.dataset.copy,copy);return;}const all=e.target.closest('[data-copy-all]');if(all){copyToClipboard(currentDocText,all);return;}const c=e.target.closest('[data-open]');if(c){const k=c.dataset.open;openModal(CAT[k].title,CAT[k].desc,data.items.filter(x=>x.category===k),k);return;}const b=e.target.closest('[data-file]');if(b){const x=data.items.find(y=>y.path===b.dataset.file);if(x)openModal(x.name,`${kind(x.kind)} · ${size(x.size)}. ${fileHint(x)}`,[x],'item');return;}const w=e.target.closest('[data-watch]');if(w){watch(w.dataset.watch);return;}const read=e.target.closest('[data-read]');if(read){readDoc(read.dataset.read);return;}const d=e.target.closest('[data-download]');if(d)download(d.dataset.download);});$('#modalClose').addEventListener('click',()=>$('#modal').hidden=true);$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').hidden=true;});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true;});
+Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('release-assets.json').then(r=>r.json())]).then(([d,a])=>{data=d;assets=Array.isArray(a)?a:[];resolve();}).catch(()=>{$('#modalItems').innerHTML='<p class="empty-state">Не удалось загрузить каталог или список файлов GitHub. Обновите страницу через минуту.</p>';});
