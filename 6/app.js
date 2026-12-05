@@ -26,6 +26,11 @@ const VIDEO_ASSETS={
 'Премиум +/Ускорение и оптимизация ТВ/Ускорение и оптимизация.mp4':'PART_006__.+__.__.mp4'
 };
 const DIRECT_ASSETS={
+'Как скачать на ПК.mp4':'Как скачать на ПК.mp4',
+'Премиум +/2) Телевидение/IPTV/IPTV Инструкция.mp4':'IPTV Инструкция.mp4',
+'Премиум +/3) Кинотеатры/NUM Кино.apk':'NUM Кино.apk',
+'Премиум +/3) Кинотеатры/Просмотр Торрентов для Яндекс, Сбер и Ноу Нейм Китайцев/1.2) TorrServe на Android.mp4':'1.2) TorrServe на Android.mp4',
+'Премиум +/5) 18+/Каналы и Казино/Плеера/OTT-Navigator-1.7.3.1.apk':'OTT-Navigator-1.7.3.1.apk',
 'Премиум +/3) Кинотеатры/Lampa/Lampa Инструкция по пользованию.mp4':'Lampa.mp4',
 'Премиум +/2) Телевидение/IPTV/Плейлисты файлами/Плейлист любительский .m3u':'default.m3u'
 };
@@ -192,7 +197,7 @@ async function readDoc(path){
  const x=data.items.find(y=>y.path===path),info=resolved.get(path),host=$('#videoPlayer');
  try{
   if(x?.content){if(x.kind==='playlist')renderPlaylist(x.content);else renderDocument(x.content);return;}
-  let href;if(info?.asset)href=url(info.asset);else if(info?.chunks?.length&&info.chunks.every(Boolean))href=await combine(info,'text/plain');else throw Error('Текстовая инструкция пока отсутствует в хранилище.');
+  let href;if(x?.siteFile)href=x.siteFile;else if(info?.asset)href=url(info.asset);else if(info?.chunks?.length&&info.chunks.every(Boolean))href=await combine(info,'text/plain');else throw Error('Текстовая инструкция пока отсутствует в хранилище.');
   const r=await fetch(href);if(!r.ok)throw Error('Не удалось открыть текст.');const text=await r.text();if(x.kind==='playlist')renderPlaylist(text);else renderDocument(text);
  }catch(e){host.innerHTML=`<p class="player-error">${esc(e.message)}</p>`;revealViewer();}
 }
@@ -210,8 +215,8 @@ async function download(path){
  const x=data.items.find(y=>y.path===path),info=resolved.get(path);
  try{
   let href;if(x?.content)href=URL.createObjectURL(new Blob([x.content],{type:'text/plain;charset=utf-8'}));
-  else if(info?.asset)href=url(info.asset);else if(info?.chunks?.length&&info.chunks.every(Boolean))href=await combine(info,'application/octet-stream');else throw Error('Файл пока отсутствует в хранилище.');
-  const a=document.createElement('a');a.href=href;a.download=x.siteFile?x.siteFile.split('/').pop():x.name;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  else if(x?.siteFile)href=x.siteFile;else if(info?.asset)href=url(info.asset);else if(info?.chunks?.length&&info.chunks.every(Boolean))href=await combine(info,'application/octet-stream');else throw Error('Файл пока отсутствует в хранилище.');
+  const a=document.createElement('a');a.href=href;a.download=x?.name?(x.kind==='playlist'&&!/\.[a-z0-9]{1,6}$/i.test(x.name)?x.name+'.m3u':x.name):'download';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
  }catch(e){alert(e.message);}
 }
 function previewImage(path){const x=data.items.find(y=>y.path===path),info=resolved.get(path),host=$('#videoPlayer');stopVideo();if(!info?.asset){host.innerHTML='<p class="player-error">Изображение не найдено в опубликованных файлах.</p>';revealViewer();return;}const wrap=document.createElement('figure');wrap.className='image-preview';const img=document.createElement('img');img.src=url(info.asset);img.alt=x?.name||'Изображение';img.loading='eager';img.addEventListener('error',()=>{wrap.innerHTML='<p class="player-error">Не удалось показать изображение. Проверьте подключение и попробуйте скачать файл.</p>';});const caption=document.createElement('figcaption');caption.textContent=x?.name||'Изображение';wrap.append(img,caption);host.replaceChildren(wrap);revealViewer();}
