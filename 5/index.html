@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="Nur-TV Premium — VPN, AmneziaWG, настройка доступа к YouTube, инструкции и загрузки.">
+<title>Nur-TV Premium — VPN и YouTube</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#f5f7fb;background:#08111f;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#18385b 0,#08111f 54%);min-height:100vh}
+a{color:#8bc5ff}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+header{padding:22px 0 18px;border-bottom:1px solid #20344d;background:#091321cc}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:900;letter-spacing:3px;color:#dcecff;text-decoration:none;font-size:15px}
+.brand span{color:#36d47c}
+.top small{display:block;color:#7790ae;font-size:9px;letter-spacing:4px;margin-top:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a,.back{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border:1px solid #2a405b;border-radius:10px;text-decoration:none;color:#cfe2fa;background:#122137;font-size:13px;font-weight:700}
+.hero{padding:34px 0 26px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#6fe0a1;font-weight:800}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.04;margin:12px 0}
+h1 span{color:#71dfa3}
+.lead{max-width:780px;color:#b5c5d9;font-size:16px;line-height:1.65;margin:0}
+.alert{margin-top:22px;padding:17px 18px;border:1px solid #735b2b;border-radius:15px;background:linear-gradient(120deg,#302716,#1a1d26);color:#f7e5b9;line-height:1.55}
+.alert strong{color:#ffe09a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 30px}
+.card{min-width:0;padding:21px;border:1px solid #263d58;border-radius:18px;background:linear-gradient(145deg,#14263c,#0f1b2b);box-shadow:0 12px 32px #0003}
+.card.full{grid-column:1/-1}
+.card h2{font-size:21px;margin:0 0 9px}
+.card h3{font-size:16px;margin:18px 0 8px;color:#dcecff}
+.card p,.card li{color:#b8c7d9;line-height:1.62;font-size:14px}
+.card p{margin:8px 0}
+.card ol,.card ul{padding-left:22px;margin:9px 0}
+.kicker{font-size:10px;letter-spacing:1.6px;color:#7ea4ce;font-weight:800;margin-bottom:8px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.btn{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:0 15px;border-radius:10px;background:#1769b7;color:white;text-decoration:none;font-size:13px;font-weight:800;border:1px solid #3986d0}
+.btn.green{background:#12864c;border-color:#27b96d}
+.btn.ghost{background:#172a42;border-color:#38516e;color:#d8e9ff}
+.tag{display:inline-block;padding:5px 8px;border-radius:7px;background:#1d3851;color:#9fd1ff;font-size:10px;font-weight:800;letter-spacing:.6px}
+.note{padding:13px 15px;border-left:3px solid #4d9ee6;background:#10243a;border-radius:0 10px 10px 0;color:#c5d6e9;font-size:13px;line-height:1.55;margin-top:13px}
+.warn{border-left-color:#e4aa45;background:#2a2419;color:#f2dfb6}
+.steps{counter-reset:step;list-style:none;padding:0!important}
+.steps li{counter-increment:step;position:relative;padding-left:38px;margin:13px 0}
+.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#1769b7;color:white;font-weight:900;font-size:12px}
+.faq details{border-top:1px solid #293e56;padding:13px 0}
+.faq summary{cursor:pointer;font-weight:800;color:#e5effb;font-size:14px}
+.faq details p{margin:10px 0 0}
+footer{padding:22px 0 34px;border-top:1px solid #20344d;color:#8195ad;font-size:12px;line-height:1.6}
+footer a{color:#9bc9fa}
+a:focus-visible,summary:focus-visible{outline:0;background:#16c75a!important;color:white!important;box-shadow:none}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.card.full{grid-column:auto}.top{align-items:flex-start;flex-direction:column}.hero{padding-top:27px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="https://nur-tv.github.io/1/6/">NUR<span>-TV</span><small>PREMIUM · VPN CENTER</small></a>
+<nav><a href="#quick">Быстрый старт</a><a href="#amnezia">AmneziaWG</a><a href="#youtube">YouTube</a><a href="#help">Помощь</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">NUR-TV PREMIUM / РАЗДЕЛ 05</div>
+<h1>VPN и доступ к <span>YouTube</span></h1>
+<p class="lead">Здесь собраны сетевые инструменты, инструкции по AmneziaWG, создание собственного VPN-сервера, импорт конфигураций и способы проверить, почему YouTube не загружается. Начинайте с быстрого старта — он подскажет, какой путь подходит именно вашей ситуации.</p>
+<div class="alert"><strong>Важно:</strong> VPN-приложение, VPN-протокол и VPN-сервер — не одно и то же. AmneziaWG — это протокол и клиент. Для подключения нужен настоящий сервер и выданный им конфигурационный файл. Нельзя заменить Cloudflare одной случайной строкой адреса или сгенерировать рабочие ключи без сервера.</div>
+</section>
+
+<section id="quick" class="grid">
+<article class="card">
+<div class="kicker">ВАРИАНТ 01 · УЖЕ ЕСТЬ В ПАКЕТЕ</div>
+<h2>ByeByeDPI</h2><span class="tag">НЕ VPN</span>
+<p>Сетевой инструмент для Android, Android TV и совместимых приставок. Он пытается изменить обработку соединения, чтобы отдельные сайты и сервисы открывались без полноценного VPN-туннеля. Результат зависит от провайдера и сети.</p>
+<div class="actions">
+<a class="btn green" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.apk">Скачать APK · 5,8 МБ</a>
+<a class="btn ghost" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.mp4">Видеоинструкция</a>
+</div>
+<h3>Как установить</h3>
+<ol class="steps">
+<li>Скачайте APK на устройство.</li>
+<li>Откройте файл через «Загрузки» или файловый менеджер.</li>
+<li>Если Android запретит установку, откройте предложенные настройки и разрешите установку из этого источника.</li>
+<li>Вернитесь к файлу и завершите установку.</li>
+<li>Откройте приложение, прочитайте его подсказки и только затем запускайте сетевой режим.</li>
+</ol>
+<div class="note warn">Не включайте одновременно несколько DPI-инструментов и VPN-клиентов. Если после включения пропал интернет, полностью остановите ByeByeDPI, отключите VPN, затем проверьте обычное соединение.</div>
+</article>
+
+<article class="card">
+<div class="kicker">ВАРИАНТ 02 · СОХРАНЯЕМ ПРИВЫЧНОЕ ПРИЛОЖЕНИЕ</div>
+<h2>AmneziaWG</h2><span class="tag">НУЖЕН СВОЙ СЕРВЕР / ГОТОВЫЙ КОНФИГ</span>
+<p>Если хотите оставить именно AmneziaWG, используйте сервер, на котором установлен AmneziaWG, и импортируйте выданный сервером оригинальный файл .conf. Старые Cloudflare WARP-профили не превращаются в профили другого сервера простой заменой Endpoint.</p>
+<div class="actions">
+<a class="btn green" href="https://amnezia.org/ru/downloads">Официальные загрузки Amnezia</a>
+<a class="btn ghost" href="https://docs.amnezia.org/ru/documentation/instructions/use-amneziawg-app/">Инструкция AmneziaWG</a>
+</div>
+<h3>Как подключить новый сервер</h3>
+<ol class="steps">
+<li>Установите официальное приложение AmneziaVPN — оно нужно для настройки сервера. Это отдельное приложение от AmneziaWG.</li>
+<li>Получите доступ к Linux VPS: IP сервера, SSH-пользователь и пароль либо закрытый SSH-ключ.</li>
+<li>В AmneziaVPN нажмите «Добавить» → «Self-hosted VPN» и введите данные сервера.</li>
+<li>Выберите автоматическую установку AmneziaWG либо установите протокол вручную.</li>
+<li>После установки создайте отдельное клиентское подключение для каждого устройства.</li>
+<li>В параметрах экспорта выберите «Оригинальный формат AmneziaWG», сохраните .conf и перенесите его на нужное устройство.</li>
+<li>В AmneziaWG нажмите «Добавить туннель» → «Создать из файла или архива», выберите .conf и подключитесь.</li>
+</ol>
+<div class="note">Официальная пошаговая инструкция установки сервера: <a href="https://docs.amnezia.org/ru/documentation/instructions/install-vpn-on-server/">открыть руководство Amnezia</a>.</div>
+</article>
+
+<article id="youtube" class="card">
+<div class="kicker">ВАРИАНТ 03 · ЕСЛИ НУЖЕН ТОЛЬКО YOUTUBE</div>
+<h2>Настройка доступа к YouTube</h2>
+<p>Сначала определите, что именно не работает: сам YouTube, все сервисы Google или весь интернет после включения сетевого инструмента.</p>
+<ol>
+<li>Проверьте YouTube без VPN и без ByeByeDPI.</li>
+<li>Остановите другие VPN, прокси и DPI-приложения.</li>
+<li>Запустите только один инструмент и проверьте воспроизведение.</li>
+<li>Если приложение сообщает «Подключено», но сайты не открываются, это ещё не доказывает, что туннель передаёт данные.</li>
+<li>Проверьте тот же инструмент в другой сети, если такая возможность есть.</li>
+</ol>
+<div class="note warn">Если задача — оставить российский IP для обычных приложений, а через VPN направить только YouTube, потребуется раздельное туннелирование. Оно есть в AmneziaVPN на Android, но не следует считать, что такая настройка доступна в отдельном приложении AmneziaWG.</div>
+<a class="btn ghost" href="https://docs.amnezia.org/ru/documentation/instructions/vpn-split-tunneling/">Инструкция по раздельному туннелированию</a>
+</article>
+
+<article class="card">
+<div class="kicker">ВАРИАНТ 04 · БЕСПЛАТНЫЙ СЕРВЕР</div>
+<h2>Собственный бесплатный VPS</h2>
+<p>Для настоящего AmneziaWG нужен сервер с публичным IP и возможностью принимать UDP-соединения. Иногда облачные платформы предлагают бесплатный тариф, но наличие свободной виртуальной машины, лимиты и дальнейшая доступность зависят от провайдера.</p>
+<h3>Что понадобится</h3>
+<ul>
+<li>Linux VPS с публичным IPv4;</li>
+<li>доступ администратора по SSH;</li>
+<li>достаточный сетевой лимит;</li>
+<li>открытый UDP-порт, выбранный при установке AmneziaWG.</li>
+</ul>
+<p><strong>Oracle Cloud Free Tier</strong> можно рассматривать как экспериментальный вариант, но нельзя обещать, что бесплатный сервер получится создать в нужном регионе или что он будет доступен без перерывов.</p>
+<div class="actions">
+<a class="btn ghost" href="https://www.oracle.com/cloud/free/">Oracle Cloud Free Tier</a>
+<a class="btn ghost" href="https://docs.amnezia.org/ru/documentation/supported-linux-os-for-vps/">Требования к VPS</a>
+</div>
+<div class="note warn">Не скачивайте случайные «бесплатные конфиги AmneziaWG» из неизвестных каналов. Владелец чужого сервера может видеть сетевые метаданные и управлять доступом. Бесплатность не означает безопасность или стабильность.</div>
+</article>
+
+<article id="amnezia" class="card full">
+<div class="kicker">ВАЖНЫЕ РАЗЛИЧИЯ</div>
+<h2>Что именно меняется при переходе с Cloudflare</h2>
+<div class="grid" style="margin:12px 0 0">
+<div class="note"><strong>Остаётся:</strong><br>приложение AmneziaWG, формат конфигурации, схема импорта, протокол AmneziaWG — если новый сервер его поддерживает.</div>
+<div class="note"><strong>Меняется:</strong><br>серверный IP / домен, порт, серверный публичный ключ, клиентские ключи и адреса, параметры маскировки, выданные новым сервером.</div>
+</div>
+<p>Не переносите вслепую старые значения I1/I2, H1–H4 и Jc/Jmin/Jmax из WARP-профилей на новый сервер. Маскировка клиента должна совпадать с серверной настройкой. Самостоятельно придумывать эти значения нельзя.</p>
+<h3>Как экспортировать конфигурацию для AmneziaWG</h3>
+<ol class="steps">
+<li>Откройте AmneziaVPN на устройстве, где настроен доступ к Self-hosted серверу.</li>
+<li>Откройте меню «Поделиться».</li>
+<li>Выберите пользователя, сервер и протокол AmneziaWG.</li>
+<li>В поле формата выберите «Оригинальный формат AmneziaWG».</li>
+<li>Нажмите «Поделиться» и сохраните файл .conf.</li>
+<li>Передайте конфигурацию только на своё устройство. Не публикуйте её на сайте и не отправляйте посторонним.</li>
+</ol>
+<div class="note">Подробности: <a href="https://docs.amnezia.org/ru/documentation/instructions/use-amneziawg-app/">официальная инструкция по AmneziaWG</a>.</div>
+</article>
+
+<article id="help" class="card full faq">
+<div class="kicker">ПОМОЩЬ И ДИАГНОСТИКА</div>
+<h2>Частые проблемы</h2>
+<details><summary>AmneziaWG показывает «Подключено», но интернет не работает</summary><p>Проверьте, что профиль создан именно для этого сервера, Endpoint и порт актуальны, а сервер запущен. Убедитесь, что на сервере открыт UDP-порт. Проверьте DNS и AllowedIPs. Не меняйте ключи и параметры маскировки наугад.</p></details>
+<details><summary>После запуска ByeByeDPI пропал интернет</summary><p>Остановите приложение через его кнопку Stop/Отключить. Затем принудительно закройте приложение, выключите другие VPN-профили и проверьте доступ без сетевых инструментов. Если интернет не вернулся, перезагрузите устройство и роутер.</p></details>
+<details><summary>Можно ли вставить новый IP вместо Cloudflare Endpoint?</summary><p>Нет. Новый сервер должен быть настроен под WireGuard/AmneziaWG и выдать согласованные ключи, адрес клиента, публичный ключ сервера, порт и параметры маскировки. Простая подмена адреса не создаёт сервер.</p></details>
+<details><summary>Будет ли российский IP, если VPN включён?</summary><p>При полном туннеле внешние сайты обычно видят IP VPN-сервера. Чтобы обычные приложения шли напрямую, а выбранные через VPN, используйте раздельное туннелирование в приложении, которое эту функцию поддерживает.</p></details>
+<details><summary>Можно ли использовать один конфиг на телефоне и приставке?</summary><p>Лучше создавать отдельного пользователя или отдельную конфигурацию для каждого устройства. Так проще отключить потерянное устройство и избежать конфликтов маршрутизации и ключей.</p></details>
+<details><summary>Почему мы не положили готовые 4 или 40 конфигов?</summary><p>Потому что без действующего сервера нельзя создать рабочие профили. Файлы с выдуманными IP, ключами и Endpoint будут выглядеть как конфиги, но подключаться не смогут. Здесь будут размещаться только проверенные файлы, созданные реальным сервером.</p></details>
+</article>
+</section>
+</main>
+<footer><div class="wrap">Nur-TV Premium · Раздел VPN и YouTube · <a href="https://nur-tv.github.io/1/6/">Вернуться в основной каталог</a><br>Сторонние приложения и серверы имеют собственные условия использования. Ссылки на документацию ведут на официальные ресурсы разработчиков.</div></footer>
+<script>
+(()=>{const links=[...document.querySelectorAll('a,summary')];let i=0;const paint=n=>{i=Math.max(0,Math.min(links.length-1,n));links.forEach((x,k)=>{x.style.outline='none';x.style.background=k===i?'#16c75a':'';x.style.color=k===i?'#fff':'';});links[i]?.scrollIntoView({block:'nearest',behavior:'smooth'});};document.addEventListener('keydown',e=>{if(!/Android|GoogleTV|AFT|SmartTV/i.test(navigator.userAgent))return;let d=({ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1})[e.key];if(d){e.preventDefault();paint(i+d)}else if(e.key==='Enter'&&document.activeElement===document.body){e.preventDefault();links[i]?.click()}});})();
+</script>
+</body>
+</html>
