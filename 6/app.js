@@ -84,8 +84,54 @@ function fileHint(x){
 }
 let activeVideoObjectUrl=null;
 function stopVideo(){const host=$('#videoPlayer');const v=host.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load();}host.innerHTML='';if(activeVideoObjectUrl){URL.revokeObjectURL(activeVideoObjectUrl);activeVideoObjectUrl=null;}}
-function revealViewer(){const modal=$('#modal');if(!modal)return;requestAnimationFrame(()=>modal.scrollTo({top:0,behavior:'smooth'}));}
-function showGuide(path){const x=data.items.find(y=>y.path===path);if(!x?.guide)return;$('#modalTitle').textContent='Инструкция: '+x.name;$('#modalDesc').textContent='Порядок установки и первого запуска приложения.';renderDocument(x.guide);revealViewer();}
+function revealViewer(){const panel=$('#modal .modal'),host=$('#videoPlayer');if(!panel||!host)return;requestAnimationFrame(()=>{panel.scrollTo({top:0,behavior:'smooth'});host.scrollIntoView({block:'start',behavior:'smooth'});});}
+function guideForItem(x){
+ const lines=[],p=x.path||'',n=x.name||'',ext=(x.extension||'').toLowerCase();
+ const byPath=q=>data.items.find(y=>y.path.includes(q));
+ const emulator=p.includes('/Игры денди/')?byPath('/Эмуляторы денди, сонька, сега/NesEmu'):p.includes('/Игры Сега/')?byPath('/Эмуляторы денди, сонька, сега/genplusrus'):null;
+ const iptvVideo=data.items.find(y=>y.category==='iptv'&&y.kind==='video'&&/IPTV Инструкция/i.test(y.name));
+ const addVideo=(v,label)=>v?'<button class="guide-link" data-watch="'+esc(v.path)+'">'+esc(label||('Смотреть: '+v.name))+'</button>':'';
+ lines.push('ФАЙЛ: '+n,'РАЗДЕЛ: '+(CAT[x.category]?.title||x.category||'Каталог'),'ТИП: '+kind(x.kind),'');
+ if(x.kind==='playlist'){
+  lines.push('ЧТО ЭТО','Готовый IPTV-плейлист — файл со списком телеканалов или видеопозиций. Сам по себе он не является приложением и не устанавливается.','КАК ПОДКЛЮЧИТЬ','1. Установите IPTV-плеер из раздела «Телевидение и IPTV» (например, Televizo, IPTV Pro или OTT Navigator).','2. Скачайте этот M3U-файл на телевизор, приставку или телефон. Запомните папку загрузки.','3. Откройте IPTV-плеер и найдите «Добавить плейлист», «Добавить источник» или значок «+».','4. Выберите «Из файла» / «Локальный плейлист» и укажите файл в папке Download/Загрузки.','5. Подтвердите импорт, дождитесь обработки списка и откройте нужную группу каналов.','6. Если плеер предлагает обновление плейлиста, используйте его при необходимости.','ЕСЛИ НЕ ПОЛУЧИЛОСЬ','Проверьте, что файл скачался полностью, выбран именно M3U, а плеер поддерживает импорт из файла. Если файл не открывается напрямую, добавьте его через меню плеера.','');
+  return {text:lines.join('\n'),actions:addVideo(iptvVideo,'Открыть видеоинструкцию по IPTV')};
+ }
+ if(x.kind==='game'){
+  const sys=p.includes('/Игры денди/')?'Денди / Nintendo (NES)':p.includes('/Игры Сега/')?'SEGA Mega Drive / Genesis':'игровой файл';
+  lines.push('ЧТО ЭТО','Файл игры для эмулятора, а не Android-приложение. Система: '+sys+'.','КАК ЗАПУСТИТЬ','1. Установите эмулятор соответствующей системы из группы «Эмуляторы» в этом разделе.','2. Скачайте файл игры на устройство. Обычно браузер сохраняет его в Download/Загрузки.','3. Откройте эмулятор и выберите Open / Load Game / Открыть игру.','4. Перейдите в папку загрузок и выберите этот файл.','5. Для управления используйте экранные кнопки или подключите совместимый геймпад.','ВАЖНО','Не пытайтесь устанавливать файл игры как APK. Файл NES открывайте в эмуляторе Денди, а GEN — в эмуляторе SEGA. Совместимость зависит от версии эмулятора и устройства.','');
+  return {text:lines.join('\n'),actions:emulator?'<button class="guide-link" data-guide="'+esc(emulator.path)+'">Инструкция к эмулятору '+esc(emulator.name)+'</button><button class="guide-link" data-download="'+esc(emulator.path)+'">Скачать эмулятор</button>':''};
+ }
+ if(ext==='.sav'){
+  lines.push('ЧТО ЭТО','Файл сохранения игры, а не сама игра и не приложение.','КАК ИСПОЛЬЗОВАТЬ','1. Установите и запустите эмулятор, в котором играете.','2. Сначала запустите соответствующую игру хотя бы один раз.','3. Найдите папку сохранений эмулятора или его команду Load/Import Save.','4. Поместите файл только в папку, которую использует этот эмулятор, сохранив имя игры.','5. Перед заменой существующего сохранения сделайте его копию.','ВАЖНО','Формат и расположение сохранений различаются у разных эмуляторов. Если файл не распознаётся, не заменяйте другие сохранения наугад.');return {text:lines.join('\n'),actions:''};
+ }
+ if(ext==='.cfg'){
+  lines.push('ЧТО ЭТО','Файл конфигурации — набор настроек программы или эмулятора.','КАК ИСПОЛЬЗОВАТЬ','1. Установите и один раз запустите соответствующий эмулятор.','2. Закройте его и найдите папку настроек программы.','3. Сохраните резервную копию текущего файла конфигурации.','4. Используйте этот файл только если он предназначен для вашей версии эмулятора и инструкция предусматривает импорт.','5. Запустите программу и проверьте настройки. При ошибке верните резервную копию.','ВАЖНО','Не открывайте CFG как приложение и не устанавливайте его. Путь и совместимость зависят от версии программы.');return {text:lines.join('\n'),actions:''};
+ }
+ if(ext==='.apk'){
+  lines.push('НАЗНАЧЕНИЕ',x.guide?x.guide.split(/\r?\n/).slice(0,7).join('\n'):'Установочный файл Android-приложения. Назначение и совместимость зависят от конкретной программы и устройства.','','КАК УСТАНОВИТЬ','1. Скачайте APK на устройство, где планируете его использовать.','2. Откройте файл через «Загрузки» или файловый менеджер.','3. Если Android запросит разрешение на установку из этого источника, разрешите его для приложения, которым открываете APK.','4. Вернитесь к файлу и завершите установку.','5. Запустите приложение и выполните первичную настройку.','ВАЖНО','APK предназначен для Android. На Windows, iPhone и большинстве телевизоров без Android он не устанавливается. Совместимость зависит от модели, версии Android, архитектуры и прошивки.','');
+  const vids=(APP_VIDEOS[p]||[]).map(q=>data.items.find(v=>v.path===q)).filter(Boolean);
+  return {text:lines.join('\n'),actions:vids.map(v=>addVideo(v,'Смотреть видео: '+v.name)).join('')};
+ }
+ if(x.kind==='video'){
+  lines.push('ЧТО ЭТО','Видеоинструкция. Откройте просмотрщик кнопкой «Смотреть видео» в карточке.','КАК ПОЛЬЗОВАТЬСЯ','1. Запустите видео и досмотрите нужный этап.','2. При необходимости ставьте на паузу и повторяйте действия на своём устройстве.','3. Если слышен звук, но нет изображения, возможно, браузер не поддерживает видеокодек. Скачайте файл и откройте его через VLC или другой видеоплеер.','');
+  return {text:lines.join('\n'),actions:''};
+ }
+ if(x.kind==='document'){
+  lines.push('ЧТО ЭТО','Текстовый документ с пояснениями или инструкцией.','КАК ПОЛЬЗОВАТЬСЯ','1. Нажмите «Открыть документ», чтобы прочитать его прямо на сайте.','2. Если в тексте есть ссылка, воспользуйтесь кнопкой копирования рядом с ней.','3. Следуйте шагам по порядку. Если документ относится к приложению, сначала установите это приложение.','');
+  return {text:lines.join('\n'),actions:''};
+ }
+ if(ext==='.exe'){
+  lines.push('ЧТО ЭТО','Исполняемая программа для компьютера Windows.','КАК ИСПОЛЬЗОВАТЬ','1. Скачивайте и запускайте файл только на ПК с Windows.','2. Перед запуском проверьте источник и просканируйте файл антивирусом.','3. Следуйте мастеру установки или подсказкам программы.','4. Не пытайтесь запускать EXE на Android TV или телефоне.','');
+  return {text:lines.join('\n'),actions:''};
+ }
+ if(['.jpg','.jpeg','.png'].includes(ext)){
+  lines.push('ЧТО ЭТО','Изображение или иллюстрация к инструкции.','КАК ИСПОЛЬЗОВАТЬ','1. Нажмите «Открыть изображение», чтобы увеличить его.','2. Используйте изображение как подсказку к соответствующему этапу настройки.','3. При необходимости скачайте его на устройство.','');
+  return {text:lines.join('\n'),actions:''};
+ }
+ lines.push('НАЗНАЧЕНИЕ','Дополнительный файл из комплекта. Его назначение зависит от формата и программы, для которой он подготовлен.','ПЕРЕД ИСПОЛЬЗОВАНИЕМ','1. Не пытайтесь устанавливать неизвестный формат как приложение.','2. Сначала прочитайте документы в этом же подразделе.','3. Используйте файл только в той программе или на том устройстве, для которых он предназначен.','4. Если файл относится к игре или эмулятору, откройте инструкцию к соответствующей системе.','');
+ return {text:lines.join('\n'),actions:''};
+}
+function showGuide(path){const x=data.items.find(y=>y.path===path);if(!x)return;const guide=guideForItem(x);$('#modalTitle').textContent='Как использовать: '+x.name;$('#modalDesc').textContent='Индивидуальная инструкция для выбранного файла.';renderDocument(guide.text);if(guide.actions)$('#videoPlayer').insertAdjacentHTML('beforeend','<div class="guide-actions">'+guide.actions+'</div>');revealViewer();}
 function openModal(title,desc,items,cat){
   stopVideo();
  $('#modalEyebrow').textContent=cat==='adult'?'ТОЛЬКО ДЛЯ СОВЕРШЕННОЛЕТНИХ':'МАТЕРИАЛЫ NUR-TV';
@@ -99,9 +145,9 @@ function openModal(title,desc,items,cat){
    x.kind==='playlist'?(ready?'<div class="doc-actions"><button data-read="'+esc(x.path)+'">Открыть плейлист</button><button data-download="'+esc(x.path)+'">Скачать плейлист</button></div>':'<span class="asset-missing">Исходный плейлист не опубликован</span>'):
    ready?'<div class="doc-actions">'+(x.extension==='.jpg'||x.extension==='.jpeg'||x.extension==='.png'?'<button data-preview-image="'+esc(x.path)+'">Открыть изображение</button>':'')+'<button data-download="'+esc(x.path)+'">Скачать файл</button></div>':'<span class="asset-missing">Файл не опубликован</span>';
   const related=(x.kind==='app'?(APP_VIDEOS[x.path]||[]):[]).map(p=>data.items.find(v=>v.path===p)).filter(Boolean).map(v=>{const vi=resolved.get(v.path);return `<div class="related-video"><span>▶ ${esc(v.name)}</span>${isAvailable(v,vi)?'<button data-watch="'+esc(v.path)+'">Смотреть видео</button>':'<span class="asset-missing">Видео пока не опубликовано</span>'}</div>`;}).join('');
-  const guideAction=x.kind==='app'&&x.guide?'<button data-guide="'+esc(x.path)+'">Инструкция по установке и запуску</button>':'';
+  const guideAction='<button class="guide-open" data-guide="'+esc(x.path)+'">Как использовать этот файл</button>';
   const labels={video:'ВИДЕОИНСТРУКЦИЯ',document:'ТЕКСТОВЫЙ ДОКУМЕНТ',app:'ПРИЛОЖЕНИЕ',playlist:'ПЛЕЙЛИСТ',game:'ИГРА',file:'ФАЙЛ'};
-   return `<div class="modal-row"><div><span class="type-tag ${x.kind==='document'||x.kind==='video'?'instruction-tag':'file-tag'}">${labels[x.kind]||'ФАЙЛ'}</span><b>${esc(x.name)}</b><small>${kind(x.kind)} · ${size(x.size)}</small><p class="item-hint">${esc(fileHint(x))}</p>${related}</div>${guideAction}${action}</div>`;
+   return `<div class="modal-row"><div><span class="type-tag ${x.kind==='document'||x.kind==='video'?'instruction-tag':'file-tag'}">${labels[x.kind]||'ФАЙЛ'}</span><b>${esc(x.name)}</b><small>${kind(x.kind)} · ${size(x.size)}</small><p class="item-hint">${esc(fileHint(x))}</p>${related}</div><div class="row-actions">${guideAction}${action}</div></div>`;
  };
  const instructions=visibleItems.filter(x=>x.kind==='document'||x.kind==='video');
  const files=visibleItems.filter(x=>x.kind!=='document'&&x.kind!=='video');
@@ -115,7 +161,17 @@ function openModal(title,desc,items,cat){
  $('#modal').hidden=false;$('#modalClose').focus();
 }
 async function combine(info,mime){const parts=[];for(let i=0;i<info.chunks.length;i++){const a=info.chunks[i];if(!a)throw Error('Не найден фрагмент файла в релизе.');const r=await fetch(url(a));if(!r.ok)throw Error('Не удалось получить часть файла.');parts.push(await r.blob());}return URL.createObjectURL(new Blob(parts,{type:mime||'application/octet-stream'}));}
-async function watch(path){const x=data.items.find(y=>y.path===path),info=resolved.get(path),host=$('#videoPlayer');stopVideo();host.innerHTML='<div class="player-loading">Подготавливаем видео…</div>';revealViewer();try{let src;if(info?.asset)src=url(info.asset);else if(info?.chunks?.length){src=await combine(info,'video/mp4');activeVideoObjectUrl=src;}else throw Error('Видео пока отсутствует в хранилище.');host.innerHTML='<video class="site-video" controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata"></video>';const v=host.querySelector('video');v.src=src;revealViewer();v.addEventListener('contextmenu',e=>e.preventDefault());v.play().catch(()=>{});v.addEventListener('error',()=>host.insertAdjacentHTML('beforeend','<p class="player-error">Браузер не смог воспроизвести это видео. Попробуйте другой браузер или устройство.</p>'),{once:true});}catch(e){host.innerHTML=`<p class="player-error">${esc(e.message)} Для просмотра нужен стабильный интернет.</p>`;}}
+async function watch(path){
+ const info=resolved.get(path),host=$('#videoPlayer');stopVideo();
+ host.innerHTML='<div class="player-loading">Подготавливаем видео…</div>';revealViewer();
+ try{
+  let src;if(info?.asset)src=url(info.asset);else if(info?.chunks?.length&&info.chunks.every(Boolean)){src=await combine(info,'video/mp4');activeVideoObjectUrl=src;}else throw Error('Видео пока отсутствует в хранилище.');
+  host.innerHTML='<div class="video-shell"><video class="site-video" controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata"></video><div class="video-help" id="videoHelp" hidden></div></div>';
+  const v=host.querySelector('video');v.src=src;v.load();revealViewer();v.addEventListener('contextmenu',e=>e.preventDefault());
+  const fallback=()=>{const h=$('#videoHelp');if(!h||!h.hidden)return;h.hidden=false;h.innerHTML='<strong>Не удалось показать изображение?</strong><p>Возможно, видео использует кодек, который не поддерживает браузер вашего устройства. Скачайте файл и откройте его через VLC или другой видеоплеер. На некоторых телевизорах звук может воспроизводиться без изображения.</p><button data-download="'+path.replace(/"/g,'&quot;')+'">Скачать видео</button>';};
+  v.addEventListener('error',fallback,{once:true});v.addEventListener('loadedmetadata',()=>{if(!v.videoWidth||!v.videoHeight)fallback();});setTimeout(()=>{if(!v.videoWidth)fallback();},5000);
+ }catch(e){host.innerHTML='<p class="player-error">'+esc(e.message)+' Для просмотра нужен стабильный интернет.</p><button data-download="'+path.replace(/"/g,'&quot;')+'">Скачать видео</button>';revealViewer();}
+}
 let currentDocText='';
 function renderDocument(txt){
  currentDocText=txt;
