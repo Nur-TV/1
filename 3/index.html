@@ -14,14 +14,16 @@ h1{font-size:25px;line-height:1.25;text-align:center;margin:22px 0 8px}h2{font-s
 p,li{font-size:14px;color:#d0d9e7;margin:0 0 8px}p:last-child{margin-bottom:0}ol,ul{padding-left:21px;margin:8px 0 0}li+li{margin-top:5px}
 .download-panel{text-align:center;background:#101827;padding:22px}.brand{font-size:12px;letter-spacing:4px;color:#a8c4ed;font-weight:bold}.app{font-size:40px;font-weight:900;margin:5px 0}
 .download{display:flex;align-items:center;justify-content:center;min-height:62px;padding:14px 18px;border-radius:12px;background:#1765b7;color:#fff;text-decoration:none;font-size:18px;font-weight:900;margin-top:12px}
-.download:focus,.download:hover{outline:none;background:#16c75a;color:#06150b;box-shadow:0 0 24px #16c75a99}
+.download:hover,.download:focus,.download:focus-visible,summary:focus,summary:focus-visible{outline:4px solid #16c75a!important;outline-offset:4px;background:#16c75a;color:#06150b;box-shadow:0 0 24px #16c75a99}
+a:focus,a:focus-visible,summary:focus,summary:focus-visible{outline:4px solid #16c75a!important;outline-offset:4px;background:#16c75a;color:#06150b;border-radius:8px}
+a,summary{scroll-margin:28px}
 .small{font-size:12px;color:#aab8ca;margin-top:10px}.intro{text-align:center;color:#afbdd0;margin:0 auto 18px}
 .step{padding:18px;background:linear-gradient(145deg,#172943,#111d30)}.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#24466d;margin-right:8px;font-weight:bold}
 .shot{display:block;width:min(100%,430px);max-height:680px;object-fit:contain;margin:14px auto 8px;border:1px solid #63758d;border-radius:9px;background:#fff}.shot.wide{width:min(100%,620px)}
 figcaption{font-size:12px;color:#aebdd0;text-align:center;margin:0 auto 12px;max-width:620px}
 .tip{margin-top:12px;padding:12px;border-radius:9px;background:#20344c;color:#e3edf9;font-size:13px}
 .warning{border-color:#765b35;background:#2c271f}details{border-top:1px solid #344761;padding:12px 0 0;margin-top:10px}summary{cursor:pointer;color:#f5f7fb;font-weight:bold;font-size:14px;padding:5px 2px}details p{margin-top:8px}
-a:focus,a:focus-visible,summary:focus,summary:focus-visible{outline:none!important}summary:focus-visible{background:#16c75a;color:#07170c;border-radius:7px;padding:8px}
+summary:focus-visible{padding:8px}
 footer{text-align:center;color:#8495ac;font-size:12px;margin:20px auto 0}footer a{color:#9bcaff}
 @media(max-width:520px){body{padding:10px 9px 24px}.notice,.panel,.step,.faq,.warning,.download-panel{padding:15px}h1{font-size:22px}.app{font-size:35px}.download{font-size:16px}}
 </style>
@@ -31,8 +33,8 @@ footer{text-align:center;color:#8495ac;font-size:12px;margin:20px auto 0}footer 
 <section class="download-panel">
 <div class="brand">NUR-TV · УДАЛЁННАЯ ПОМОЩЬ</div><div class="app">AnyDesk</div>
 <p>Приложение для удалённой помощи на Android-смартфонах, планшетах и ТВ-приставках.</p>
-<a class="download" href="https://anydesk.com/ru/downloads/android" target="_blank" rel="noopener">⬇ СКАЧАТЬ ANYDESK</a>
-<p class="small">Официальная русская страница AnyDesk. Можно скачать APK или перейти в Google Play. Устанавливайте приложение только от AnyDesk Software GmbH.</p>
+<a class="download" href="https://download.anydesk.com/anydesk.apk">⬇ СКАЧАТЬ ANYDESK APK</a>
+<p class="small">Прямая загрузка официального APK AnyDesk для Android (версия 9.1.0, около 48 МБ). Файл загружается с сервера AnyDesk, без перехода на страницу сайта. Для некоторых устройств Android может дополнительно потребоваться плагин управления — приложение само предложит подходящий.</p>
 </section>
 <section class="panel"><h2>1. Установите приложение</h2>
 <ol><li>Нажмите кнопку «Скачать AnyDesk» выше.</li><li>На официальной странице нажмите «Загрузить файл APK» либо установите AnyDesk из Google Play.</li><li>Откройте скачанный APK и нажмите «Установить». Если Android попросит разрешение на установку из этого источника, разрешите его для браузера или файлового менеджера.</li><li>Запустите AnyDesk после установки.</li></ol>
@@ -74,4 +76,27 @@ footer{text-align:center;color:#8495ac;font-size:12px;margin:20px auto 0}footer 
 <details><summary>Я не вижу AD1 в списке</summary><p>Не скачивайте его самостоятельно. Вернитесь в AnyDesk и откройте список настройки. Приложение должно само определить подходящий плагин и предложить установку, если он необходим.</p></details>
 </section>
 <footer>Реальные русскоязычные фотографии экранов взяты из опубликованных инструкций и материалов об AnyDesk. Они относятся к более ранним версиям приложения и приведены как визуальные ориентиры, а не как точная копия меню текущей версии. <a href="https://support.anydesk.com/anydesk-for-android" target="_blank" rel="noopener">Актуальная официальная инструкция AnyDesk для Android</a>.</footer>
-</main></body></html>
+</main>
+<script>
+(function(){
+  function focusable(){
+    return Array.from(document.querySelectorAll('a[href],button:not([disabled]),summary,[tabindex]:not([tabindex="-1"])'))
+      .filter(function(el){return el.getClientRects().length && getComputedStyle(el).visibility!=='hidden';});
+  }
+  document.addEventListener('keydown',function(e){
+    var key=e.key;
+    if(key!=='ArrowDown' && key!=='ArrowUp') return;
+    var items=focusable();
+    if(!items.length) return;
+    var current=items.indexOf(document.activeElement);
+    var next;
+    if(current===-1) next=(key==='ArrowDown'?0:items.length-1);
+    else next=Math.max(0,Math.min(items.length-1,current+(key==='ArrowDown'?1:-1)));
+    e.preventDefault();
+    e.stopPropagation();
+    items[next].focus({preventScroll:true});
+    items[next].scrollIntoView({behavior:'smooth',block:'center'});
+  },true);
+})();
+</script>
+</body></html>
