@@ -47,29 +47,47 @@ p{font-size:15px;line-height:1.7;color:#b8c8d8;margin:0}
 (() => {
   const button = document.getElementById('download');
   if (!button) return;
-  const isAndroid = /Android/i.test(navigator.userAgent);
-  if (!isAndroid) return;
-  button.setAttribute('tabindex','-1');
-  button.classList.add('tv-selected');
-  const isUp = (e) => e.key === 'ArrowUp' || e.key === 'DPAD_UP' || (e.keyCode||e.which) === 19;
-  const isDown = (e) => e.key === 'ArrowDown' || e.key === 'DPAD_DOWN' || (e.keyCode||e.which) === 20;
-  const isLeft = (e) => e.key === 'ArrowLeft' || e.key === 'DPAD_LEFT' || (e.keyCode||e.which) === 21;
-  const isRight = (e) => e.key === 'ArrowRight' || e.key === 'DPAD_RIGHT' || (e.keyCode||e.which) === 22;
-  const isEnter = (e) => ['Enter',' ','DPAD_CENTER'].includes(e.key) || [13,23,66].includes(e.keyCode||e.which);
+
+  // Единственная основная кнопка страницы — доступна и пульту, и клавиатуре.
+  button.setAttribute('tabindex', '0');
+
+  const keyCode = e => e.keyCode || e.which || 0;
+  const isUp = e => e.key === 'ArrowUp' || e.key === 'DPAD_UP' || keyCode(e) === 19;
+  const isDown = e => e.key === 'ArrowDown' || e.key === 'DPAD_DOWN' || keyCode(e) === 20;
+  const isLeft = e => e.key === 'ArrowLeft' || e.key === 'DPAD_LEFT' || keyCode(e) === 21;
+  const isRight = e => e.key === 'ArrowRight' || e.key === 'DPAD_RIGHT' || keyCode(e) === 22;
+  const isCenter = e => ['Enter', ' ', 'DPAD_CENTER', 'Select', 'OK'].includes(e.key) || [13, 23, 66].includes(keyCode(e));
+
+  const selectButton = () => {
+    button.classList.add('tv-selected');
+    if (document.activeElement !== button) {
+      try { button.focus({preventScroll:true}); }
+      catch (_) { button.focus(); }
+    }
+  };
+
+  // Не даём стрелкам пульта прокручивать страницу или уводить фокус браузера.
   document.addEventListener('keydown', e => {
-    if (isUp(e)||isDown(e)||isLeft(e)||isRight(e)) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      button.classList.add('tv-selected');
+    if (isUp(e) || isDown(e) || isLeft(e) || isRight(e)) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      selectButton();
       return;
     }
-    if (isEnter(e)) {
-      e.preventDefault(); e.stopImmediatePropagation();
+
+    // Центральная кнопка / OK запускает загрузку приложения.
+    if (isCenter(e)) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      selectButton();
       button.click();
     }
   }, true);
-  button.addEventListener('click', () => {
-    button.classList.add('tv-selected');
-  });
+
+  button.addEventListener('focus', () => button.classList.add('tv-selected'));
+  button.addEventListener('click', () => button.classList.add('tv-selected'));
 })();
 </script>
 </body>
