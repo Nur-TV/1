@@ -23,6 +23,18 @@ h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-1.8px;margin:
 .modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:#030812e8;backdrop-filter:blur(9px)}.modal.open{display:flex}.modal-panel{width:min(960px,100%);max-height:min(90vh,850px);overflow:auto;border:1px solid #39516e;border-radius:19px;background:#0e1929;box-shadow:0 25px 90px #000b;padding:15px}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 4px 13px}.modal-head strong{font-size:14px}.close{width:38px;height:38px;border:1px solid #40536b;border-radius:11px;background:#1a2a40;color:#fff;font-size:23px;cursor:pointer}.viewer{min-height:160px;display:grid;place-items:center;background:#050a12;border-radius:12px;overflow:hidden}.viewer video{display:block;width:100%;max-height:70vh;background:#000}.viewer img{display:block;max-width:100%;max-height:72vh;object-fit:contain}.viewer-note{padding:30px;color:#a9bad0;text-align:center;font-size:13px}
 :focus-visible{outline:3px solid #38d879!important;outline-offset:3px!important}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.page{width:min(100% - 22px,560px);padding-top:15px}.top{margin-bottom:18px}.top-note{font-size:10px;padding:8px 10px}.hero{border-radius:21px;padding:25px 20px}.hero-copy p{font-size:13px}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.grid{grid-template-columns:1fr}.card{padding:17px}.description{min-height:0}.stats{gap:7px}.stat{font-size:10px;padding:8px 10px}.stat b{font-size:14px}}
+
+/* Единый видимый фокус для Android TV и пультов D-pad */
+.tv-remote-focus,
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,
+.tv-remote-focus:focus {
+  outline:none!important; outline-offset:0!important;
+  background:#16c75a!important; background-color:#16c75a!important;
+  color:#fff!important; border-color:#16c75a!important;
+  box-shadow:0 0 0 2px #16c75a55!important;
+}
+summary.tv-remote-focus {display:block;padding:9px 10px;border-radius:8px}
+
 </style></head>
 <body><div class="page">
 <header class="top"><a class="brand" href="#" aria-label="Nur-TV"><span class="brand-mark">N</span><span>NUR-TV<small>КИНОТЕАТРЫ</small></span></a><div class="top-note">Библиотека приложений · без подписки</div></header>
