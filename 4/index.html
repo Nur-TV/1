@@ -1,88 +1,61 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#090d18">
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="Каталог онлайн-кинотеатров Nur-TV: приложения, APK-файлы и видеоинструкции.">
 <title>Nur-TV — Кинотеатры</title>
 <style>
-:root{font-family:Arial,sans-serif;color:#f7f8fc;background:#090d18}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:22px;background:radial-gradient(ellipse at top,#172b4b 0,#090d18 65%);display:grid;place-items:center}
-main{width:min(100%,620px);padding:28px;border:1px solid #293750;border-radius:22px;background:#101827;box-shadow:0 22px 70px #0008}
-.logo{font-size:13px;letter-spacing:5px;color:#9bb7df;font-weight:700}
-h1{font-size:30px;margin:12px 0 5px}
-.sub{color:#aab6c9;margin:0 0 22px;font-size:15px;line-height:1.5}
-.items{display:grid;gap:10px}
-.item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1px solid #344761;border-radius:13px;background:#142137;min-width:0}
-.name{font-size:16px;font-weight:700;overflow-wrap:anywhere}
-.meta{font-size:12px;color:#9eacc1;margin-top:5px}
-.download{display:flex;flex:0 0 auto;align-items:center;justify-content:center;min-width:112px;height:44px;padding:0 14px;border:0;border-radius:10px;background:#1765b7;color:#fff;font-size:13px;font-weight:800;text-decoration:none}
-.download:focus,.download:focus-visible,.download:focus-visible:active{outline:0!important;outline-style:none!important;box-shadow:none!important;border:0!important;background:#16c75a!important;background-color:#16c75a!important;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
-.download.tv-selected{background:#16c75a!important;background-color:#16c75a!important;color:#fff!important;outline:0!important;box-shadow:none!important;border:0!important}
-.download:active{background:#0e9f45}
-.foot{margin-top:18px;padding-top:14px;border-top:1px solid #293750;color:#9eacc1;font-size:12px;line-height:1.5;text-align:center}
-@media(max-width:480px){body{padding:12px}main{padding:18px;border-radius:17px}h1{font-size:25px}.item{padding:11px;gap:8px}.name{font-size:14px}.download{min-width:94px;height:42px;padding:0 10px;font-size:12px}}
-</style>
-</head>
-<body>
-<main>
-  <div class="logo">NUR-TV</div>
-  <h1>Кинотеатры</h1>
-  <p class="sub">Выберите онлайн-кинотеатр и скачайте приложение для своего устройства.</p>
-  <section class="items">
-    <div class="item">
-      <div>
-        <div class="name">Zona</div>
-        <div class="meta">APK · Android TV / Android</div>
-      </div>
-      <a class="download" href="https://raw.githubusercontent.com/Nur-TV/My-Downloader-Files/main/ZonaFree.apk">СКАЧАТЬ</a>
-    </div>
-  </section>
-  <div class="foot">Пока доступен один кинотеатр. Список будет пополняться.</div>
-</main>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--line:#263954;--muted:#9aabc2;--text:#f4f7fc;--blue:#3988f5;--green:#1bc66b;font-family:Inter,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% -8%,#18385c 0,transparent 36%),radial-gradient(ellipse at 100% 20%,#123b45 0,transparent 28%),var(--bg);color:var(--text)}
+button,a,input{font:inherit}a{color:inherit;text-decoration:none}.page{width:min(1220px,100% - 36px);margin:auto;padding:28px 0 46px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.7px}.brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#53a6ff,#2361cf);box-shadow:0 8px 26px #2879e955;font-size:23px}.brand small{display:block;color:#8da8c8;font-size:9px;letter-spacing:3.3px;margin-top:2px}.top-note{color:#a7b8ce;font-size:12px;border:1px solid #2b405b;background:#0e1929b8;padding:9px 13px;border-radius:999px}
+.hero{position:relative;overflow:hidden;border:1px solid #294361;border-radius:28px;padding:clamp(24px,5vw,52px);background:linear-gradient(115deg,#142944 0%,#102139 55%,#102b36 100%);box-shadow:0 22px 65px #0005;margin-bottom:26px}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:330px;height:330px;right:-80px;top:-150px;background:radial-gradient(circle,#3689f455,transparent 68%)}.hero:after{width:250px;height:250px;right:110px;bottom:-190px;background:radial-gradient(circle,#24c7ae30,transparent 70%)}
+.eyebrow{display:flex;align-items:center;gap:9px;color:#8fd7e5;font-size:11px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase}.eyebrow i{width:7px;height:7px;border-radius:50%;background:#48dfb0;box-shadow:0 0 13px #48dfb0}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-1.8px;margin:17px 0 12px;max-width:720px}h1 span{background:linear-gradient(90deg,#78baff,#69e1cf);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{position:relative;z-index:1;max-width:700px}.hero-copy p{color:#bdcadd;font-size:15px;line-height:1.65;max-width:620px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.stat{padding:10px 14px;border:1px solid #36506b;background:#0b1828a8;border-radius:12px;color:#c5d5e8;font-size:12px}.stat b{color:#fff;font-size:16px;margin-right:5px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:30px 0 17px}.toolbar h2{font-size:22px;margin:0;letter-spacing:-.4px}.toolbar p{margin:5px 0 0;color:var(--muted);font-size:12px}.search{width:min(330px,100%);position:relative}.search input{width:100%;height:46px;border:1px solid #2b405c;border-radius:13px;background:#0d1726;color:white;padding:0 15px 0 42px;outline:none}.search:before{content:"⌕";position:absolute;left:15px;top:8px;font-size:23px;color:#8fa9c8}.search input:focus{border-color:#5a9df3;box-shadow:0 0 0 3px #3988f522}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid #2b405c;background:#0e1929;color:#b6c5d8;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer}.filter.active{background:#1b4e83;border-color:#438ddd;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{min-width:0;position:relative;display:flex;flex-direction:column;padding:19px;border:1px solid #273c57;border-radius:19px;background:linear-gradient(155deg,#142238,#0f1929 80%);box-shadow:0 10px 30px #0002;transition:transform .18s,border-color .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);border-color:#4773a4;box-shadow:0 17px 38px #0004}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.app-icon{width:48px;height:48px;flex:0 0 auto;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#244b73,#172d48);border:1px solid #3b5b7d;color:#d9ecff;font-weight:900;font-size:18px;letter-spacing:-1px}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #304762;background:#0b1726;color:#9eb4cf;border-radius:999px;padding:6px 9px;font-size:9px;font-weight:900;letter-spacing:.8px}.pill.ready{color:#8ee4bd;border-color:#285c50;background:#102b29}
+.card h3{font-size:19px;margin:15px 0 5px;letter-spacing:-.3px;overflow-wrap:anywhere}.subname{font-size:11px;color:#91a5bf}.description{font-size:12px;line-height:1.55;color:#b0bfd2;min-height:56px;margin:13px 0 15px}.meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#8095af;font-size:10px;margin-bottom:14px}
+.download{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:45px;border:0;border-radius:12px;background:linear-gradient(100deg,#2476d4,#2860bb);color:#fff;font-size:12px;font-weight:900;letter-spacing:.7px;cursor:pointer;box-shadow:0 8px 20px #1f67c333}.download:hover{filter:brightness(1.13)}
+.media{margin-top:13px;padding:12px;border:1px solid #30465e;border-radius:13px;background:linear-gradient(135deg,#102b38,#102033)}.media-title{display:flex;align-items:center;gap:7px;color:#b9e8e4;font-size:10px;font-weight:900;letter-spacing:.7px;margin-bottom:10px}.media-actions{display:flex;flex-wrap:wrap;gap:7px}.media-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:35px;padding:0 11px;border:1px solid #3b6673;border-radius:9px;background:#173847;color:#dffbf5;font-size:10px;font-weight:800;cursor:pointer}.media-btn:hover{background:#205365;border-color:#5da6a8}
+.card-foot{margin-top:auto;padding-top:13px;color:#7489a3;font-size:10px;line-height:1.45}.empty{grid-column:1/-1;text-align:center;padding:35px;border:1px dashed #344b67;border-radius:17px;color:#a8bad0}.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid #23364e;margin-top:32px;padding-top:18px;color:#7f93ad;font-size:11px}
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:#030812e8;backdrop-filter:blur(9px)}.modal.open{display:flex}.modal-panel{width:min(960px,100%);max-height:min(90vh,850px);overflow:auto;border:1px solid #39516e;border-radius:19px;background:#0e1929;box-shadow:0 25px 90px #000b;padding:15px}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:3px 4px 13px}.modal-head strong{font-size:14px}.close{width:38px;height:38px;border:1px solid #40536b;border-radius:11px;background:#1a2a40;color:#fff;font-size:23px;cursor:pointer}.viewer{min-height:160px;display:grid;place-items:center;background:#050a12;border-radius:12px;overflow:hidden}.viewer video{display:block;width:100%;max-height:70vh;background:#000}.viewer img{display:block;max-width:100%;max-height:72vh;object-fit:contain}.viewer-note{padding:30px;color:#a9bad0;text-align:center;font-size:13px}
+:focus-visible{outline:3px solid #38d879!important;outline-offset:3px!important}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.page{width:min(100% - 22px,560px);padding-top:15px}.top{margin-bottom:18px}.top-note{font-size:10px;padding:8px 10px}.hero{border-radius:21px;padding:25px 20px}.hero-copy p{font-size:13px}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.grid{grid-template-columns:1fr}.card{padding:17px}.description{min-height:0}.stats{gap:7px}.stat{font-size:10px;padding:8px 10px}.stat b{font-size:14px}}
+</style></head>
+<body><div class="page">
+<header class="top"><a class="brand" href="#" aria-label="Nur-TV"><span class="brand-mark">N</span><span>NUR-TV<small>КИНОТЕАТРЫ</small></span></a><div class="top-note">Библиотека приложений · без подписки</div></header>
+<section class="hero"><div class="hero-copy"><div class="eyebrow"><i></i> КИНО И СЕРИАЛЫ · NUR-TV</div><h1>Ваши кинотеатры.<br><span>В одном месте.</span></h1><p>Подборка приложений для Android TV, ТВ-приставок и Android-устройств. Выберите приложение, скачайте APK и откройте видеоинструкцию, если она приложена к карточке.</p><div class="stats"><div class="stat"><b>11</b> приложений</div><div class="stat"><b>5</b> с видеоинструкциями</div><div class="stat"><b>1</b> с изображением</div></div></div></section>
+<div class="toolbar"><div><h2>Выберите приложение</h2><p id="count">Все приложения из каталога Nur-TV</p></div><label class="search"><input id="search" type="search" placeholder="Найти кинотеатр…" autocomplete="off"></label></div>
+<div class="filters" role="group" aria-label="Фильтр приложений"><button class="filter active" data-filter="all">Все приложения</button><button class="filter" data-filter="media">С видеоинструкциями</button><button class="filter" data-filter="simple">Без видео</button></div>
+<section class="grid" id="grid" aria-live="polite"></section>
+<footer class="footer"><span>© Nur-TV · Каталог кинотеатров</span><span>Совместимость зависит от устройства и версии Android.</span></footer></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Просмотр материала"><div class="modal-panel"><div class="modal-head"><strong id="modalTitle">Материал</strong><button class="close" id="close" aria-label="Закрыть">×</button></div><div class="viewer" id="viewer"></div></div></div>
 <script>
-(() => {
-  const buttons = Array.from(document.querySelectorAll("a.download"));
-  if (!buttons.length) return;
-  const isAndroid = /Android/i.test(navigator.userAgent);
-  let selected = 0;
-  if (isAndroid) {
-    buttons.forEach(button => button.setAttribute("tabindex", "-1"));
-    const paintSelection = (index) => {
-      selected = Math.max(0, Math.min(buttons.length - 1, index));
-      buttons.forEach((button, i) => button.classList.toggle("tv-selected", i === selected));
-      buttons[selected].scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
-    };
-    paintSelection(0);
-    document.addEventListener("keydown", event => {
-      const key = event.key, code = event.keyCode || event.which;
-      const up = key === "ArrowUp" || key === "DPAD_UP" || code === 19;
-      const down = key === "ArrowDown" || key === "DPAD_DOWN" || code === 20;
-      const left = key === "ArrowLeft" || key === "DPAD_LEFT" || code === 21;
-      const right = key === "ArrowRight" || key === "DPAD_RIGHT" || code === 22;
-      const enter = key === "Enter" || key === " " || key === "DPAD_CENTER" || code === 13 || code === 23 || code === 66;
-      if (up || left || down || right) {
-        event.preventDefault(); event.stopImmediatePropagation();
-        paintSelection(selected + ((up || left) ? -1 : 1));
-      } else if (enter) {
-        event.preventDefault(); event.stopImmediatePropagation();
-        buttons[selected].click();
-      }
-    }, true);
-    return;
-  }
-  buttons.forEach(button => button.addEventListener("focus", () => button.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})));
-  document.addEventListener("keydown", event => {
-    if (!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key)) return;
-    event.preventDefault(); event.stopPropagation();
-    const current = buttons.indexOf(document.activeElement);
-    const previous = event.key === "ArrowUp" || event.key === "ArrowLeft";
-    const next = current === -1 ? (previous ? buttons.length - 1 : 0) : Math.max(0, Math.min(buttons.length - 1, current + (previous ? -1 : 1)));
-    buttons[next].focus();
-  }, true);
-})();
-</script>
-</body>
-</html>
+const apps=[
+{id:"zona",name:"ZonaFree",file:"ZonaFree.apk",size:"20,2 МБ",icon:"Z",desc:"Каталог фильмов и сериалов. Для отдельных телевизоров есть специальная инструкция по установке.",apk:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_001__.__ZonaFree.apk",mediaTitle:"▶ Установка Зоны на LG, Hisense, Samsung, MediaStation",videos:[{label:"Смотреть видео",url:"https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/default.mp4"}],image:{label:"Открыть изображение",url:"https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/Screenshot_20260716_132511.jpg"}},
+{id:"kinohd",name:"KinoHD",file:"KinoHD-3.5.1.apk",size:"14,2 МБ",icon:"KH",desc:"Приложение для поиска и просмотра фильмов и сериалов.",apk:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_003__.%2B__3.__KinoHD-3.5.1.apk"},
+{id:"kinotrend",name:"KinoTrend",file:"KinoTrend Кино.apk",size:"3,8 МБ",icon:"KT",desc:"Кино-приложение для просмотра фильмов и сериалов на Android-устройствах.",apk:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_003__.%2B__3.__KinoTrend.apk"},
+{id:"lampa",name:"Lampa",file:"Lampa.apk",size:"11,2 МБ",icon:"L",desc:"Медиакаталог фильмов и сериалов. Для первого запуска и настройки предусмотрены отдельные видео.",apk:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_003__.%2B__3.__Lampa__Lampa.apk",mediaTitle:"▶ Инструкции по Lampa",videos:[{label:"Инструкция по пользованию",url:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/Lampa.mp4"},{label:"Настройка Lampa",url:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_003__.%2B__3.__Lampa__Lampa.mp4"}]},
+{id:"lampishe",name:"Lampishe",file:"Lampishe Кино.apk",size:"2,0 МБ",icon:"LP",desc:"Дополнительное приложение из подборки кинотеатров Nur-TV.",apk:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_003__.%2B__3.__Lampishe.apk"},
+{id:"lazymedia",name:"LazyMedia",file:"LazyMedia Кино.apk",size:"10,6 МБ",icon:"LM",desc:"Приложение для поиска видеоконтента и доступа к каталогам фильмов.",apk:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_003__.%2B__3.__LazyMedia.apk"},
+{id:"movielab",name:"Movielab",file:"Movielab Кино.apk",size:"76,1 МБ",icon:"M",desc:"Приложение для просмотра фильмов и сериалов. Установка доступна для Android.",apk:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_003__.%2B__3.__Movielab.apk"},
+{id:"num",name:"NUM",file:"NUM Кино.apk",size:"14,1 МБ",icon:"NUM",desc:"Медиаприложение для просмотра фильмов и сериалов. Рядом доступно видео по настройке.",apk:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/NUM.apk",mediaTitle:"▶ Настройка NUM",videos:[{label:"Смотреть видео",url:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_004__.%2B__3.__NUM.mp4"}]},
+{id:"prisma",name:"PRISMA",file:"PRISMA Кино.apk",size:"11,6 МБ",icon:"P",desc:"Дополнительное приложение для фильмов и сериалов из каталога Nur-TV.",apk:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_004__.%2B__3.__PRISMA.apk"},
+{id:"torrserve",name:"TorrServe MatriX",file:"TorrServe MatriX.apk",size:"11,3 МБ",icon:"TS",desc:"Плеер и сервер для воспроизведения торрентов. Для установки и подключения источников есть несколько инструкций.",apk:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_004__.%2B__3.__TorrServe.Matrix__TorrServe.MatriX.apk",mediaTitle:"▶ Инструкции TorrServe MatriX",videos:[{label:"Настройка TorrServe",url:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_004__.%2B__3.__TorrServe.Matrix__TorrServe.Matrix.mp4"},{label:"Просмотр торрентов",url:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_004__.%2B__3.__TorrServe.Matrix__.MP4"},{label:"Установка на ПК",url:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_004__.%2B__3.__.__1.1.TorrServer.mp4"},{label:"Установка на Android",url:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/1.2.TorrServe.Android.mp4"},{label:"Добавление ссылки",url:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__3.__.__2.mp4"}]},
+{id:"vimu",name:"VimuMedia Player",file:"VimuMedia Плеер.apk",size:"57,8 МБ",icon:"V",desc:"Медиаплеер для воспроизведения видео. Для базовой настройки приложено видео.",apk:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_004__.%2B__3.__VimuMedia.apk",mediaTitle:"▶ Настройка VimuMedia",videos:[{label:"Смотреть видео",url:"https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_004__.%2B__3.__VimuMedia.mp4"}]}
+];
+const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");let filter="all";
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function card(a){const has=!!(a.videos&&a.videos.length||a.image);let actions="";(a.videos||[]).forEach((v,i)=>{actions+='<button class="media-btn" data-video="'+esc(a.id)+'" data-index="'+i+'">▶ '+esc(v.label)+'</button>';});if(a.image)actions+='<button class="media-btn" data-image="'+esc(a.id)+'">▧ '+esc(a.image.label)+'</button>';const media=has?'<div class="media"><div class="media-title">'+esc(a.mediaTitle||"▶ Видеоинструкции")+'</div><div class="media-actions">'+actions+'</div></div>':"";return '<article class="card"><div class="card-top"><div class="app-icon">'+esc(a.icon)+'</div><span class="pill '+(has?"ready":"")+'">'+(has?"ИНСТРУКЦИИ ЕСТЬ":"APK · ANDROID")+'</span></div><h3>'+esc(a.name)+'</h3><div class="subname">'+esc(a.file)+'</div><p class="description">'+esc(a.desc)+'</p><div class="meta-row"><span>ANDROID · ANDROID TV</span><span>'+esc(a.size)+'</span></div><a class="download" href="'+esc(a.apk)+'" download>↓　СКАЧАТЬ APK</a>'+media+'<div class="card-foot">'+(has?"Материалы открываются прямо на этой странице.":"Файл из каталога Nur-TV. Совместимость зависит от устройства.")+'</div></article>';}
+function render(){const q=search.value.trim().toLowerCase();const list=apps.filter(a=>(filter==="all"||(filter==="media"?!!(a.videos&&a.videos.length||a.image):!(a.videos&&a.videos.length||a.image)))&&(!q||(a.name+" "+a.file+" "+a.desc).toLowerCase().includes(q)));count.textContent="Показано "+list.length+" из "+apps.length+" приложений";grid.innerHTML=list.length?list.map(card).join(""):'<div class="empty">Ничего не найдено. Измените поисковый запрос.</div>';}
+render();search.addEventListener("input",render);
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();}));
+const modal=document.getElementById("modal"),viewer=document.getElementById("viewer"),modalTitle=document.getElementById("modalTitle");
+function openViewer(title,kind,url){viewer.replaceChildren();modalTitle.textContent=title;if(kind==="video"){const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=url;v.addEventListener("error",()=>{viewer.innerHTML='<div class="viewer-note">Не удалось воспроизвести видео на этом устройстве. Проверьте подключение или откройте файл в другом видеоплеере.</div>';},{once:true});viewer.append(v);}else{const img=document.createElement("img");img.alt=title;img.src=url;img.addEventListener("error",()=>{viewer.innerHTML='<div class="viewer-note">Не удалось загрузить изображение. Проверьте подключение.</div>';},{once:true});viewer.append(img);}modal.classList.add("open");document.body.style.overflow="hidden";}
+function closeViewer(){const v=viewer.querySelector("video");if(v){v.pause();v.removeAttribute("src");v.load();}viewer.replaceChildren();modal.classList.remove("open");document.body.style.overflow="";}
+grid.addEventListener("click",e=>{const vb=e.target.closest("[data-video]");if(vb){const a=apps.find(x=>x.id===vb.dataset.video),v=a.videos[Number(vb.dataset.index)];openViewer(v.label,"video",v.url);return;}const ib=e.target.closest("[data-image]");if(ib){const a=apps.find(x=>x.id===ib.dataset.image);openViewer(a.image.label,"image",a.image.url);}});
+document.getElementById("close").addEventListener("click",closeViewer);modal.addEventListener("click",e=>{if(e.target===modal)closeViewer();});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeViewer();});
+document.addEventListener("keydown",e=>{if(modal.classList.contains("open"))return;if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key))return;const controls=Array.from(document.querySelectorAll("#grid a.download,#grid button.media-btn"));if(!controls.length)return;const cur=controls.indexOf(document.activeElement);let next=cur<0?0:cur+((e.key==="ArrowUp"||e.key==="ArrowLeft")?-1:1);next=Math.max(0,Math.min(controls.length-1,next));e.preventDefault();controls[next].focus();});
+</script></body></html>
