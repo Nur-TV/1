@@ -73,69 +73,76 @@
 
 <script>
 (function(){
-  const arrows = {
-    ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right",
-    DPAD_UP: "up", DPAD_DOWN: "down", DPAD_LEFT: "left", DPAD_RIGHT: "right"
-  };
-  const keyCode = e => e.keyCode || e.which || 0;
-  const direction = e => arrows[e.key] || ({19:"up",20:"down",21:"left",22:"right"}[keyCode(e)]);
-  const center = e => ["DPAD_CENTER","Select","OK"].includes(e.key) || [23,66].includes(keyCode(e));
-  const visible = el => el.getClientRects().length && !el.closest("[hidden],.hidden");
+  const keyMap = {ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",
+    DPAD_UP:"up",DPAD_DOWN:"down",DPAD_LEFT:"left",DPAD_RIGHT:"right"};
+  const codeMap = {19:"up",20:"down",21:"left",22:"right"};
+  const direction = e => keyMap[e.key] || codeMap[e.keyCode || e.which || 0];
+  const center = e => ["DPAD_CENTER","Select","OK"].includes(e.key) || [23,66].includes(e.keyCode || e.which || 0);
+  const visible = el => el.getClientRects().length && !el.closest("[hidden],.hidden,[aria-hidden='true']");
   function controls(){
-    const root = document.querySelector(".viewer-backdrop.open") ||
-                 (document.getElementById("modal") && !document.getElementById("modal").hidden ? document.getElementById("modal") : null) ||
-                 document;
-    return Array.from(root.querySelectorAll('a[href],button:not(:disabled),summary,input:not(:disabled),video,[tabindex]:not([tabindex="-1"])'))
-      .filter(el => visible(el) && !el.closest('[aria-hidden="true"]'));
+    const modal = document.querySelector(".viewer-backdrop.open, .modal-backdrop:not([hidden]), #viewerBackdrop.open");
+    const root = modal || document;
+    return Array.from(root.querySelectorAll('a[href],button:not(:disabled),summary,input:not(:disabled),video,[tabindex]:not([tabindex="-1"])')).filter(visible);
   }
   document.addEventListener("focusin", e => {
     document.querySelectorAll(".tv-remote-focus").forEach(el => el.classList.remove("tv-remote-focus"));
-    if (e.target.matches('a,button,summary,input,video,[tabindex]')) e.target.classList.add("tv-remote-focus");
+    if (e.target.matches && e.target.matches("a,button,summary,input,video,[tabindex]")) e.target.classList.add("tv-remote-focus");
   });
   document.addEventListener("focusout", e => e.target.classList.remove("tv-remote-focus"));
   document.addEventListener("keydown", e => {
-    // Стрелки на самом видео тоже передаём навигации страницы: иначе Android TV
-    // оставляет фокус внутри встроенного плеера и блокирует переход вверх/вниз.
     if (e.target.matches && e.target.matches("input,textarea,select,[contenteditable=true]")) return;
     const dir = direction(e);
-    if (dir) {
-      const list = controls();
-      if (!list.length) return;
-      const current = list.indexOf(document.activeElement);
-      if (current < 0) {
-        e.preventDefault(); e.stopImmediatePropagation();
-        list[0].focus({preventScroll:true});
-        list[0].scrollIntoView({block:"nearest",inline:"nearest"});
-        return;
-      }
-      const from = list[current].getBoundingClientRect();
-      const cx = from.left + from.width/2, cy = from.top + from.height/2;
-      let target = null, best = Infinity;
-      for (const el of list) {
-        if (el === list[current]) continue;
-        const r = el.getBoundingClientRect();
-        const dx = r.left + r.width/2 - cx, dy = r.top + r.height/2 - cy;
-        const primary = dir==="right" ? dx : dir==="left" ? -dx : dir==="down" ? dy : -dy;
-        if (primary <= 1) continue;
-        const secondary = (dir==="left" || dir==="right") ? Math.abs(dy) : Math.abs(dx);
-        const score = primary + secondary * 2.2;
-        if (score < best) { best=score; target=el; }
-      }
-      e.preventDefault(); e.stopImmediatePropagation();
-      if (target) {
-        target.focus({preventScroll:true});
-        target.scrollIntoView({block:"nearest",inline:"nearest",behavior:"auto"});
-      } else {
-        window.scrollBy({top:dir==="down"?Math.max(180,innerHeight*.65):dir==="up"?-Math.max(180,innerHeight*.65):0,left:dir==="right"?Math.max(140,innerWidth*.45):dir==="left"?-Math.max(140,innerWidth*.45):0,behavior:"smooth"});
+    if (!dir) {
+      if (center(e)) {
+        const active = document.activeElement;
+        if (active && active !== document.body && !active.matches("video,input,textarea,select")) {
+          e.preventDefault(); e.stopImmediatePropagation(); active.click();
+        }
       }
       return;
     }
-    if (center(e)) {
-      const active = document.activeElement;
-      if (active && active !== document.body && !active.matches("video,input,textarea,select")) {
-        e.preventDefault(); e.stopImmediatePropagation(); active.click();
-      }
+    const list = controls();
+    if (!list.length) return;
+    const current = list.indexOf(document.activeElement);
+    const stepY = Math.max(110, Math.min(190, window.innerHeight * 0.22));
+    const stepX = Math.max(100, Math.min(160, window.innerWidth * 0.18));
+    if (current < 0) {
+      const first = list.find(el => {
+        const r = el.getBoundingClientRect();
+        return r.bottom > 0 && r.top < window.innerHeight;
+      }) || list[0];
+      e.preventDefault(); e.stopImmediatePropagation();
+      first.focus({preventScroll:true});
+      return;
     }
+    const from = list[current].getBoundingClientRect();
+    const cx = from.left + from.width/2, cy = from.top + from.height/2;
+    let target = null, best = Infinity;
+    for (const el of list) {
+      if (el === list[current]) continue;
+      const r = el.getBoundingClientRect();
+      const dx = r.left + r.width/2 - cx, dy = r.top + r.height/2 - cy;
+      const primary = dir==="right" ? dx : dir==="left" ? -dx : dir==="down" ? dy : -dy;
+      if (primary <= 2) continue;
+      const secondary = (dir==="left" || dir==="right") ? Math.abs(dy) : Math.abs(dx);
+      const score = primary + secondary * 2.0;
+      if (score < best) { best=score; target=el; }
+    }
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (dir==="up" || dir==="down") {
+      const delta = dir==="down" ? stepY : -stepY;
+      const targetVisible = target && (() => {
+        const r = target.getBoundingClientRect();
+        return r.top >= 24 && r.bottom <= window.innerHeight - 24;
+      })();
+      // Сначала прокручиваем страницу небольшими шагами через текст.
+      // На следующую кнопку переводим фокус только когда она уже появилась на экране.
+      if (targetVisible) target.focus({preventScroll:true});
+      window.scrollBy({top:delta,behavior:"auto"});
+      return;
+    }
+    if (target) target.focus({preventScroll:true});
+    else window.scrollBy({left:dir==="right"?stepX:-stepX,behavior:"auto"});
   }, true);
 })();
 </script>
