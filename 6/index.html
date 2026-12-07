@@ -94,7 +94,8 @@
   });
   document.addEventListener("focusout", e => e.target.classList.remove("tv-remote-focus"));
   document.addEventListener("keydown", e => {
-    if (e.target.closest && e.target.closest("video")) return;
+    // Стрелки на самом видео тоже передаём навигации страницы: иначе Android TV
+    // оставляет фокус внутри встроенного плеера и блокирует переход вверх/вниз.
     if (e.target.matches && e.target.matches("input,textarea,select,[contenteditable=true]")) return;
     const dir = direction(e);
     if (dir) {
