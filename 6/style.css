@@ -184,29 +184,42 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,
 summary.tv-remote-focus {display:block;padding:9px 10px;border-radius:8px}
 
 
-/* Читаемый фокус на карточках каталога */
+/* Контрастный фокус каталога: зелёная рамка, тёмный фон, светлый текст */
 .category-card.tv-remote-focus,
+.category-card:focus,
 .category-card:focus-visible {
-  background:#16c75a!important;
-  background-color:#16c75a!important;
-  border-color:#16c75a!important;
-  color:#071b10!important;
-  box-shadow:0 0 0 3px #a6f36b88,0 8px 28px #16c75a33!important;
+  background:#102b20!important;
+  background-color:#102b20!important;
+  color:#ffffff!important;
+  border:3px solid #a6f36b!important;
+  outline:3px solid #16c75a!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 7px #16c75a55,0 12px 32px #0009!important;
+  transform:scale(1.015)!important;
 }
 .category-card.tv-remote-focus *,
+.category-card:focus *,
 .category-card:focus-visible * {
-  color:#071b10!important;
-  text-shadow:none!important;
+  color:#f4fff4!important;
+  opacity:1!important;
+  text-shadow:0 1px 2px #00180b!important;
 }
 .category-card.tv-remote-focus strong,
+.category-card:focus strong,
 .category-card:focus-visible strong {
-  color:#04150b!important;
+  color:#ffffff!important;
   font-weight:900!important;
 }
-.category-card.tv-remote-focus small,
-.category-card:focus-visible small,
 .category-card.tv-remote-focus .cat-count,
+.category-card:focus .cat-count,
 .category-card:focus-visible .cat-count {
-  color:#123b22!important;
-  opacity:1!important;
+  color:#caffaa!important;
+}
+.category-card.tv-remote-focus .cat-icon,
+.category-card:focus .cat-icon,
+.category-card:focus-visible .cat-icon,
+.category-card.tv-remote-focus .cat-arrow,
+.category-card:focus .cat-arrow,
+.category-card:focus-visible .cat-arrow {
+  color:#caffaa!important;
 }
