@@ -170,3 +170,15 @@ body{font-size:17px!important;line-height:1.62}
 .landing-warning-link span{margin-left:8px;font-size:17px}
 @media(max-width:850px){.landing-warning{margin:16px 16px 0;align-items:flex-start;flex-wrap:wrap}.landing-warning-copy{flex:1 1 calc(100% - 65px)}.landing-warning-link{margin-left:60px}}
 @media(max-width:560px){.landing-warning{padding:16px;margin:12px 12px 0;gap:12px}.landing-warning .notice-icon{width:34px;height:34px;font-size:19px}.landing-warning-copy{flex-basis:calc(100% - 48px)}.landing-warning-copy strong{font-size:16px}.landing-warning-copy p{font-size:14px;line-height:1.6}.landing-warning-link{margin-left:46px;padding:12px 14px;font-size:13px}}
+
+
+/* Единый видимый фокус для Android TV и пультов D-pad */
+.tv-remote-focus,
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,
+.tv-remote-focus:focus {
+  outline:none!important; outline-offset:0!important;
+  background:#16c75a!important; background-color:#16c75a!important;
+  color:#fff!important; border-color:#16c75a!important;
+  box-shadow:0 0 0 2px #16c75a55!important;
+}
+summary.tv-remote-focus {display:block;padding:9px 10px;border-radius:8px}
