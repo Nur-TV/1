@@ -34,6 +34,25 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #8c
 .viewer-error{color:#ffd4b9;background:#39261f;border:1px solid #704536;padding:12px;border-radius:9px}
 @media(max-width:650px){.viewer{padding:13px}.viewer-head h2{font-size:16px}.viewer-video{max-height:55vh}}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.feature{grid-column:auto;padding:18px}.feature-title{font-size:23px}.intro{padding:16px}.card{padding:16px}}
+
+.inline-video-wrap{margin:20px 0 2px;padding:20px;border:1px solid #4b9b78;border-radius:15px;background:linear-gradient(145deg,#102c2b,#102238);width:100%}
+.inline-video-title{font-size:13px;font-weight:900;letter-spacing:1.4px;color:#a6f2c8;margin:0 0 13px}
+.inline-video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:72vh;object-fit:contain;background:#000;border:1px solid #365b5a;border-radius:11px}
+.inline-video-note{margin:10px 0 0!important;font-size:12px!important;color:#9eb8b7!important}
+.feature{width:100%;min-width:0}
+
+/* Единый видимый фокус для Android TV и пультов D-pad */
+.tv-remote-focus,
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,
+.tv-remote-focus:focus {
+  outline:none!important; outline-offset:0!important;
+  background:#16c75a!important; background-color:#16c75a!important;
+  color:#fff!important; border-color:#16c75a!important;
+  box-shadow:0 0 0 2px #16c75a55!important;
+}
+summary.tv-remote-focus {display:block;padding:9px 10px;border-radius:8px}
+
+@media(max-width:650px){.inline-video-wrap{padding:12px;margin-top:15px}.inline-video{max-height:55vh}}
 </style></head><body>
 <header><div class="wrap"><div class="brand">NUR-TV</div></div></header>
 <main class="wrap">
@@ -41,7 +60,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #8c
 
 <section class="section"><div class="section-head"><h2>Приложения и файлы</h2></div>
 <div class="grid">
-<article class="card feature"><div class="label">ГЛАВНЫЙ РАЗДЕЛ · НАЧНИТЕ ЗДЕСЬ</div><h3 class="feature-title">ЕСЛИ YOUTUBE НЕ РАБОТАЕТ — НАЧНИТЕ ЗДЕСЬ</h3><p>Здесь собраны приложение ByeByeDPI, подробная текстовая инструкция и видео с пошаговым разбором. Сначала посмотрите инструкцию и видео, затем устанавливайте приложение и выполняйте действия по порядку.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.apk">Скачать ByeByeDPI APK · 5,8 МБ</a><button class="btn alt" type="button" data-open-attention>ВНИМАНИЕ!!!</button><button class="btn alt" type="button" data-open-document>ТЕКСТОВАЯ ИНСТРУКЦИЯ</button><button class="btn alt" type="button" data-open-video>СМОТРЕТЬ ВИДЕО · 82,8 МБ</button></div><div class="notice">Рекомендуем: сначала откройте текстовую инструкцию и посмотрите видео до конца. В них показано, что делать и в каком порядке.</div></article>
+<article class="card feature"><div class="label">ГЛАВНЫЙ РАЗДЕЛ · НАЧНИТЕ ЗДЕСЬ</div><h3 class="feature-title">ЕСЛИ YOUTUBE НЕ РАБОТАЕТ — НАЧНИТЕ ЗДЕСЬ</h3><p>Здесь собраны приложение ByeByeDPI, подробная текстовая инструкция и видео с пошаговым разбором. Сначала посмотрите инструкцию и видео, затем устанавливайте приложение и выполняйте действия по порядку.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.apk">Скачать ByeByeDPI APK · 5,8 МБ</a><button class="btn alt" type="button" data-open-attention>ВНИМАНИЕ!!!</button><button class="btn alt" type="button" data-open-document>ТЕКСТОВАЯ ИНСТРУКЦИЯ</button></div><div class="inline-video-wrap"><div class="inline-video-title">ВИДЕОИНСТРУКЦИЯ BYEBYEDPI</div><video class="inline-video" controls playsinline preload="metadata" controlsList="nodownload noplaybackrate" disablePictureInPicture><source src="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.mp4" type="video/mp4">Ваш браузер не поддерживает воспроизведение видео.</video><p class="inline-video-note">Видео можно смотреть прямо здесь, не переходя на другую страницу.</p></div><div class="notice">Рекомендуем: сначала откройте текстовую инструкцию и посмотрите видео до конца. В них показано, что делать и в каком порядке.</div></article>
 
 <article class="card"><div class="label">ДЛЯ ANDROID TV И ПРИСТАВОК</div><h3>SmartTube</h3><p>Клиент для просмотра YouTube на Android TV. Обычно удобнее всего управлять им с телевизионного пульта. На обычном телефоне интерфейс может быть неудобен.</p><div class="actions"><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__SmartTube.apk">Скачать SmartTube APK · 21,6 МБ</a></div></article>
 
@@ -106,7 +125,6 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #8c
 <script>
 (()=> {
  const backdrop=document.getElementById('viewerBackdrop'),content=document.getElementById('viewerContent'),title=document.getElementById('viewerTitle');
- const videoUrl='https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.mp4';
  const textUrl='https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__.YouTube.txt';
  const attentionText="Пожалуйста! Обратите внимание, что тут в папке есть инструкции \nпо Инструментам для обхода замедления.\n\nПоэтому читайте и СМОТРИТЕ Видео.\n\nЕсть \"Умники\", что это не делают, а потом пишут в агрессивном тоне,\nчто ничего не работает. Не будьте такими ))";
  const instructionText="Есть простой YouTube\n\nЕсть Smarttube - тот же ютуб, но с умными алгоритмами, которые вырезают всю рекламу! \nВнешнюю от ютуба и внутреннюю, что вставляют блогеры в свои видео. \nНо есть минус, он может поймать ошибку и тогда надо будет его переустанавливать\n\nТеперь об обходе блокировки ютуба.\nСначала о том как она работает. Это не те блокировки, что были 5 лет назад.\nСейчас другие технологии. Вот представьте, что вы пошли в Ашан, а Ашан под запретом.\nИ вот вас видят с ашановским пакетом и \"забирают\" его.\nУ вас два пути, первый - ходить в Ашан по-другому пути. И это ВПН\nВторой - ложить покупки из Ашана в пакет из Ленты. И это ByeByeDpi\n\nОсобенности нашего случая в том, что наш \"Ашан\" под запретом не сносят, \nтак как Ютуб часть сети Интернет, а не физический магазин. Блочат пакет Google.Video.\nИ по сути, ВПН тащит этот пакет через Нидерланды, Францию или любую другую страну, \nчем перегружает инфраструктуру провайдеров и ухудшает работу интернета во всей стране.\nГении блокирующие ютуб очень сильно вредят Рос. интернету и его инфраструктуре, но это отдельный разговор..\nА ByeDpi, по сути, перекладывает трафик в другой пакет, которого не касаются блокировки.\n\nПлюсы и минусы двух способов обхода:\n1. VPN гораздо сильнее режет скорость в отличие от ByeByeDpi\n2. С VPN в обычном приложение ютуба у нас появляется реклама, так как санкции, из-за которых нет рекламы,\nдействуют только на Россию, а VPN \"тащит пакет через другую страну\"\n3. ByeByeDpi работает не у всех, так как появляются новые более продвинутые дорогущие ТСПУ,\nкоторые \"досматривают\" пакеты в той или иной степени\n\nОба приложения и инструкции по ним есть в этой папке. Также, выложил ещё VKVideo и Rutube.";
@@ -115,12 +133,6 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #8c
  document.getElementById('viewerClose').addEventListener('click',closeViewer);
  backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeViewer();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('open'))closeViewer();});
- document.querySelector('[data-open-video]').addEventListener('click',()=>{
-  openViewer('Видеоинструкция ByeByeDPI');
-  const v=document.createElement('video');v.className='viewer-video';v.controls=true;v.playsInline=true;v.preload='metadata';v.controlsList='nodownload noplaybackrate';v.disablePictureInPicture=true;v.src=videoUrl;
-  const note=document.createElement('p');note.className='viewer-status';note.textContent='Видео воспроизводится прямо на странице. Если изображение не появляется, возможно, браузер устройства не поддерживает видеокодек.';
-  content.replaceChildren(v,note);v.load();
- });
  document.querySelector('[data-open-attention]').addEventListener('click',()=>{
   openViewer('ВНИМАНИЕ!!!');
   const doc=document.createElement('div');doc.className='viewer-doc';doc.textContent=attentionText;
@@ -131,6 +143,74 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #8c
   const doc=document.createElement('div');doc.className='viewer-doc';doc.textContent=instructionText;
   content.replaceChildren(doc);
  });
+})();
+</script>
+
+<script>
+(function(){
+  const arrows = {
+    ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right",
+    DPAD_UP: "up", DPAD_DOWN: "down", DPAD_LEFT: "left", DPAD_RIGHT: "right"
+  };
+  const keyCode = e => e.keyCode || e.which || 0;
+  const direction = e => arrows[e.key] || ({19:"up",20:"down",21:"left",22:"right"}[keyCode(e)]);
+  const center = e => ["DPAD_CENTER","Select","OK"].includes(e.key) || [23,66].includes(keyCode(e));
+  const visible = el => el.getClientRects().length && !el.closest("[hidden],.hidden");
+  function controls(){
+    const root = document.querySelector(".viewer-backdrop.open") ||
+                 (document.getElementById("modal") && !document.getElementById("modal").hidden ? document.getElementById("modal") : null) ||
+                 document;
+    return Array.from(root.querySelectorAll('a[href],button:not(:disabled),summary,input:not(:disabled),video,[tabindex]:not([tabindex="-1"])'))
+      .filter(el => visible(el) && !el.closest('[aria-hidden="true"]'));
+  }
+  document.addEventListener("focusin", e => {
+    document.querySelectorAll(".tv-remote-focus").forEach(el => el.classList.remove("tv-remote-focus"));
+    if (e.target.matches('a,button,summary,input,video,[tabindex]')) e.target.classList.add("tv-remote-focus");
+  });
+  document.addEventListener("focusout", e => e.target.classList.remove("tv-remote-focus"));
+  document.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("video")) return;
+    if (e.target.matches && e.target.matches("input,textarea,select,[contenteditable=true]")) return;
+    const dir = direction(e);
+    if (dir) {
+      const list = controls();
+      if (!list.length) return;
+      const current = list.indexOf(document.activeElement);
+      if (current < 0) {
+        e.preventDefault(); e.stopImmediatePropagation();
+        list[0].focus({preventScroll:true});
+        list[0].scrollIntoView({block:"nearest",inline:"nearest"});
+        return;
+      }
+      const from = list[current].getBoundingClientRect();
+      const cx = from.left + from.width/2, cy = from.top + from.height/2;
+      let target = null, best = Infinity;
+      for (const el of list) {
+        if (el === list[current]) continue;
+        const r = el.getBoundingClientRect();
+        const dx = r.left + r.width/2 - cx, dy = r.top + r.height/2 - cy;
+        const primary = dir==="right" ? dx : dir==="left" ? -dx : dir==="down" ? dy : -dy;
+        if (primary <= 1) continue;
+        const secondary = (dir==="left" || dir==="right") ? Math.abs(dy) : Math.abs(dx);
+        const score = primary + secondary * 2.2;
+        if (score < best) { best=score; target=el; }
+      }
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (target) {
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:"nearest",inline:"nearest",behavior:"auto"});
+      } else {
+        window.scrollBy({top:dir==="down"?Math.max(180,innerHeight*.65):dir==="up"?-Math.max(180,innerHeight*.65):0,left:dir==="right"?Math.max(140,innerWidth*.45):dir==="left"?-Math.max(140,innerWidth*.45):0,behavior:"smooth"});
+      }
+      return;
+    }
+    if (center(e)) {
+      const active = document.activeElement;
+      if (active && active !== document.body && !active.matches("video,input,textarea,select")) {
+        e.preventDefault(); e.stopImmediatePropagation(); active.click();
+      }
+    }
+  }, true);
 })();
 </script>
 </body></html>
