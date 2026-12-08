@@ -47,7 +47,7 @@ const APP_VIDEOS={
 'Премиум +/5) 18+/Lampa.apk':['Премиум +/5) 18+/Lampa 18+.mp4']
 };
 const RELATED_VIDEO_PATHS=new Set(Object.values(APP_VIDEOS).flat());
-let data=null,assets=[],resolved=new Map();const $=s=>document.querySelector(s);
+let data=null,assets=[],resolved=new Map(),catalogLoadPromise=null,catalogLoadError=null;const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-zа-яё0-9]/gi,'');
 const size=n=>n>1073741824?(n/1073741824).toFixed(2)+' ГБ':n>1048576?(n/1048576).toFixed(1)+' МБ':Math.max(1,Math.round(n/1024))+' КБ';
@@ -238,7 +238,37 @@ async function download(path){
  }catch(e){alert(e.message);}
 }
 function previewImage(path){const x=data.items.find(y=>y.path===path),info=resolved.get(path),host=$('#videoPlayer');stopVideo();if(!info?.asset){host.innerHTML='<p class="player-error">Изображение не найдено в опубликованных файлах.</p>';revealViewer();return;}const wrap=document.createElement('figure');wrap.className='image-preview';const img=document.createElement('img');img.src=url(info.asset);img.alt=x?.name||'Изображение';img.loading='eager';img.addEventListener('error',()=>{wrap.innerHTML='<p class="player-error">Не удалось показать изображение. Проверьте подключение и попробуйте скачать файл.</p>';});const caption=document.createElement('figcaption');caption.textContent=x?.name||'Изображение';wrap.append(img,caption);host.replaceChildren(wrap);revealViewer();}
-document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',e=>{e.stopPropagation();const k=button.dataset.open;openModal(CAT[k].title,CAT[k].desc,data.items.filter(x=>x.category===k),k);}));
+document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',async e=>{
+ e.preventDefault();e.stopPropagation();
+ const k=button.dataset.open;
+ try{
+  if(!data&&catalogLoadPromise)await catalogLoadPromise;
+  if(!CAT[k])throw Error('Неизвестный раздел каталога.');
+  if(!data||!Array.isArray(data.items))throw catalogLoadError||Error('Каталог ещё не загружен. Проверьте подключение и обновите страницу.');
+  openModal(CAT[k].title,CAT[k].desc,data.items.filter(x=>x.category===k),k);
+ }catch(error){
+  stopVideo();
+  $('#modalEyebrow').textContent='NUR-TV PREMIUM';
+  $('#modalTitle').textContent='Не удалось открыть раздел';
+  $('#modalDesc').textContent=error?.message||'Не удалось подготовить раздел. Обновите страницу и попробуйте ещё раз.';
+  $('#installNotice').hidden=true;
+  $('#videoPlayer').hidden=true;
+  $('#modalItems').hidden=false;
+  $('#modalItems').innerHTML='<p class="empty-state">Проверьте интернет-соединение и обновите страницу.</p>';
+  $('#modal').hidden=false;
+  $('#modalClose').focus();
+ }
+}));
 document.addEventListener('click',e=>{const externalVideo=e.target.closest('[data-watch-url]');if(externalVideo){watchExternal(externalVideo.dataset.watchUrl,externalVideo.dataset.watchTitle);return;}const externalImage=e.target.closest('[data-preview-url]');if(externalImage){previewExternalImage(externalImage.dataset.previewUrl,externalImage.dataset.previewTitle);return;}const installContinue=e.target.closest('[data-install-continue]');if(installContinue){$('#installNotice').hidden=true;$('#modalTitle').textContent=$('#modal').dataset.installTitle||'Установка';$('#modalDesc').textContent=$('#modal').dataset.installDesc||'';$('#modalItems').hidden=false;$('#modalItems').style.display='';$('#videoPlayer').hidden=false;$('#videoPlayer').style.display='';$('#modal .modal').scrollTo({top:0,behavior:'smooth'});return;}const openFile=e.target.closest('[data-preview-image]');if(openFile){previewImage(openFile.dataset.previewImage);return;}const copy=e.target.closest('[data-copy]');if(copy){copyToClipboard(copy.dataset.copy,copy);return;}const all=e.target.closest('[data-copy-all]');if(all){copyToClipboard(currentDocText,all);return;}const b=e.target.closest('[data-file]');if(b){const x=data.items.find(y=>y.path===b.dataset.file);if(x)openModal(x.name,`${kind(x.kind)} · ${size(x.size)}. ${fileHint(x)}`,[x],'item');return;}const g=e.target.closest('[data-guide]');if(g){showGuide(g.dataset.guide);return;}const w=e.target.closest('[data-watch]');if(w){watch(w.dataset.watch);return;}const read=e.target.closest('[data-read]');if(read){readDoc(read.dataset.read);return;}const d=e.target.closest('[data-download]');if(d)download(d.dataset.download);});function closeModal(){stopVideo();$('#modal').hidden=true;}
 $('#modalClose').addEventListener('click',closeModal);$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal();});
-Promise.all([fetch('catalog.json?v=20261207-2').then(r=>r.json()),fetch('release-assets.json?v=20261207-2').then(r=>r.json())]).then(([d,a])=>{data=d;assets=Array.isArray(a)?a:[];resolve();}).catch(()=>{$('#modalItems').innerHTML='<p class="empty-state">Не удалось загрузить каталог или список файлов GitHub. Обновите страницу через минуту.</p>';});
+catalogLoadPromise=Promise.all([
+ fetch('catalog.json?v=20261207-2').then(r=>{if(!r.ok)throw Error('Каталог: HTTP '+r.status);return r.json();}),
+ fetch('release-assets.json?v=20261207-2').then(r=>{if(!r.ok)throw Error('Список файлов: HTTP '+r.status);return r.json();})
+]).then(([d,a])=>{
+ if(!d||!Array.isArray(d.items))throw Error('Файл каталога имеет неверный формат.');
+ data=d;assets=Array.isArray(a)?a:[];resolve();
+}).catch(error=>{
+ catalogLoadError=error;
+ $('#modalItems').innerHTML='<p class="empty-state">Не удалось загрузить каталог или список файлов GitHub. Проверьте интернет и обновите страницу.</p>';
+ return null;
+});
