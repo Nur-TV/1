@@ -296,3 +296,16 @@ input.tv-remote-focus,select.tv-remote-focus,textarea.tv-remote-focus{
   border:3px solid #a6f36b!important;
   outline:3px solid #16c75a!important;
 }
+
+
+/* Фокус ТВ-пульта — такое же зелёное заполнение кнопки, как на /1/1/. */
+main button:focus,main button:focus-visible,
+#modal button:focus,#modal button:focus-visible{
+ outline:none!important;
+ outline-offset:0!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+ background:#16c75a!important;
+ color:#fff!important;
+ filter:none!important;
+}
