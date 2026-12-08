@@ -96,18 +96,6 @@
  main.addEventListener("focusin",e=>paintRemoteFocus(e.target));
  main.addEventListener("focusout",e=>clearRemoteFocus(e.target));
 
- // Android TV / старые приставки: OK часто приходит как DPAD_CENTER (keyCode 23),
- // а не как Enter. Вручную активируем только текущую сфокусированную кнопку.
- document.addEventListener("keydown",e=>{
-  const isRemoteOK=e.keyCode===23||e.which===23||e.key==="Select"||e.key==="DPAD_CENTER";
-  if(!isRemoteOK||e.repeat)return;
-  const panel=activePanel();
-  const active=document.activeElement;
-  if(!active||!active.matches("button:not(:disabled)")||!panel.contains(active))return;
-  e.preventDefault();
-  e.stopImmediatePropagation();
-  active.click();
- },{capture:true});
  if(modal){
   modal.addEventListener("focusin",e=>paintRemoteFocus(e.target));
   modal.addEventListener("focusout",e=>clearRemoteFocus(e.target));
