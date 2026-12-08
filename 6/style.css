@@ -309,3 +309,42 @@ main button:focus,main button:focus-visible,
  color:#fff!important;
  filter:none!important;
 }
+
+
+/* Разделы открываются внутри текущей страницы — без модального слоя поверх сайта. */
+body.section-open .landing-warning,
+body.section-open .hero,
+body.section-open .help-section,
+body.section-open .catalog-section > .section-head,
+body.section-open #categoryGrid,
+body.section-open footer{display:none!important}
+body.section-open .catalog-section{padding-top:22px!important;padding-bottom:38px!important}
+body.section-open #modal.modal-backdrop{
+ position:static!important;inset:auto!important;z-index:auto!important;
+ display:block!important;place-items:initial!important;
+ width:100%!important;max-width:1160px!important;margin:0 auto!important;
+ padding:0!important;background:transparent!important;
+}
+body.section-open #modal.modal-backdrop[hidden]{display:none!important}
+body.section-open #modal .modal{
+ position:relative!important;width:100%!important;max-width:none!important;
+ max-height:none!important;overflow:visible!important;margin:0!important;
+ padding:34px!important;border-radius:20px!important;
+ box-shadow:0 12px 35px #0005!important;
+}
+body.section-open #modal .modal-close{
+ position:static!important;display:inline-flex!important;align-items:center!important;
+ justify-content:center!important;min-height:44px!important;width:auto!important;
+ padding:0 16px!important;margin:0 0 18px!important;
+ border:1px solid #47745b!important;border-radius:10px!important;
+ background:#153528!important;color:#c9ffd8!important;
+ font-size:14px!important;font-weight:800!important;
+}
+body.section-open #modal .modal-close:focus,
+body.section-open #modal .modal-close:focus-visible{
+ background:#16c75a!important;color:#fff!important;
+}
+@media(max-width:560px){
+ body.section-open .catalog-section{padding-top:12px!important}
+ body.section-open #modal .modal{padding:18px!important}
+}
