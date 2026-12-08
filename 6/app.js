@@ -52,7 +52,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-zа-яё0-9]/gi,'');
 const size=n=>n>1073741824?(n/1073741824).toFixed(2)+' ГБ':n>1048576?(n/1048576).toFixed(1)+' МБ':Math.max(1,Math.round(n/1024))+' КБ';
 const kind=k=>({app:'Приложение',video:'Видеоинструкция',playlist:'Плейлист',game:'Игра',document:'Текстовый документ',file:'Файл'}[k]||'Файл');
-const isAvailable=(x,info=resolved.get(x?.path))=>!!(x?.content||info?.inline||info?.asset||(info?.chunks?.length&&info.chunks.every(Boolean)));
+const isAvailable=(x,info=resolved.get(x&&x.path))=>!!((x&&x.content)||(info&&info.inline)||(info&&info.asset)||(info&&info.chunks&&info.chunks.length&&info.chunks.every(Boolean)));
 const url=a=>a.url||RELEASE_BASE+encodeURIComponent(a.name);
 function resolve(){
  const byName=new Map(assets.map(a=>[a.name,a])),used=new Set();
@@ -96,7 +96,7 @@ function guideForItem(x){
  const emulator=p.includes('/Игры денди/')?byPath('/Эмуляторы денди, сонька, сега/NesEmu'):p.includes('/Игры Сега/')?byPath('/Эмуляторы денди, сонька, сега/genplusrus'):null;
  const iptvVideo=data.items.find(y=>y.category==='iptv'&&y.kind==='video'&&/IPTV Инструкция/i.test(y.name));
  const addVideo=(v,label)=>v?'<button class="guide-link" data-watch="'+esc(v.path)+'">'+esc(label||('Смотреть: '+v.name))+'</button>':'';
- lines.push('ФАЙЛ: '+n,'РАЗДЕЛ: '+(CAT[x.category]?.title||x.category||'Каталог'),'ТИП: '+kind(x.kind),'');
+ lines.push('ФАЙЛ: '+n,'РАЗДЕЛ: '+((CAT[x.category]&&CAT[x.category].title)||x.category||'Каталог'),'ТИП: '+kind(x.kind),'');
  if(x.kind==='playlist'){
   const pl=n.toLowerCase();const plHint=pl.includes('15 000')||pl.includes('15000')?'Это большой тематический список: первая загрузка и обновление могут занять больше времени.':pl.includes('400')?'Компактная подборка примерно на 400 позиций.':pl.includes('650')?'Смешанная подборка каналов.':pl.includes('russia')||pl.includes('рф')?'Подборка с российскими каналами.':pl.includes('библиотека')?'Плейлист с разделом видеотеки/фильмов.':pl.includes('основной')?'Основной список каналов из комплекта.':pl.includes('любительский')?'Дополнительный любительский список; его содержимое и доступность каналов зависят от источников внутри файла.':'Дополнительная подборка каналов из комплекта.';lines.push('ЧТО ЭТО','Готовый IPTV-плейлист — файл со списком телеканалов или видеопозиций. Сам по себе он не является приложением и не устанавливается.','ОСОБЕННОСТЬ ЭТОГО ФАЙЛА',plHint,'КАК ПОДКЛЮЧИТЬ','1. Установите IPTV-плеер из раздела «Телевидение и IPTV» (например, Televizo, IPTV Pro или OTT Navigator).','2. Скачайте этот M3U-файл на телевизор, приставку или телефон. Запомните папку загрузки.','3. Откройте IPTV-плеер и найдите «Добавить плейлист», «Добавить источник» или значок «+».','4. Выберите «Из файла» / «Локальный плейлист» и укажите файл в папке Download/Загрузки.','5. Подтвердите импорт, дождитесь обработки списка и откройте нужную группу каналов.','6. Если плеер предлагает обновление плейлиста, используйте его при необходимости.','ЕСЛИ НЕ ПОЛУЧИЛОСЬ','Проверьте, что файл скачался полностью, выбран именно M3U, а плеер поддерживает импорт из файла. Если файл не открывается напрямую, добавьте его через меню плеера.','');
   return {text:lines.join('\n'),actions:addVideo(iptvVideo,'Открыть видеоинструкцию по IPTV')};
@@ -173,7 +173,7 @@ async function watch(path){
  const info=resolved.get(path),host=$('#videoPlayer');stopVideo();
  host.innerHTML='<div class="player-loading">Подготавливаем видео…</div>';revealViewer();
  try{
-  let src;if(info?.asset)src=url(info.asset);else if(info?.chunks?.length&&info.chunks.every(Boolean)){src=await combine(info,'video/mp4');activeVideoObjectUrl=src;}else throw Error('Видео пока отсутствует в хранилище.');
+  let src;if(info&&info.asset)src=url(info.asset);else if(info&&info.chunks&&info.chunks.length&&info.chunks.every(Boolean)){src=await combine(info,'video/mp4');activeVideoObjectUrl=src;}else throw Error('Видео пока отсутствует в хранилище.');
   host.innerHTML='<div class="video-shell"><video class="site-video" controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline preload="metadata"></video><div class="video-help" id="videoHelp" hidden></div></div>';
   const v=host.querySelector('video');v.src=src;v.load();revealViewer();v.addEventListener('contextmenu',e=>e.preventDefault());
   const fallback=()=>{const h=$('#videoHelp');if(!h||!h.hidden)return;h.hidden=false;h.innerHTML='<strong>Не удалось показать изображение?</strong><p>Возможно, видео использует кодек, который не поддерживает браузер вашего устройства. Скачайте файл и откройте его через VLC или другой видеоплеер. На некоторых телевизорах звук может воспроизводиться без изображения.</p><button data-download="'+path.replace(/"/g,'&quot;')+'">Скачать видео</button>';};
@@ -214,14 +214,14 @@ function renderPlaylist(txt){
 async function readDoc(path){
  const x=data.items.find(y=>y.path===path),info=resolved.get(path),host=$('#videoPlayer');
  try{
-  if(x?.content){if(x.kind==='playlist')renderPlaylist(x.content);else renderDocument(x.content);return;}
-  let href;if(x?.siteFile)href=x.siteFile;else if(info?.asset)href=url(info.asset);else if(info?.chunks?.length&&info.chunks.every(Boolean))href=await combine(info,'text/plain');else throw Error('Текстовая инструкция пока отсутствует в хранилище.');
+  if(x&&x.content){if(x.kind==='playlist')renderPlaylist(x.content);else renderDocument(x.content);return;}
+  let href;if(x&&x.siteFile)href=x.siteFile;else if(info&&info.asset)href=url(info.asset);else if(info&&info.chunks&&info.chunks.length&&info.chunks.every(Boolean))href=await combine(info,'text/plain');else throw Error('Текстовая инструкция пока отсутствует в хранилище.');
   const r=await fetch(href);if(!r.ok)throw Error('Не удалось открыть текст.');const text=await r.text();if(x.kind==='playlist')renderPlaylist(text);else renderDocument(text);
  }catch(e){host.innerHTML=`<p class="player-error">${esc(e.message)}</p>`;revealViewer();}
 }
 async function copyToClipboard(value,button){
  let ok=false;
- try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);ok=true;}}catch(e){}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);ok=true;}}catch(e){}
  if(!ok){
   const area=document.createElement('textarea');area.value=value;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();area.setSelectionRange(0,area.value.length);
   try{ok=document.execCommand('copy');}catch(e){}area.remove();
@@ -232,12 +232,12 @@ async function copyToClipboard(value,button){
 async function download(path){
  const x=data.items.find(y=>y.path===path),info=resolved.get(path);
  try{
-  let href;if(x?.content)href=URL.createObjectURL(new Blob([x.content],{type:'text/plain;charset=utf-8'}));
-  else if(x?.siteFile)href=x.siteFile;else if(info?.asset)href=url(info.asset);else if(info?.chunks?.length&&info.chunks.every(Boolean))href=await combine(info,'application/octet-stream');else throw Error('Файл пока отсутствует в хранилище.');
-  const a=document.createElement('a');a.href=href;a.download=x?.name?(x.kind==='playlist'&&!/\.[a-z0-9]{1,6}$/i.test(x.name)?x.name+'.m3u':x.name):'download';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  let href;if(x&&x.content)href=URL.createObjectURL(new Blob([x.content],{type:'text/plain;charset=utf-8'}));
+  else if(x&&x.siteFile)href=x.siteFile;else if(info&&info.asset)href=url(info.asset);else if(info&&info.chunks&&info.chunks.length&&info.chunks.every(Boolean))href=await combine(info,'application/octet-stream');else throw Error('Файл пока отсутствует в хранилище.');
+  const a=document.createElement('a');a.href=href;a.download=(x&&x.name)?(x.kind==='playlist'&&!/\.[a-z0-9]{1,6}$/i.test(x.name)?x.name+'.m3u':x.name):'download';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
  }catch(e){alert(e.message);}
 }
-function previewImage(path){const x=data.items.find(y=>y.path===path),info=resolved.get(path),host=$('#videoPlayer');stopVideo();if(!info?.asset){host.innerHTML='<p class="player-error">Изображение не найдено в опубликованных файлах.</p>';revealViewer();return;}const wrap=document.createElement('figure');wrap.className='image-preview';const img=document.createElement('img');img.src=url(info.asset);img.alt=x?.name||'Изображение';img.loading='eager';img.addEventListener('error',()=>{wrap.innerHTML='<p class="player-error">Не удалось показать изображение. Проверьте подключение и попробуйте скачать файл.</p>';});const caption=document.createElement('figcaption');caption.textContent=x?.name||'Изображение';wrap.append(img,caption);host.replaceChildren(wrap);revealViewer();}
+function previewImage(path){const x=data.items.find(y=>y.path===path),info=resolved.get(path),host=$('#videoPlayer');stopVideo();if(!info||!info.asset){host.innerHTML='<p class="player-error">Изображение не найдено в опубликованных файлах.</p>';revealViewer();return;}const wrap=document.createElement('figure');wrap.className='image-preview';const img=document.createElement('img');img.src=url(info.asset);img.alt=(x&&x.name)||'Изображение';img.loading='eager';img.addEventListener('error',()=>{wrap.innerHTML='<p class="player-error">Не удалось показать изображение. Проверьте подключение и попробуйте скачать файл.</p>';});const caption=document.createElement('figcaption');caption.textContent=(x&&x.name)||'Изображение';wrap.append(img,caption);host.replaceChildren(wrap);revealViewer();}
 document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',async e=>{
  e.preventDefault();e.stopPropagation();
  const k=button.dataset.open;
@@ -250,7 +250,7 @@ document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener
   stopVideo();
   $('#modalEyebrow').textContent='NUR-TV PREMIUM';
   $('#modalTitle').textContent='Не удалось открыть раздел';
-  $('#modalDesc').textContent=error?.message||'Не удалось подготовить раздел. Обновите страницу и попробуйте ещё раз.';
+  $('#modalDesc').textContent=(error&&error.message)||'Не удалось подготовить раздел. Обновите страницу и попробуйте ещё раз.';
   $('#installNotice').hidden=true;
   $('#videoPlayer').hidden=true;
   $('#modalItems').hidden=false;
