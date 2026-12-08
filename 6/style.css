@@ -259,3 +259,40 @@ button:focus,a:focus,summary:focus,input:focus,select:focus,textarea:focus{
   html{scroll-behavior:auto}
   *,*:before,*:after{transition:none!important;animation:none!important}
 }
+
+
+/* Brand is informational, never a navigation control */
+.hero-brand{display:flex;width:max-content;margin:0 0 28px;cursor:default;pointer-events:none}
+.hero-brand .brand-mark{flex:none}
+footer .footer-brand{cursor:default;pointer-events:none}
+
+/* Focus only the selected control; never paint the page or empty space */
+body.tv-remote-focus,
+main.tv-remote-focus,
+section.tv-remote-focus,
+div.tv-remote-focus,
+header.tv-remote-focus,
+footer.tv-remote-focus{
+  background-color:transparent!important;
+  color:inherit!important;
+  outline:none!important;
+  box-shadow:none!important;
+}
+.tv-remote-focus{
+  background-color:transparent!important;
+  color:inherit!important;
+  outline:3px solid #16c75a!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 4px rgba(22,199,90,.18)!important;
+}
+a.tv-remote-focus,button.tv-remote-focus,summary.tv-remote-focus,
+input.tv-remote-focus,select.tv-remote-focus,textarea.tv-remote-focus{
+  background-color:inherit;
+}
+.category-card.tv-remote-focus,.category-card:focus{
+  background:#102b20!important;
+  background-color:#102b20!important;
+  color:#fff!important;
+  border:3px solid #a6f36b!important;
+  outline:3px solid #16c75a!important;
+}
