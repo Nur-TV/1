@@ -66,6 +66,23 @@
 <script src="app.js?v=20261208-8"></script>
 
 <script>
+/* Временная диагностика пульта X96Q: показывает реальные события браузера. */
+(function(){
+ const box=document.createElement('div');
+ box.id='remoteDiagnostic';
+ box.style.cssText='position:fixed;z-index:2147483647;right:8px;top:8px;max-width:48vw;max-height:34vh;overflow:hidden;padding:8px 10px;background:rgba(0,0,0,.92);color:#fff;border:2px solid #16c75a;border-radius:8px;font:12px/1.35 monospace;white-space:pre-wrap;pointer-events:none';
+ box.textContent='ТЕСТ ПУЛЬТА: ожидаю нажатия…';
+ document.body.appendChild(box);
+ const lines=[];
+ function add(s){lines.push(s);while(lines.length>7)lines.shift();box.textContent='ТЕСТ ПУЛЬТА X96Q\n'+lines.join('\n');}
+ function el(e){const t=e.target;if(!t)return'?';return (t.tagName||'')+(t.id?'#'+t.id:'')+(typeof t.className==='string'&&t.className?'.'+t.className.trim().replace(/\s+/g,'.'):'');}
+ document.addEventListener('keydown',e=>add('DOWN key='+e.key+' code='+e.code+' kc='+e.keyCode+' which='+e.which+' target='+el(e)),true);
+ document.addEventListener('keyup',e=>add('UP key='+e.key+' code='+e.code+' kc='+e.keyCode+' which='+e.which+' target='+el(e)),true);
+ document.addEventListener('focusin',e=>add('FOCUS '+el(e)),true);
+ document.addEventListener('click',e=>add('CLICK '+el(e)),true);
+})();
+</script>
+<script>
 /* Навигация — та же геометрическая механика, что на /1/1/.
    На главной перемещаемся по кнопкам страницы, в открытом окне — по кнопкам окна.
    OK не перехватываем: браузер сам активирует сфокусированную кнопку, как на /1/1/. */
