@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#08111f">
 <meta name="description" content="Nur-TV Premium — приложения, IPTV, кинотеатры, игры и понятные инструкции для Android-устройств.">
 <title>Nur-TV Premium — личный каталог</title>
-<link rel="stylesheet" href="style.css?v=20261208-7">
+<link rel="stylesheet" href="style.css?v=20261208-8">
 </head>
 <body>
 <main>
@@ -63,77 +63,53 @@
 <footer><div class="brand footer-brand" aria-label="Nur-TV Premium"><span class="brand-mark" aria-hidden="true">N</span><span>Nur<span class="brand-accent">-TV</span><small>PREMIUM</small></span></div><span>Каталог приложений и инструкций</span><span>© Nur-TV</span></footer>
 <div class="modal-backdrop" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button><div class="eyebrow" id="modalEyebrow">РАЗДЕЛ</div><h2 id="modalTitle"></h2><p id="modalDesc"></p><div id="installNotice" class="install-notice" hidden><div class="install-notice-title">ОБЯЗАТЕЛЬНО К ПРОЧТЕНИЮ ПЕРЕД УСТАНОВКОЙ</div><p><strong>Не начинайте скачивание, пока не ознакомитесь с инструкцией.</strong></p><ol><li>Сначала откройте документ <strong>«ПРОЧТИ МЕНЯ»</strong> и внимательно прочитайте его полностью.</li><li>Затем выберите подходящий способ установки и посмотрите соответствующее видео.</li><li>Если у вас СберБокс — используйте отдельную инструкцию для СберБокса.</li></ol><p class="install-notice-foot">Следуйте шагам по порядку — это поможет избежать ошибок при установке.</p><button class="item-action install-continue" data-install-continue>Понятно, продолжить к разделу</button></div><div id="videoPlayer" class="video-player"></div><div id="modalItems" class="modal-items"></div></section></div>
 <script src="storage-config.js"></script>
-<script src="app.js?v=20261208-7"></script>
+<script src="app.js?v=20261208-8"></script>
 
 <script>
-/* Навигация для ТВ-пульта: фокус переходит сразу, прокрутка следует за ним */
+/* Навигация и фокус скопированы по механике сайта /1/1/ */
 (function(){
-  var directions={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",Up:"up",Down:"down",Left:"left",Right:"right",DPAD_UP:"up",DPAD_DOWN:"down",DPAD_LEFT:"left",DPAD_RIGHT:"right","KEYCODE_DPAD_UP":"up","KEYCODE_DPAD_DOWN":"down","KEYCODE_DPAD_LEFT":"left","KEYCODE_DPAD_RIGHT":"right"};
-  function dir(e){return directions[e.key]||({19:"up",20:"down",21:"left",22:"right"}[e.keyCode||e.which||0]);}
-  function center(e){var k=e.key||"",n=e.keyCode||e.which||0;return k==="Enter"||k==="Select"||k==="OK"||k==="DPAD_CENTER"||k===" "||k==="Spacebar"||n===13||n===23||n===66||n===32;}
-  function layer(){var m=document.getElementById("modal");return m&&!m.hidden?m:document;}
-  function list(){
-    var root=layer(),all=root.querySelectorAll('a[href],button:not([disabled]),summary,input:not([disabled]),select:not([disabled]),textarea:not([disabled]),video[controls],[tabindex="0"]'),out=[];
-    for(var i=0;i<all.length;i++){var el=all[i];if(el.disabled||el.getAttribute("aria-hidden")==="true")continue;if(el.getClientRects().length)out.push(el);}
-    return out;
+ const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
+ const root=()=>{const modal=document.getElementById("modal");return modal&&!modal.hidden?modal:document;};
+ function controls(){
+  return [...root().querySelectorAll('a[href],button:not(:disabled),summary,input:not(:disabled),select:not(:disabled),textarea:not(:disabled),video[controls],[tabindex="0"]')]
+   .filter(el=>el.getClientRects().length&&!el.closest("[hidden]")&&el.getAttribute("aria-hidden")!=="true");
+ }
+ function paint(button){
+  if(!button||!button.matches("button"))return;
+  for(const [prop,value] of Object.entries({"background-color":"#16c75a",color:"#ffffff","border-color":"transparent",outline:"none","box-shadow":"none",filter:"none",appearance:"none"}))button.style.setProperty(prop,value,"important");
+ }
+ function clear(button){
+  if(!button||!button.matches("button"))return;
+  for(const prop of ["background-color","color","border-color","outline","box-shadow","filter","appearance"])button.style.removeProperty(prop);
+ }
+ document.addEventListener("focusin",e=>paint(e.target),true);
+ document.addEventListener("focusout",e=>clear(e.target),true);
+ document.addEventListener("keydown",e=>{
+  if(!arrows.includes(e.key))return;
+  const panel=document.querySelector("main");
+  const active=document.activeElement;
+  if(active!==document.body&&active!==document.documentElement&&!root().contains(active))return;
+  if(root()===document&&active!==document.body&&active!==document.documentElement&&!panel.contains(active))return;
+  const items=controls();
+  if(!items.length)return;
+  const current=items.indexOf(active);
+  if(current<0){e.preventDefault();items[0].focus();return;}
+  const from=items[current].getBoundingClientRect();
+  const cx=from.left+from.width/2,cy=from.top+from.height/2;
+  let target=null,bestScore=Infinity;
+  for(const item of items){
+   if(item===items[current])continue;
+   const rect=item.getBoundingClientRect();
+   const dx=rect.left+rect.width/2-cx,dy=rect.top+rect.height/2-cy;
+   const primary=e.key==="ArrowRight"?dx:e.key==="ArrowLeft"?-dx:e.key==="ArrowDown"?dy:-dy;
+   if(primary<=1)continue;
+   const secondary=(e.key==="ArrowLeft"||e.key==="ArrowRight")?Math.abs(dy):Math.abs(dx);
+   const score=primary+secondary*2.5;
+   if(score<bestScore){bestScore=score;target=item;}
   }
-  function mark(el){
-    var old=document.querySelectorAll(".tv-remote-focus");
-    for(var i=0;i<old.length;i++)old[i].classList.remove("tv-remote-focus");
-    if(el&&el.matches&&el.matches('a[href],button:not([disabled]),summary,input:not([disabled]),select:not([disabled]),textarea:not([disabled]),video[controls],[tabindex="0"]'))el.classList.add("tv-remote-focus");
-  }
-  function focus(el){
-    if(!el)return;
-    try{el.focus();}catch(_){}
-    mark(el);
-    if(el.scrollIntoView){try{el.scrollIntoView(false);}catch(_){el.scrollIntoView();}}
-  }
-  document.addEventListener("focusin",function(e){mark(e.target);},true);
-  function vertical(d){
-    var a=list();if(!a.length)return;
-    var i=a.indexOf(document.activeElement);
-    if(i<0){focus(a[0]);return;}
-    var n=a[i+(d==="down"?1:-1)];
-    if(n)focus(n);
-  }
-  function horizontal(d){
-    var a=list(),cur=document.activeElement;if(a.indexOf(cur)<0){if(a.length)focus(a[0]);return;}
-    var r=cur.getBoundingClientRect(),best=null,score=Infinity;
-    for(var i=0;i<a.length;i++){var el=a[i];if(el===cur)continue;var q=el.getBoundingClientRect(),dx=(q.left+q.right-r.left-r.right)/2,dy=Math.abs((q.top+q.bottom-r.top-r.bottom)/2);
-      if((d==="right"&&dx<=2)||(d==="left"&&dx>=-2))continue;
-      if(dy>Math.max(45,Math.min(r.height,q.height)*1.5))continue;
-      var v=Math.abs(dx)+dy*3;if(v<score){score=v;best=el;}
-    }
-    if(best)focus(best);
-  }
-  document.addEventListener("keydown",function(e){
-    var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
-    var d=dir(e);
-    if(d){e.preventDefault();e.stopPropagation();if(d==="up"||d==="down")vertical(d);else horizontal(d);return;}
-    if(center(e)){
-      var el=document.activeElement;
-      if(!el||el===document.body||el===document.documentElement||!el.matches||!el.matches('a[href],button:not([disabled]),summary,[tabindex="0"]')){
-        el=document.querySelector(".tv-remote-focus");
-      }
-      if(el&&el!==document.body&&el!==document.documentElement&&typeof el.click==="function"&&!/^(VIDEO|INPUT|TEXTAREA|SELECT)$/.test(el.tagName)){
-        e.preventDefault();e.stopPropagation();el.click();
-      }
-    }
-  },true);
-  /* Некоторые Android TV-пульты отдают OK только на keyup */
-  document.addEventListener("keyup",function(e){
-    if(!center(e))return;
-    var el=document.activeElement;
-    if(!el||el===document.body||el===document.documentElement||!el.matches||!el.matches('a[href],button:not([disabled]),summary,[tabindex="0"]'))el=document.querySelector(".tv-remote-focus");
-    if(el&&typeof el.click==="function"&&!/^(VIDEO|INPUT|TEXTAREA|SELECT)$/.test(el.tagName)){
-      e.preventDefault();e.stopPropagation();el.click();
-    }
-  },true);
-  function initial(){
-    var first=document.querySelector("#categoryGrid .category-card");
-    if(first)focus(first);
-  }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initial,false);else initial();
+  if(target){e.preventDefault();target.focus();}
+  /* Если в этом направлении кнопок нет, браузер сам прокручивает страницу. */
+ },{capture:true});
 })();
 </script>
 </body></html>
