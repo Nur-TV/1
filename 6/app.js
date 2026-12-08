@@ -137,8 +137,16 @@ function guideForItem(x){
  return {text:lines.join('\n'),actions:''};
 }
 function showGuide(path){const x=data.items.find(y=>y.path===path);if(!x)return;const guide=guideForItem(x);$('#modalTitle').textContent='Как использовать: '+x.name;$('#modalDesc').textContent='Индивидуальная инструкция для выбранного файла.';renderDocument(guide.text);if(guide.actions)$('#videoPlayer').insertAdjacentHTML('beforeend','<div class="guide-actions">'+guide.actions+'</div>');revealViewer();}
+function showSectionPanel(){
+ const modal=$('#modal'),main=document.querySelector('main');
+ if(modal.parentNode!==main)main.appendChild(modal);
+ document.body.classList.add('section-open');
+ $('#modalClose').textContent='← К разделам';
+ $('#modalClose').setAttribute('aria-label','Вернуться к разделам');
+}
 function openModal(title,desc,items,cat){
   stopVideo();
+ showSectionPanel();
  $('#modal').dataset.category=cat||'default';
  $('#modalEyebrow').textContent=cat==='adult'?'ТОЛЬКО ДЛЯ СОВЕРШЕННОЛЕТНИХ':'МАТЕРИАЛЫ NUR-TV';
  $('#modalTitle').textContent=title;$('#modalDesc').textContent=desc;$('#installNotice').hidden=cat!=='install';$('#videoPlayer').innerHTML='';$('#videoPlayer').hidden=cat==='install';$('#videoPlayer').style.display=cat==='install'?'none':'';$('#modalItems').hidden=cat==='install';$('#modalItems').style.display=cat==='install'?'none':'';$('#modal').dataset.installTitle=title;$('#modal').dataset.installDesc=desc;
@@ -257,12 +265,13 @@ document.addEventListener('click',async e=>{
    $('#videoPlayer').hidden=true;
    $('#modalItems').hidden=false;
    $('#modalItems').innerHTML='<p class="empty-state">Проверьте интернет-соединение и обновите страницу.</p>';
+   showSectionPanel();
    $('#modal').hidden=false;
    $('#modalClose').focus();
   }
   return;
  }
-const externalVideo=e.target.closest('[data-watch-url]');if(externalVideo){watchExternal(externalVideo.dataset.watchUrl,externalVideo.dataset.watchTitle);return;}const externalImage=e.target.closest('[data-preview-url]');if(externalImage){previewExternalImage(externalImage.dataset.previewUrl,externalImage.dataset.previewTitle);return;}const installContinue=e.target.closest('[data-install-continue]');if(installContinue){$('#installNotice').hidden=true;$('#modalTitle').textContent=$('#modal').dataset.installTitle||'Установка';$('#modalDesc').textContent=$('#modal').dataset.installDesc||'';$('#modalItems').hidden=false;$('#modalItems').style.display='';$('#videoPlayer').hidden=false;$('#videoPlayer').style.display='';$('#modal .modal').scrollTo({top:0,behavior:'smooth'});return;}const openFile=e.target.closest('[data-preview-image]');if(openFile){previewImage(openFile.dataset.previewImage);return;}const copy=e.target.closest('[data-copy]');if(copy){copyToClipboard(copy.dataset.copy,copy);return;}const all=e.target.closest('[data-copy-all]');if(all){copyToClipboard(currentDocText,all);return;}const b=e.target.closest('[data-file]');if(b){const x=data.items.find(y=>y.path===b.dataset.file);if(x)openModal(x.name,`${kind(x.kind)} · ${size(x.size)}. ${fileHint(x)}`,[x],'item');return;}const g=e.target.closest('[data-guide]');if(g){showGuide(g.dataset.guide);return;}const w=e.target.closest('[data-watch]');if(w){watch(w.dataset.watch);return;}const read=e.target.closest('[data-read]');if(read){readDoc(read.dataset.read);return;}const d=e.target.closest('[data-download]');if(d)download(d.dataset.download);});function closeModal(){stopVideo();$('#modal').hidden=true;}
+const externalVideo=e.target.closest('[data-watch-url]');if(externalVideo){watchExternal(externalVideo.dataset.watchUrl,externalVideo.dataset.watchTitle);return;}const externalImage=e.target.closest('[data-preview-url]');if(externalImage){previewExternalImage(externalImage.dataset.previewUrl,externalImage.dataset.previewTitle);return;}const installContinue=e.target.closest('[data-install-continue]');if(installContinue){$('#installNotice').hidden=true;$('#modalTitle').textContent=$('#modal').dataset.installTitle||'Установка';$('#modalDesc').textContent=$('#modal').dataset.installDesc||'';$('#modalItems').hidden=false;$('#modalItems').style.display='';$('#videoPlayer').hidden=false;$('#videoPlayer').style.display='';$('#modal .modal').scrollTo({top:0,behavior:'smooth'});return;}const openFile=e.target.closest('[data-preview-image]');if(openFile){previewImage(openFile.dataset.previewImage);return;}const copy=e.target.closest('[data-copy]');if(copy){copyToClipboard(copy.dataset.copy,copy);return;}const all=e.target.closest('[data-copy-all]');if(all){copyToClipboard(currentDocText,all);return;}const b=e.target.closest('[data-file]');if(b){const x=data.items.find(y=>y.path===b.dataset.file);if(x)openModal(x.name,`${kind(x.kind)} · ${size(x.size)}. ${fileHint(x)}`,[x],'item');return;}const g=e.target.closest('[data-guide]');if(g){showGuide(g.dataset.guide);return;}const w=e.target.closest('[data-watch]');if(w){watch(w.dataset.watch);return;}const read=e.target.closest('[data-read]');if(read){readDoc(read.dataset.read);return;}const d=e.target.closest('[data-download]');if(d)download(d.dataset.download);});function closeModal(){stopVideo();$('#modal').hidden=true;document.body.classList.remove('section-open');$('#modalClose').textContent='×';$('#modalClose').setAttribute('aria-label','Закрыть');const k=$('#modal').dataset.category;const back=document.querySelector('[data-open="'+k+'"]')||document.querySelector('#categoryGrid button');if(back){back.focus();back.scrollIntoView({block:'center',behavior:'smooth'});}}
 $('#modalClose').addEventListener('click',closeModal);$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal();});
 catalogLoadPromise=Promise.all([
  fetch('catalog.json?v=20261207-2').then(r=>{if(!r.ok)throw Error('Каталог: HTTP '+r.status);return r.json();}),
