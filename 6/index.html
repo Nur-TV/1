@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#08111f">
 <meta name="description" content="Nur-TV Premium — приложения, IPTV, кинотеатры, игры и понятные инструкции для Android-устройств.">
 <title>Nur-TV Premium — личный каталог</title>
-<link rel="stylesheet" href="style.css?v=20261208-3">
+<link rel="stylesheet" href="style.css?v=20261208-4">
 </head>
 <body>
 <header class="topbar">
@@ -69,69 +69,99 @@
 <footer><a class="brand footer-brand" href="#"><span class="brand-mark">N</span><span>Nur<span class="brand-accent">-TV</span><small>PREMIUM</small></span></a><span>Каталог приложений и инструкций</span><span>© Nur-TV</span></footer>
 <div class="modal-backdrop" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button><div class="eyebrow" id="modalEyebrow">РАЗДЕЛ</div><h2 id="modalTitle"></h2><p id="modalDesc"></p><div id="installNotice" class="install-notice" hidden><div class="install-notice-title">ОБЯЗАТЕЛЬНО К ПРОЧТЕНИЮ ПЕРЕД УСТАНОВКОЙ</div><p><strong>Не начинайте скачивание, пока не ознакомитесь с инструкцией.</strong></p><ol><li>Сначала откройте документ <strong>«ПРОЧТИ МЕНЯ»</strong> и внимательно прочитайте его полностью.</li><li>Затем выберите подходящий способ установки и посмотрите соответствующее видео.</li><li>Если у вас СберБокс — используйте отдельную инструкцию для СберБокса.</li></ol><p class="install-notice-foot">Следуйте шагам по порядку — это поможет избежать ошибок при установке.</p><button class="item-action install-continue" data-install-continue>Понятно, продолжить к разделу</button></div><div id="videoPlayer" class="video-player"></div><div id="modalItems" class="modal-items"></div></section></div>
 <script src="storage-config.js"></script>
-<script src="app.js?v=20261208-3"></script>
+<script src="app.js?v=20261208-4"></script>
 
 <script>
+/* Универсальная навигация: мышь, сенсор, клавиатура и D-pad */
 (function(){
-  document.body.tabIndex=0;
-  const keyMap={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",Up:"up",Down:"down",Left:"left",Right:"right",DPAD_UP:"up",DPAD_DOWN:"down",DPAD_LEFT:"left",DPAD_RIGHT:"right"};
-  const codeMap={19:"up",20:"down",21:"left",22:"right"};
-  const direction=e=>keyMap[e.key]||codeMap[e.keyCode||e.which||0];
-  const center=e=>["DPAD_CENTER","Select","OK","Enter","NumpadEnter"," ","Spacebar"].includes(e.key)||["Enter","NumpadEnter","Space"].includes(e.code)||[13,23,66].includes(e.keyCode||e.which||0);
-  const visible=el=>el.getClientRects().length&&!el.closest("[hidden],.hidden,[aria-hidden='true']");
-  const selectors='a[href],button:not(:disabled),summary,input:not(:disabled),video,[tabindex]:not([tabindex="-1"])';
+  var keyDirections={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",Up:"up",Down:"down",Left:"left",Right:"right",DPAD_UP:"up",DPAD_DOWN:"down",DPAD_LEFT:"left",DPAD_RIGHT:"right"};
+  function direction(e){return keyDirections[e.key]||({19:"up",20:"down",21:"left",22:"right"}[e.keyCode||e.which||0]);}
+  function isCenter(e){var k=e.key||"",c=e.code||"",n=e.keyCode||e.which||0;return k==="Enter"||k==="Select"||k==="OK"||k==="DPAD_CENTER"||k===" "||k==="Spacebar"||c==="Enter"||c==="NumpadEnter"||c==="Space"||n===13||n===23||n===66||n===32;}
+  function activeLayer(){
+    var modal=document.getElementById("modal");
+    if(modal&&!modal.hidden)return modal;
+    var viewer=document.querySelector(".viewer-backdrop.open,#viewerBackdrop.open");
+    return viewer||document;
+  }
   function controls(){
-    const modal=document.querySelector(".viewer-backdrop.open,.modal-backdrop:not([hidden]),#viewerBackdrop.open");
-    return Array.from((modal||document).querySelectorAll(selectors)).filter(visible);
+    var layer=activeLayer(),nodes=layer.querySelectorAll('a[href],button:not([disabled]),summary,input:not([disabled]),select:not([disabled]),textarea:not([disabled]),video[controls],[tabindex="0"]'),out=[];
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(el.closest&&el.closest(".topbar"))continue;
+      if(el.disabled||el.getAttribute("aria-hidden")==="true")continue;
+      if(el.offsetWidth||el.offsetHeight||el.getClientRects().length)out.push(el);
+    }
+    return out;
   }
   function mark(el){
-    document.querySelectorAll(".tv-remote-focus").forEach(x=>x.classList.remove("tv-remote-focus"));
-    if(el&&el.matches(selectors))el.classList.add("tv-remote-focus");
+    var old=document.querySelectorAll(".tv-remote-focus");
+    for(var i=0;i<old.length;i++)old[i].classList.remove("tv-remote-focus");
+    if(el&&el.classList)el.classList.add("tv-remote-focus");
   }
-  document.addEventListener("focusin",e=>mark(e.target),true);
-  document.addEventListener("focusout",e=>{if(e.target.classList)e.target.classList.remove("tv-remote-focus");},true);
-  function moveFocus(dir){
-    const list=controls();
+  document.addEventListener("focusin",function(e){mark(e.target);},true);
+  function scrollContainer(el){
+    var modal=el&&el.closest?el.closest(".modal"):null;
+    return modal||null;
+  }
+  function scrollToward(dir,container){
+    var amount=Math.max(180,Math.floor((container?container.clientHeight:window.innerHeight)*0.62));
+    if(container){
+      container.scrollTop+=dir==="down"?amount:-amount;
+    }else{
+      var y=window.pageYOffset||document.documentElement.scrollTop||0;
+      window.scrollTo(window.pageXOffset||0,y+(dir==="down"?amount:-amount));
+    }
+  }
+  function moveVertical(dir){
+    var list=controls();
     if(!list.length)return;
-    const active=document.activeElement;
-    if(!list.includes(active)){
-      const first=document.querySelector("#categoryGrid .category-card")||list.find(el=>el.getBoundingClientRect().top>=0)||list[0];
-      first.focus();mark(first);return;
+    var active=document.activeElement,idx=-1;
+    for(var i=0;i<list.length;i++)if(list[i]===active){idx=i;break;}
+    if(idx<0){list[0].focus();mark(list[0]);return;}
+    var next=list[idx+(dir==="down"?1:-1)];
+    if(!next)return;
+    var box=next.getBoundingClientRect(),height=window.innerHeight||document.documentElement.clientHeight;
+    var container=scrollContainer(active);
+    if(container){
+      var cb=container.getBoundingClientRect();
+      if(box.top<cb.top+24||box.bottom>cb.bottom-24){scrollToward(dir,container);return;}
+    }else if(box.top<24||box.bottom>height-24){
+      scrollToward(dir,null);return;
     }
-    const a=active.getBoundingClientRect(),cx=a.left+a.width/2,cy=a.top+a.height/2;
-    let target=null,best=Infinity;
-    for(const el of list){
-      if(el===active)continue;
-      const r=el.getBoundingClientRect(),dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy;
-      const primary=dir==="right"?dx:dir==="left"?-dx:dir==="down"?dy:-dy;
-      if(primary<=2)continue;
-      const secondary=(dir==="left"||dir==="right")?Math.abs(dy):Math.abs(dx);
-      const score=primary+secondary*1.8;
-      if(score<best){best=score;target=el;}
-    }
-    if(target){target.focus();mark(target);const r=target.getBoundingClientRect();if(r.top<24||r.bottom>innerHeight-24)target.scrollIntoView({block:"nearest"});}
-    else if(dir==="down"||dir==="up")window.scrollBy(0,dir==="down"?Math.max(100,innerHeight*.22):-Math.max(100,innerHeight*.22));
-    else window.scrollBy(dir==="right"?120:-120,0);
+    next.focus();mark(next);
   }
-  window.addEventListener("keydown",e=>{
-    if(e.target&&e.target.matches&&e.target.matches("input,textarea,select,[contenteditable=true]"))return;
-    const dir=direction(e);
-    if(dir){e.preventDefault();e.stopImmediatePropagation();moveFocus(dir);return;}
-    if(center(e)){
-      const active=document.activeElement;
-      if(active&&active!==document.body&&!active.matches("video,input,textarea,select")){
-        e.preventDefault();e.stopImmediatePropagation();
-        if(typeof active.click==="function")active.click();
+  function moveHorizontal(dir){
+    var list=controls(),active=document.activeElement;
+    if(list.indexOf(active)<0){if(list.length){list[0].focus();mark(list[0]);}return;}
+    var a=active.getBoundingClientRect(),best=null,score=Infinity;
+    for(var i=0;i<list.length;i++){
+      var el=list[i];if(el===active)continue;
+      var r=el.getBoundingClientRect(),dx=(r.left+r.right-a.left-a.right)/2,dy=Math.abs((r.top+r.bottom-a.top-a.bottom)/2);
+      if((dir==="right"&&dx<=2)||(dir==="left"&&dx>=-2))continue;
+      if(dy>Math.max(a.height,r.height)*1.8)continue;
+      var s=Math.abs(dx)+dy*2;
+      if(s<score){score=s;best=el;}
+    }
+    if(best){best.focus();mark(best);}
+  }
+  document.addEventListener("keydown",function(e){
+    var t=e.target;
+    if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+    var dir=direction(e);
+    if(dir){e.preventDefault();if(dir==="up"||dir==="down")moveVertical(dir);else moveHorizontal(dir);return;}
+    if(isCenter(e)){
+      var el=document.activeElement;
+      if(el&&el!==document.body&&el!==document.documentElement&&typeof el.click==="function"&&!/^(VIDEO|INPUT|TEXTAREA|SELECT)$/.test(el.tagName)){
+        e.preventDefault();el.click();
       }
     }
-  },true);
-  function initialFocus(){
-    const first=document.querySelector(".landing-warning-link")||document.querySelector("#categoryGrid .category-card");
-    if(first){first.setAttribute("tabindex","0");first.focus();mark(first);}
-    else document.body.focus();
+  },false);
+  function setInitialFocus(){
+    var first=document.querySelector(".landing-warning-link")||document.querySelector("#categoryGrid .category-card");
+    if(first){first.focus();mark(first);}
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialFocus,{once:true});
-  else setTimeout(initialFocus,0);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setInitialFocus,false);
+  else setInitialFocus();
 })();
 </script>
 </body></html>
