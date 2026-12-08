@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#08111f">
 <meta name="description" content="Nur-TV Premium — приложения, IPTV, кинотеатры, игры и понятные инструкции для Android-устройств.">
 <title>Nur-TV Premium — личный каталог</title>
-<link rel="stylesheet" href="style.css?v=20261208-2">
+<link rel="stylesheet" href="style.css?v=20261208-3">
 </head>
 <body>
 <header class="topbar">
@@ -69,93 +69,69 @@
 <footer><a class="brand footer-brand" href="#"><span class="brand-mark">N</span><span>Nur<span class="brand-accent">-TV</span><small>PREMIUM</small></span></a><span>Каталог приложений и инструкций</span><span>© Nur-TV</span></footer>
 <div class="modal-backdrop" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button><div class="eyebrow" id="modalEyebrow">РАЗДЕЛ</div><h2 id="modalTitle"></h2><p id="modalDesc"></p><div id="installNotice" class="install-notice" hidden><div class="install-notice-title">ОБЯЗАТЕЛЬНО К ПРОЧТЕНИЮ ПЕРЕД УСТАНОВКОЙ</div><p><strong>Не начинайте скачивание, пока не ознакомитесь с инструкцией.</strong></p><ol><li>Сначала откройте документ <strong>«ПРОЧТИ МЕНЯ»</strong> и внимательно прочитайте его полностью.</li><li>Затем выберите подходящий способ установки и посмотрите соответствующее видео.</li><li>Если у вас СберБокс — используйте отдельную инструкцию для СберБокса.</li></ol><p class="install-notice-foot">Следуйте шагам по порядку — это поможет избежать ошибок при установке.</p><button class="item-action install-continue" data-install-continue>Понятно, продолжить к разделу</button></div><div id="videoPlayer" class="video-player"></div><div id="modalItems" class="modal-items"></div></section></div>
 <script src="storage-config.js"></script>
-<script src="app.js?v=20261207-2"></script>
+<script src="app.js?v=20261208-3"></script>
 
 <script>
 (function(){
-  const keyMap={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",DPAD_UP:"up",DPAD_DOWN:"down",DPAD_LEFT:"left",DPAD_RIGHT:"right"};
+  document.body.tabIndex=0;
+  const keyMap={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",Up:"up",Down:"down",Left:"left",Right:"right",DPAD_UP:"up",DPAD_DOWN:"down",DPAD_LEFT:"left",DPAD_RIGHT:"right"};
   const codeMap={19:"up",20:"down",21:"left",22:"right"};
   const direction=e=>keyMap[e.key]||codeMap[e.keyCode||e.which||0];
-  const center=e=>{const key=e.key||"",code=e.code||"",kc=e.keyCode||e.which||0;return ["DPAD_CENTER","Select","OK","Enter","NumpadEnter"," ","Spacebar"].includes(key)||["Enter","NumpadEnter","Space"].includes(code)||[13,23,66].includes(kc);};
+  const center=e=>["DPAD_CENTER","Select","OK","Enter","NumpadEnter"," ","Spacebar"].includes(e.key)||["Enter","NumpadEnter","Space"].includes(e.code)||[13,23,66].includes(e.keyCode||e.which||0);
   const visible=el=>el.getClientRects().length&&!el.closest("[hidden],.hidden,[aria-hidden='true']");
-  const inViewport=el=>{const r=el.getBoundingClientRect();return r.bottom>28&&r.top<window.innerHeight-28&&r.right>0&&r.left<window.innerWidth;};
-  const fullyVisible=el=>{const r=el.getBoundingClientRect();return r.top>=28&&r.bottom<=window.innerHeight-28&&r.left>=0&&r.right<=window.innerWidth;};
+  const selectors='a[href],button:not(:disabled),summary,input:not(:disabled),video,[tabindex]:not([tabindex="-1"])';
   function controls(){
     const modal=document.querySelector(".viewer-backdrop.open,.modal-backdrop:not([hidden]),#viewerBackdrop.open");
-    return Array.from((modal||document).querySelectorAll('a[href],button:not(:disabled),summary,input:not(:disabled),video,[tabindex]:not([tabindex="-1"])')).filter(visible);
+    return Array.from((modal||document).querySelectorAll(selectors)).filter(visible);
   }
   function mark(el){
-    if(!el)return;
     document.querySelectorAll(".tv-remote-focus").forEach(x=>x.classList.remove("tv-remote-focus"));
-    if(el.matches("a,button,summary,input,video,[tabindex]"))el.classList.add("tv-remote-focus");
+    if(el&&el.matches(selectors))el.classList.add("tv-remote-focus");
   }
-  document.addEventListener("focusin",e=>mark(e.target));
-  document.addEventListener("focusout",e=>e.target.classList.remove("tv-remote-focus"));
-  document.addEventListener("keydown",e=>{
-    if(e.target.matches&&e.target.matches("input,textarea,select,[contenteditable=true]"))return;
-    const dir=direction(e);
-    if(!dir){
-      if(center(e)){
-        const active=document.activeElement;
-        if(active&&active!==document.body&&!active.matches("video,input,textarea,select")){
-          e.preventDefault();e.stopImmediatePropagation();active.click();
-        }
-      }
-      return;
-    }
+  document.addEventListener("focusin",e=>mark(e.target),true);
+  document.addEventListener("focusout",e=>{if(e.target.classList)e.target.classList.remove("tv-remote-focus");},true);
+  function moveFocus(dir){
     const list=controls();
     if(!list.length)return;
-    let active=document.activeElement;
-    let current=list.indexOf(active);
-    e.preventDefault();e.stopImmediatePropagation();
-    if(current<0){
-      const first=list.find(inViewport)||list[0];
-      first.focus({preventScroll:true});mark(first);
-      if(!inViewport(first))first.scrollIntoView({block:"nearest",inline:"nearest"});
-      return;
+    const active=document.activeElement;
+    if(!list.includes(active)){
+      const first=document.querySelector("#categoryGrid .category-card")||list.find(el=>el.getBoundingClientRect().top>=0)||list[0];
+      first.focus();mark(first);return;
     }
-    const from=active.getBoundingClientRect();
-    const cx=from.left+from.width/2,cy=from.top+from.height/2;
+    const a=active.getBoundingClientRect(),cx=a.left+a.width/2,cy=a.top+a.height/2;
     let target=null,best=Infinity;
     for(const el of list){
       if(el===active)continue;
       const r=el.getBoundingClientRect(),dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy;
       const primary=dir==="right"?dx:dir==="left"?-dx:dir==="down"?dy:-dy;
-      if(primary<=3)continue;
+      if(primary<=2)continue;
       const secondary=(dir==="left"||dir==="right")?Math.abs(dy):Math.abs(dx);
-      const score=primary+secondary*1.65;
+      const score=primary+secondary*1.8;
       if(score<best){best=score;target=el;}
     }
-    if(dir==="up"||dir==="down"){
-      if(target&&fullyVisible(target)){
-        target.focus({preventScroll:true});mark(target);
-        return;
+    if(target){target.focus();mark(target);const r=target.getBoundingClientRect();if(r.top<24||r.bottom>innerHeight-24)target.scrollIntoView({block:"nearest"});}
+    else if(dir==="down"||dir==="up")window.scrollBy(0,dir==="down"?Math.max(100,innerHeight*.22):-Math.max(100,innerHeight*.22));
+    else window.scrollBy(dir==="right"?120:-120,0);
+  }
+  window.addEventListener("keydown",e=>{
+    if(e.target&&e.target.matches&&e.target.matches("input,textarea,select,[contenteditable=true]"))return;
+    const dir=direction(e);
+    if(dir){e.preventDefault();e.stopImmediatePropagation();moveFocus(dir);return;}
+    if(center(e)){
+      const active=document.activeElement;
+      if(active&&active!==document.body&&!active.matches("video,input,textarea,select")){
+        e.preventDefault();e.stopImmediatePropagation();
+        if(typeof active.click==="function")active.click();
       }
-      const step=Math.max(75,Math.min(125,window.innerHeight*0.16));
-      window.scrollBy({top:dir==="down"?step:-step,left:0,behavior:"auto"});
-      if(target&&fullyVisible(target)){
-        target.focus({preventScroll:true});mark(target);
-        return;
-      }
-      if(!inViewport(active)){
-        const candidates=controls().filter(el=>el!==active&&inViewport(el));
-        let keeper=null,score=Infinity;
-        for(const el of candidates){
-          const r=el.getBoundingClientRect();
-          const edge=dir==="down"?Math.abs(r.top-36):Math.abs(r.bottom-(window.innerHeight-36));
-          if(edge<score){score=edge;keeper=el;}
-        }
-        if(keeper){keeper.focus({preventScroll:true});mark(keeper);}
-        else if(target){target.focus({preventScroll:true});mark(target);}
-      }
-      return;
-    }
-    if(target){target.focus({preventScroll:true});mark(target);}
-    else{
-      const stepX=Math.max(90,Math.min(140,window.innerWidth*0.16));
-      window.scrollBy({left:dir==="right"?stepX:-stepX,behavior:"auto"});
     }
   },true);
+  function initialFocus(){
+    const first=document.querySelector("#categoryGrid .category-card");
+    if(first){first.setAttribute("tabindex","0");first.focus();mark(first);}
+    else document.body.focus();
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initialFocus,{once:true});
+  else setTimeout(initialFocus,0);
 })();
 </script>
 </body></html>
