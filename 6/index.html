@@ -76,7 +76,7 @@
   const keyMap={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",DPAD_UP:"up",DPAD_DOWN:"down",DPAD_LEFT:"left",DPAD_RIGHT:"right"};
   const codeMap={19:"up",20:"down",21:"left",22:"right"};
   const direction=e=>keyMap[e.key]||codeMap[e.keyCode||e.which||0];
-  const center=e=>["DPAD_CENTER","Select","OK"].includes(e.key)||[23,66].includes(e.keyCode||e.which||0);
+  const center=e=>{const key=e.key||"",code=e.code||"",kc=e.keyCode||e.which||0;return ["DPAD_CENTER","Select","OK","Enter","NumpadEnter"," ","Spacebar"].includes(key)||["Enter","NumpadEnter","Space"].includes(code)||[13,23,66].includes(kc);};
   const visible=el=>el.getClientRects().length&&!el.closest("[hidden],.hidden,[aria-hidden='true']");
   const inViewport=el=>{const r=el.getBoundingClientRect();return r.bottom>28&&r.top<window.innerHeight-28&&r.right>0&&r.left<window.innerWidth;};
   const fullyVisible=el=>{const r=el.getBoundingClientRect();return r.top>=28&&r.bottom<=window.innerHeight-28&&r.left>=0&&r.right<=window.innerWidth;};
