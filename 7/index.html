@@ -20,74 +20,98 @@ p{font-size:15px;line-height:1.7;color:#b8c8d8;margin:0}
 .app-card{display:flex;align-items:center;gap:15px;margin:27px 0 20px;padding:17px;border:1px solid #2d4a5e;border-radius:16px;background:#0b1a29}
 .app-icon{display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:15px;background:linear-gradient(145deg,#204e4a,#153344);color:#a6f36b;font-size:27px}
 .app-name{font-weight:800;font-size:17px}.app-meta{margin-top:5px;color:#8fa8bb;font-size:12px}
-.download{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:14px 20px;border:0;border-radius:13px;background:#176d49;color:#fff;text-decoration:none;text-align:center;font-size:15px;font-weight:900;letter-spacing:.5px;transition:background .12s,transform .12s}
-.download:hover{background:#21895a}
-.download:focus,.download:focus-visible,.download.tv-selected,.download:focus-visible:active{outline:0!important;outline-style:none!important;box-shadow:none!important;border:0!important;background:#16c75a!important;background-color:#16c75a!important;color:#07170b!important;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
-.download:active{transform:scale(.99)}
+.download,.login-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:14px 20px;border:0;border-radius:13px;background:#176d49;color:#fff;text-decoration:none;text-align:center;font-size:15px;font-weight:900;letter-spacing:.5px;cursor:pointer}
+.download:focus-visible,.login-button:focus-visible,input:focus-visible{outline:3px solid #a6f36b;outline-offset:3px}
+.download:hover,.login-button:hover{background:#21895a}
 .hint{margin-top:15px;text-align:center;color:#8fa4b8;font-size:12px;line-height:1.6}
 .foot{margin-top:26px;padding-top:17px;border-top:1px solid #294052;text-align:center;color:#71899e;font-size:11px;line-height:1.6}
-@media(max-width:480px){body{padding:12px}main{border-radius:18px}.app-card{padding:13px}.download{min-height:56px}}
+#gate{display:block}
+#content{display:none}
+.login-label{display:block;margin:22px 0 8px;color:#b8c8d8;font-size:13px;font-weight:700}
+#accessCode{width:100%;height:56px;padding:0 16px;border:1px solid #426078;border-radius:12px;background:#081725;color:#fff;font-size:20px;letter-spacing:3px}
+.login-button{margin-top:14px}
+#status{min-height:24px;margin-top:12px;text-align:center;color:#ffb5a9;font-size:13px;line-height:1.5}
+#status.ok{color:#9be9bd}
+@media(max-width:480px){body{padding:12px}main{border-radius:18px}.app-card{padding:13px}.download,.login-button{min-height:56px}}
 </style>
 </head>
 <body>
 <main>
   <div class="brand"><span class="mark">N</span>NUR-TV</div>
-  <div class="eyebrow">ПРИЛОЖЕНИЕ ДЛЯ ANDROID</div>
-  <h1>AdControl AOSP2</h1>
-  <p>Нажмите кнопку ниже, чтобы скачать установочный файл приложения. После загрузки откройте APK и следуйте подсказкам Android для установки.</p>
-  <div class="app-card">
-    <div class="app-icon" aria-hidden="true">▣</div>
-    <div><div class="app-name">AdControl AOSP2</div><div class="app-meta">APK · около 1,3 МБ · Android</div></div>
-  </div>
-  <a class="download" id="download" href="https://github.com/Nur-TV/1/releases/download/adcontrol-aosp2-v1/adcontrol-aosp2.apk" download>СКАЧАТЬ ПРИЛОЖЕНИЕ</a>
-  <div class="hint">На телевизоре или приставке: выберите кнопку стрелками пульта и нажмите OK / центральную кнопку.</div>
-  <div class="foot">Если установка заблокирована, разрешите установку приложений из выбранного источника в настройках Android.</div>
+
+  <section id="gate" aria-labelledby="gateTitle">
+    <div class="eyebrow">ЗАКРЫТЫЙ ДОСТУП NUR-TV</div>
+    <h1 id="gateTitle">Введите пароль</h1>
+    <p>Для открытия этой страницы введите пароль доступа Nur-TV.</p>
+    <form id="loginForm">
+      <label class="login-label" for="accessCode">Пароль</label>
+      <input id="accessCode" name="code" type="password" autocomplete="off" required autofocus>
+      <button class="login-button" id="loginButton" type="submit">ВОЙТИ</button>
+      <div id="status" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section id="content" aria-labelledby="pageTitle">
+    <div class="eyebrow">ПРИЛОЖЕНИЕ ДЛЯ ANDROID</div>
+    <h1 id="pageTitle">AdControl AOSP2</h1>
+    <p>Нажмите кнопку ниже, чтобы скачать установочный файл приложения. После загрузки откройте APK и следуйте подсказкам Android для установки.</p>
+    <div class="app-card">
+      <div class="app-icon" aria-hidden="true">▣</div>
+      <div><div class="app-name">AdControl AOSP2</div><div class="app-meta">APK · около 1,3 МБ · Android</div></div>
+    </div>
+    <a class="download" id="download" href="https://github.com/Nur-TV/1/releases/download/adcontrol-aosp2-v1/adcontrol-aosp2.apk" download>СКАЧАТЬ ПРИЛОЖЕНИЕ</a>
+    <div class="hint">На телевизоре или приставке: выберите кнопку стрелками пульта и нажмите OK / центральную кнопку.</div>
+    <div class="foot">Если установка заблокирована, разрешите установку приложений из выбранного источника в настройках Android.</div>
+  </section>
 </main>
 <script>
 (() => {
-  const button = document.getElementById('download');
-  if (!button) return;
+  const API = 'https://nur-tv-downloader.sverdlzivan87.workers.dev/api/login';
+  const form = document.getElementById('loginForm');
+  const input = document.getElementById('accessCode');
+  const button = document.getElementById('loginButton');
+  const status = document.getElementById('status');
+  const gate = document.getElementById('gate');
+  const content = document.getElementById('content');
 
-  // Единственная основная кнопка страницы — доступна и пульту, и клавиатуре.
-  button.setAttribute('tabindex', '0');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const code = input.value;
+    if (!code) return;
+    button.disabled = true;
+    button.textContent = 'ПРОВЕРКА…';
+    status.className = '';
+    status.textContent = 'Проверяем пароль…';
 
-  const keyCode = e => e.keyCode || e.which || 0;
-  const isUp = e => e.key === 'ArrowUp' || e.key === 'DPAD_UP' || keyCode(e) === 19;
-  const isDown = e => e.key === 'ArrowDown' || e.key === 'DPAD_DOWN' || keyCode(e) === 20;
-  const isLeft = e => e.key === 'ArrowLeft' || e.key === 'DPAD_LEFT' || keyCode(e) === 21;
-  const isRight = e => e.key === 'ArrowRight' || e.key === 'DPAD_RIGHT' || keyCode(e) === 22;
-  const isCenter = e => ['Enter', ' ', 'DPAD_CENTER', 'Select', 'OK'].includes(e.key) || [13, 23, 66].includes(keyCode(e));
+    try {
+      const response = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify({ code }),
+        cache: 'no-store'
+      });
+      let result = {};
+      try { result = await response.json(); } catch (_) {}
+      if (!response.ok || !result.token) {
+        throw new Error(result.error || 'Не удалось проверить пароль.');
+      }
 
-  const selectButton = () => {
-    button.classList.add('tv-selected');
-    if (document.activeElement !== button) {
-      try { button.focus({preventScroll:true}); }
-      catch (_) { button.focus(); }
+      // Токен намеренно не сохраняется: после F5 потребуется новый вход.
+      gate.style.display = 'none';
+      content.style.display = 'block';
+      input.value = '';
+      document.title = 'Nur-TV — AdControl AOSP2';
+    } catch (error) {
+      status.textContent = error.message === 'Failed to fetch'
+        ? 'Сервер проверки недоступен. Проверьте соединение и попробуйте ещё раз.'
+        : error.message;
+      input.value = '';
+      input.focus();
+    } finally {
+      button.disabled = false;
+      button.textContent = 'ВОЙТИ';
     }
-  };
-
-  // Не даём стрелкам пульта прокручивать страницу или уводить фокус браузера.
-  document.addEventListener('keydown', e => {
-    if (isUp(e) || isDown(e) || isLeft(e) || isRight(e)) {
-      e.preventDefault();
-      e.stopPropagation();
-      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      selectButton();
-      return;
-    }
-
-    // Центральная кнопка / OK запускает загрузку приложения.
-    if (isCenter(e)) {
-      e.preventDefault();
-      e.stopPropagation();
-      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      selectButton();
-      button.click();
-    }
-  }, true);
-
-  button.addEventListener('focus', () => button.classList.add('tv-selected'));
-  button.addEventListener('click', () => button.classList.add('tv-selected'));
+  });
 })();
 </script>
 </body>
