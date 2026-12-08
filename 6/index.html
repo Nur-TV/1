@@ -5,16 +5,9 @@
 <meta name="theme-color" content="#08111f">
 <meta name="description" content="Nur-TV Premium — приложения, IPTV, кинотеатры, игры и понятные инструкции для Android-устройств.">
 <title>Nur-TV Premium — личный каталог</title>
-<link rel="stylesheet" href="style.css?v=20261208-4">
+<link rel="stylesheet" href="style.css?v=20261208-5">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#" aria-label="Nur-TV Premium — главная"><span class="brand-mark">N</span><span>Nur<span class="brand-accent">-TV</span><small>PREMIUM</small></span></a>
-  <nav class="topnav" aria-label="Основная навигация">
-    <a href="#catalog">Каталог</a><a href="guides.html">Инструкции</a><a href="#catalog">Каталог</a><a href="#help">Помощь</a>
-  </nav>
-  <a class="top-cta" href="#catalog">Открыть каталог <span>↗</span></a>
-</header>
 <main>
 <section class="notice-strip landing-warning" role="note" aria-label="Важная информация перед скачиванием">
   <span class="notice-icon" aria-hidden="true">!</span>
@@ -23,10 +16,11 @@
 </section>
 <section class="hero">
   <div class="hero-copy">
+    <div class="brand hero-brand" aria-label="Nur-TV Premium"><span class="brand-mark" aria-hidden="true">N</span><span>Nur<span class="brand-accent">-TV</span><small>PREMIUM</small></span></div>
     <div class="eyebrow"><span class="pulse"></span> ВАШ ЦИФРОВОЙ НАБОР</div>
     <h1>Всё необходимое<br><span>в одном месте.</span></h1>
     <p>Приложения, телевидение, кинотеатры, игры и пошаговые материалы для настройки. Выберите нужный раздел и двигайтесь в удобном темпе.</p>
-    <div class="hero-actions"><a class="btn primary" href="#catalog">Открыть каталог <span>→</span></a><a class="btn ghost" href="#catalog">Посмотреть разделы</a></div>
+    <div class="hero-actions"><a class="btn primary" href="#catalog">Открыть каталог <span>→</span></a></div>
     <div class="hero-facts"><div><b>7</b><span>разделов</span></div><i></i><div><b>Android</b><span>основная платформа</span></div><i></i><div><b>Без подписки</b><span>абонентской платы нет</span></div></div>
   </div>
   <div class="hero-art" aria-hidden="true">
@@ -66,10 +60,10 @@
   <div class="support-note"><div class="support-symbol">✦</div><div><b>Сначала загляните в инструкции</b><p>Мы собрали основные шаги и ответы на типичные вопросы в одном месте. Это поможет пройти настройку самостоятельно и сэкономить время.</p></div></div>
 </section>
 </main>
-<footer><a class="brand footer-brand" href="#"><span class="brand-mark">N</span><span>Nur<span class="brand-accent">-TV</span><small>PREMIUM</small></span></a><span>Каталог приложений и инструкций</span><span>© Nur-TV</span></footer>
+<footer><div class="brand footer-brand" aria-label="Nur-TV Premium"><span class="brand-mark" aria-hidden="true">N</span><span>Nur<span class="brand-accent">-TV</span><small>PREMIUM</small></span></div><span>Каталог приложений и инструкций</span><span>© Nur-TV</span></footer>
 <div class="modal-backdrop" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Закрыть">×</button><div class="eyebrow" id="modalEyebrow">РАЗДЕЛ</div><h2 id="modalTitle"></h2><p id="modalDesc"></p><div id="installNotice" class="install-notice" hidden><div class="install-notice-title">ОБЯЗАТЕЛЬНО К ПРОЧТЕНИЮ ПЕРЕД УСТАНОВКОЙ</div><p><strong>Не начинайте скачивание, пока не ознакомитесь с инструкцией.</strong></p><ol><li>Сначала откройте документ <strong>«ПРОЧТИ МЕНЯ»</strong> и внимательно прочитайте его полностью.</li><li>Затем выберите подходящий способ установки и посмотрите соответствующее видео.</li><li>Если у вас СберБокс — используйте отдельную инструкцию для СберБокса.</li></ol><p class="install-notice-foot">Следуйте шагам по порядку — это поможет избежать ошибок при установке.</p><button class="item-action install-continue" data-install-continue>Понятно, продолжить к разделу</button></div><div id="videoPlayer" class="video-player"></div><div id="modalItems" class="modal-items"></div></section></div>
 <script src="storage-config.js"></script>
-<script src="app.js?v=20261208-4"></script>
+<script src="app.js?v=20261208-5"></script>
 
 <script>
 /* Универсальная навигация: мышь, сенсор, клавиатура и D-pad */
@@ -87,7 +81,7 @@
     var layer=activeLayer(),nodes=layer.querySelectorAll('a[href],button:not([disabled]),summary,input:not([disabled]),select:not([disabled]),textarea:not([disabled]),video[controls],[tabindex="0"]'),out=[];
     for(var i=0;i<nodes.length;i++){
       var el=nodes[i];
-      if(el.closest&&el.closest(".topbar"))continue;
+      
       if(el.disabled||el.getAttribute("aria-hidden")==="true")continue;
       if(el.offsetWidth||el.offsetHeight||el.getClientRects().length)out.push(el);
     }
@@ -96,7 +90,7 @@
   function mark(el){
     var old=document.querySelectorAll(".tv-remote-focus");
     for(var i=0;i<old.length;i++)old[i].classList.remove("tv-remote-focus");
-    if(el&&el.classList)el.classList.add("tv-remote-focus");
+    if(el&&el.classList&&el.matches&&el.matches('a[href],button:not([disabled]),summary,input:not([disabled]),select:not([disabled]),textarea:not([disabled]),video[controls],[tabindex="0"]'))el.classList.add("tv-remote-focus");
   }
   document.addEventListener("focusin",function(e){mark(e.target);},true);
   function scrollContainer(el){
