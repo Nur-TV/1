@@ -166,7 +166,7 @@ function openModal(title,desc,items,cat){
   $('#adultConfirm').addEventListener('click',()=>{$('#adultContent').innerHTML=rows;$('#adultContent').hidden=false;$('#adultConfirm').hidden=true;});
  }else $('#modalItems').innerHTML=rows;
  if(cat==='install'){$('#modalTitle').textContent='Перед открытием раздела «Установка»';$('#modalDesc').textContent='Сначала ознакомьтесь с важным предупреждением. Список файлов и способов установки появится после подтверждения.';$('#modalItems').innerHTML=rows;} 
- $('#modal').hidden=false;$('#modalClose').focus();
+ $('#modal').hidden=false;const focusModal=()=>{const close=$('#modalClose');if(close){close.focus();if(document.activeElement!==close){const first=$('#modal').querySelector('button:not(:disabled)');if(first)first.focus();}}};if(window.requestAnimationFrame)requestAnimationFrame(focusModal);else setTimeout(focusModal,0);
 }
 async function combine(info,mime){const parts=[];for(let i=0;i<info.chunks.length;i++){const a=info.chunks[i];if(!a)throw Error('Не найден фрагмент файла в релизе.');const r=await fetch(url(a));if(!r.ok)throw Error('Не удалось получить часть файла.');parts.push(await r.blob());}return URL.createObjectURL(new Blob(parts,{type:mime||'application/octet-stream'}));}
 async function watch(path){
