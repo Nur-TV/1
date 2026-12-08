@@ -126,7 +126,7 @@
     }
   },true);
   function initialFocus(){
-    const first=document.querySelector("#categoryGrid .category-card");
+    const first=document.querySelector(".landing-warning-link")||document.querySelector("#categoryGrid .category-card");
     if(first){first.setAttribute("tabindex","0");first.focus();mark(first);}
     else document.body.focus();
   }
