@@ -85,6 +85,16 @@
  document.addEventListener("focusin",e=>paint(e.target),true);
  document.addEventListener("focusout",e=>clear(e.target),true);
  document.addEventListener("keydown",e=>{
+  /* Android TV: OK/Enter/Center не всегда создаёт click для сфокусированной кнопки.
+     Эмулируем активацию явно, как обычное нажатие мышью. */
+  const active=document.activeElement;
+  const isConfirm=e.key==="Enter"||e.key===" "||e.keyCode===13||e.keyCode===23||e.keyCode===32||e.keyCode===66||e.keyCode===160;
+  if(isConfirm&&active&&active.matches('button:not(:disabled),a[href],summary')){
+   e.preventDefault();
+   e.stopPropagation();
+   if(!e.repeat)active.click();
+   return;
+  }
   if(!arrows.includes(e.key))return;
   const panel=document.querySelector("main");
   const active=document.activeElement;
