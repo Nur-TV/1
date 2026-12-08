@@ -223,3 +223,39 @@ summary.tv-remote-focus {display:block;padding:9px 10px;border-radius:8px}
 .category-card:focus-visible .cat-arrow {
   color:#caffaa!important;
 }
+
+
+/* Universal layout and predictable page scrolling */
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{overflow-x:hidden}
+.topbar{
+  position:relative!important;
+  top:auto!important;
+  z-index:2!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+main,.section,.hero,.landing-warning{scroll-margin-top:18px}
+button,a,summary{ -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+button:focus,a:focus,summary:focus,input:focus,select:focus,textarea:focus{
+  outline:3px solid #16c75a!important;
+  outline-offset:3px!important;
+}
+.tv-remote-focus{
+  outline:3px solid #16c75a!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 5px rgba(22,199,90,.22)!important;
+  position:relative;
+  z-index:1;
+}
+.category-card.tv-remote-focus,
+.category-card:focus{
+  background:#102b20!important;
+  color:#fff!important;
+  border:3px solid #a6f36b!important;
+  transform:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{transition:none!important;animation:none!important}
+}
