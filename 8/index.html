@@ -101,15 +101,15 @@
    const rows=[...panel.querySelectorAll(".modal-row")].filter(row=>row.getClientRects().length&&!row.closest("[hidden]"));
    const mainButton=row=>{
     const actions=[...row.querySelectorAll(".row-actions button:not(:disabled)")].filter(b=>b.getClientRects().length);
-    const primary=actions.filter(b=>!b.classList.contains("guide-open"));
-    return primary[primary.length-1]||actions[actions.length-1]||row.querySelector("button:not(:disabled)");
+    const guide=actions.find(b=>b.classList.contains("guide-open"));
+    return guide||actions[0]||row.querySelector("button:not(:disabled)");
    };
    const mainButtons=rows.map(mainButton).filter(Boolean);
    const row=active.closest&&active.closest(".modal-row");
    const rowIndex=rows.indexOf(row);
    if(rowIndex>=0){
     const primary=mainButton(row);
-    const sideButtons=[...row.querySelectorAll(".related-video button:not(:disabled),.zona-actions button:not(:disabled)")].filter(b=>b.getClientRects().length);
+    const sideButtons=[...row.querySelectorAll(".row-actions button:not(:disabled):not(.guide-open),.related-video button:not(:disabled),.zona-actions button:not(:disabled)")].filter(b=>b.getClientRects().length);
     if(e.key==="ArrowDown"||e.key==="ArrowUp"){
      const next=mainButtons[rowIndex+(e.key==="ArrowDown"?1:-1)];
      if(next){e.preventDefault();next.focus();next.scrollIntoView({block:"nearest"});}
