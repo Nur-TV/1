@@ -66,60 +66,72 @@
 <script src="app.js?v=20261208-8"></script>
 
 <script>
-/* Навигация и фокус скопированы по механике сайта /1/1/ */
+/* Навигация — та же геометрическая механика, что на /1/1/.
+   На главной перемещаемся по кнопкам страницы, в открытом окне — по кнопкам окна.
+   OK не перехватываем: браузер сам активирует сфокусированную кнопку, как на /1/1/. */
 (function(){
  const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
- const root=()=>{const modal=document.getElementById("modal");return modal&&!modal.hidden?modal:document;};
- function controls(){
-  return [...root().querySelectorAll('a[href],button:not(:disabled),summary,input:not(:disabled),select:not(:disabled),textarea:not(:disabled),video[controls],[tabindex="0"]')]
-   .filter(el=>el.getClientRects().length&&!el.closest("[hidden]")&&el.getAttribute("aria-hidden")!=="true");
+ const modal=document.getElementById("modal");
+ const main=document.querySelector("main");
+ function activePanel(){
+  return modal&&!modal.hidden?modal:main;
  }
- function paint(button){
+ function buttons(){
+  const panel=activePanel();
+  return [...panel.querySelectorAll("button:not(:disabled)")].filter(b=>{
+   return b.getClientRects().length&&!b.closest("[hidden]");
+  });
+ }
+ function paintRemoteFocus(button){
   if(!button||!button.matches("button"))return;
-  for(const [prop,value] of Object.entries({"background-color":"#16c75a",color:"#ffffff","border-color":"transparent",outline:"none","box-shadow":"none",filter:"none",appearance:"none"}))button.style.setProperty(prop,value,"important");
+  for(const [prop,value] of Object.entries({
+   "background-color":"#16c75a","color":"#ffffff","border-color":"transparent",
+   "outline":"none","box-shadow":"none","filter":"none","appearance":"none"
+  }))button.style.setProperty(prop,value,"important");
  }
- function clear(button){
+ function clearRemoteFocus(button){
   if(!button||!button.matches("button"))return;
   for(const prop of ["background-color","color","border-color","outline","box-shadow","filter","appearance"])button.style.removeProperty(prop);
  }
- document.addEventListener("focusin",e=>paint(e.target),true);
- document.addEventListener("focusout",e=>clear(e.target),true);
+ main.addEventListener("focusin",e=>paintRemoteFocus(e.target));
+ main.addEventListener("focusout",e=>clearRemoteFocus(e.target));
+ if(modal){
+  modal.addEventListener("focusin",e=>paintRemoteFocus(e.target));
+  modal.addEventListener("focusout",e=>clearRemoteFocus(e.target));
+ }
  document.addEventListener("keydown",e=>{
-  /* Android TV: OK/Enter/Center не всегда создаёт click для сфокусированной кнопки.
-     Эмулируем активацию явно, как обычное нажатие мышью. */
-  const active=document.activeElement;
-  const isConfirm=e.key==="Enter"||e.key===" "||e.keyCode===13||e.keyCode===23||e.keyCode===32||e.keyCode===66||e.keyCode===160;
-  if(isConfirm&&active&&active.matches('button:not(:disabled),a[href],summary')){
-   e.preventDefault();
-   e.stopPropagation();
-   if(!e.repeat)active.click();
-   return;
-  }
   if(!arrows.includes(e.key))return;
-  const panel=document.querySelector("main");
+  const panel=activePanel();
   const active=document.activeElement;
-  if(active!==document.body&&active!==document.documentElement&&!root().contains(active))return;
-  if(root()===document&&active!==document.body&&active!==document.documentElement&&!panel.contains(active))return;
-  const items=controls();
+  const activeIsPanelButton=active&&active.matches("button")&&panel.contains(active);
+  if(!activeIsPanelButton&&active!==document.body&&!panel.contains(active))return;
+  const items=buttons();
   if(!items.length)return;
   const current=items.indexOf(active);
-  if(current<0){e.preventDefault();items[0].focus();return;}
+  if(current<0){
+   e.preventDefault();
+   items[0].focus();
+   return;
+  }
   const from=items[current].getBoundingClientRect();
   const cx=from.left+from.width/2,cy=from.top+from.height/2;
   let target=null,bestScore=Infinity;
-  for(const item of items){
-   if(item===items[current])continue;
-   const rect=item.getBoundingClientRect();
-   const dx=rect.left+rect.width/2-cx,dy=rect.top+rect.height/2-cy;
+  for(const button of items){
+   if(button===items[current])continue;
+   const rect=button.getBoundingClientRect();
+   const dx=rect.left+rect.width/2-cx;
+   const dy=rect.top+rect.height/2-cy;
    const primary=e.key==="ArrowRight"?dx:e.key==="ArrowLeft"?-dx:e.key==="ArrowDown"?dy:-dy;
    if(primary<=1)continue;
    const secondary=(e.key==="ArrowLeft"||e.key==="ArrowRight")?Math.abs(dy):Math.abs(dx);
    const score=primary+secondary*2.5;
-   if(score<bestScore){bestScore=score;target=item;}
+   if(score<bestScore){bestScore=score;target=button;}
   }
-  if(target){e.preventDefault();target.focus();}
-  /* Если в этом направлении кнопок нет, браузер сам прокручивает страницу. */
+  if(target){
+   e.preventDefault();
+   target.focus();
+  }
+  // Если кнопки в этом направлении нет, страница прокручивается штатно.
  },{capture:true});
-})();
-</script>
+})();</script>
 </body></html>
