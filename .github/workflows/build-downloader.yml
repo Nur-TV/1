@@ -4,7 +4,6 @@ on:
   push:
     paths:
       - 'downloader-android/**'
-      - '.github/workflows/build-downloader.yml'
 concurrency:
   group: nurtv-all-workflows
   queue: max

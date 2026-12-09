@@ -2,9 +2,6 @@ name: Publish review playlist to test branch
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/publish-review-test.yml'
 
 permissions:
   actions: read
