@@ -278,8 +278,8 @@ catalogLoadPromise=Promise.all([
  fetch('release-assets.json?v=20261207-2').then(r=>{if(!r.ok)throw Error('Список файлов: HTTP '+r.status);return r.json();})
 ]).then(([d,a])=>{
  if(!d||!Array.isArray(d.items))throw Error('Файл каталога имеет неверный формат.');
- data=d;assets=Array.isArray(a)?a:[];fetch('site-config.json?v=1').then(r=>r.ok?r.json():{}).then(cfg=>{if(cfg&&cfg.sections){Object.keys(cfg.sections).forEach(k=>{if(CAT[k])Object.assign(CAT[k],cfg.sections[k]);const card=document.querySelector('[data-open=\"'+k+'\"]');if(card){const strong=card.querySelector('strong'),small=card.querySelector('small');if(strong&&cfg.sections[k].cardTitle)strong.textContent=cfg.sections[k].cardTitle;if(small&&cfg.sections[k].cardDesc)small.textContent=cfg.sections[k].cardDesc;}})}}).catch(()=>{});resolve();
-}).catch(error=>{
+ data=d;assets=Array.isArray(a)?a:[];return fetch('site-config.json?v=20261210-editor2').then(r=>r.ok?r.json():{}).then(cfg=>{if(cfg&&cfg.sections){Object.keys(cfg.sections).forEach(k=>{if(CAT[k])Object.assign(CAT[k],cfg.sections[k]);const card=document.querySelector('[data-open=\"'+k+'\"]');if(card){const strong=card.querySelector('strong'),small=card.querySelector('small');if(strong&&cfg.sections[k].cardTitle)strong.textContent=cfg.sections[k].cardTitle;if(small&&cfg.sections[k].cardDesc)small.textContent=cfg.sections[k].cardDesc;}})}});
+}).then(()=>resolve()).catch(error=>{
  catalogLoadError=error;
  $('#modalItems').innerHTML='<p class="empty-state">Не удалось загрузить каталог или список файлов GitHub. Проверьте интернет и обновите страницу.</p>';
  return null;
