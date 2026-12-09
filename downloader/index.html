@@ -223,44 +223,6 @@ document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener
  }
 }));
 
-// TV remote: navigate between controls; at the edge, let the page scroll.
-document.addEventListener("keydown",e=>{
- const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
- if(!arrows.includes(e.key))return;
- const panel=document.querySelector(".center-panel");
- const active=document.activeElement;
- const activeIsPanelButton=active && active.matches(".center-panel button");
- if(!activeIsPanelButton && active!==document.body && !panel.contains(active))return;
- const buttons=[...panel.querySelectorAll("button:not(:disabled)")].filter(b=>{
-  return b.getClientRects().length && !b.closest(".hidden");
- });
- if(!buttons.length)return;
- const current=buttons.indexOf(active);
- if(current<0){
-  e.preventDefault();
-  buttons[0].focus();
-  return;
- }
- const from=buttons[current].getBoundingClientRect();
- const cx=from.left+from.width/2, cy=from.top+from.height/2;
- let target=null, bestScore=Infinity;
- for(const button of buttons){
-  if(button===buttons[current])continue;
-  const rect=button.getBoundingClientRect();
-  const dx=rect.left+rect.width/2-cx;
-  const dy=rect.top+rect.height/2-cy;
-  const primary=e.key==="ArrowRight"?dx:e.key==="ArrowLeft"?-dx:e.key==="ArrowDown"?dy:-dy;
-  if(primary<=1)continue;
-  const secondary=(e.key==="ArrowLeft"||e.key==="ArrowRight")?Math.abs(dy):Math.abs(dx);
-  const score=primary+secondary*2.5;
-  if(score<bestScore){bestScore=score;target=button;}
- }
- if(target){
-  e.preventDefault();
-  target.focus(); // Keep the focused control visible while navigating.
- }
- // No control in this direction: do not cancel the key, so the page scrolls naturally.
-},{capture:true});
 </script>
 </body>
 </html>
