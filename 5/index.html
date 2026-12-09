@@ -53,7 +53,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,
 summary.tv-remote-focus {display:block;padding:9px 10px;border-radius:8px}
 
 @media(max-width:650px){.inline-video-wrap{padding:12px;margin-top:15px}.inline-video{max-height:55vh}}
-</style></head><body>
+</style><link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
+</head><body>
 <header><div class="wrap"><div class="brand">NUR-TV</div></div></header>
 <main class="wrap">
 <section class="intro"><h2>YouTube и видеосервисы</h2><p>Выберите нужное приложение, скачайте APK и установите его. Для YouTube откройте текстовую инструкцию и видео рядом с ByeByeDPI. Если видео или сервис не загружается, результат зависит от сети, провайдера и региона.</p></section>
@@ -135,103 +136,18 @@ summary.tv-remote-focus {display:block;padding:9px 10px;border-radius:8px}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('open'))closeViewer();});
  document.querySelector('[data-open-attention]').addEventListener('click',()=>{
   openViewer('ВНИМАНИЕ!!!');
-  const doc=document.createElement('div');doc.className='viewer-doc';doc.textContent=attentionText;
+  const doc=document.createElement('div');doc.className='viewer-doc';doc.tabIndex=0;doc.setAttribute('role','region');doc.setAttribute('aria-label','Текст предупреждения');doc.textContent=attentionText;
   content.replaceChildren(doc);
  });
  document.querySelector('[data-open-document]').addEventListener('click',()=>{
   openViewer('Текстовая инструкция по YouTube');
-  const doc=document.createElement('div');doc.className='viewer-doc';doc.textContent=instructionText;
+  const doc=document.createElement('div');doc.className='viewer-doc';doc.tabIndex=0;doc.setAttribute('role','region');doc.setAttribute('aria-label','Текстовая инструкция');doc.textContent=instructionText;
   content.replaceChildren(doc);
  });
 })();
 </script>
 
-<script>
-(function(){
-  const keyMap={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",DPAD_UP:"up",DPAD_DOWN:"down",DPAD_LEFT:"left",DPAD_RIGHT:"right"};
-  const codeMap={19:"up",20:"down",21:"left",22:"right"};
-  const direction=e=>keyMap[e.key]||codeMap[e.keyCode||e.which||0];
-  const center=e=>["DPAD_CENTER","Select","OK"].includes(e.key)||[23,66].includes(e.keyCode||e.which||0);
-  const visible=el=>el.getClientRects().length&&!el.closest("[hidden],.hidden,[aria-hidden='true']");
-  const inViewport=el=>{const r=el.getBoundingClientRect();return r.bottom>28&&r.top<window.innerHeight-28&&r.right>0&&r.left<window.innerWidth;};
-  const fullyVisible=el=>{const r=el.getBoundingClientRect();return r.top>=28&&r.bottom<=window.innerHeight-28&&r.left>=0&&r.right<=window.innerWidth;};
-  function controls(){
-    const modal=document.querySelector(".viewer-backdrop.open,.modal-backdrop:not([hidden]),#viewerBackdrop.open");
-    return Array.from((modal||document).querySelectorAll('a[href],button:not(:disabled),summary,input:not(:disabled),video,[tabindex]:not([tabindex="-1"])')).filter(visible);
-  }
-  function mark(el){
-    if(!el)return;
-    document.querySelectorAll(".tv-remote-focus").forEach(x=>x.classList.remove("tv-remote-focus"));
-    if(el.matches("a,button,summary,input,video,[tabindex]"))el.classList.add("tv-remote-focus");
-  }
-  document.addEventListener("focusin",e=>mark(e.target));
-  document.addEventListener("focusout",e=>e.target.classList.remove("tv-remote-focus"));
-  document.addEventListener("keydown",e=>{
-    if(e.target.matches&&e.target.matches("input,textarea,select,[contenteditable=true]"))return;
-    const dir=direction(e);
-    if(!dir){
-      if(center(e)){
-        const active=document.activeElement;
-        if(active&&active!==document.body&&!active.matches("video,input,textarea,select")){
-          e.preventDefault();e.stopImmediatePropagation();active.click();
-        }
-      }
-      return;
-    }
-    const list=controls();
-    if(!list.length)return;
-    let active=document.activeElement;
-    let current=list.indexOf(active);
-    e.preventDefault();e.stopImmediatePropagation();
-    if(current<0){
-      const first=list.find(inViewport)||list[0];
-      first.focus({preventScroll:true});mark(first);
-      if(!inViewport(first))first.scrollIntoView({block:"nearest",inline:"nearest"});
-      return;
-    }
-    const from=active.getBoundingClientRect();
-    const cx=from.left+from.width/2,cy=from.top+from.height/2;
-    let target=null,best=Infinity;
-    for(const el of list){
-      if(el===active)continue;
-      const r=el.getBoundingClientRect(),dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy;
-      const primary=dir==="right"?dx:dir==="left"?-dx:dir==="down"?dy:-dy;
-      if(primary<=3)continue;
-      const secondary=(dir==="left"||dir==="right")?Math.abs(dy):Math.abs(dx);
-      const score=primary+secondary*1.65;
-      if(score<best){best=score;target=el;}
-    }
-    if(dir==="up"||dir==="down"){
-      if(target&&fullyVisible(target)){
-        target.focus({preventScroll:true});mark(target);
-        return;
-      }
-      const step=Math.max(75,Math.min(125,window.innerHeight*0.16));
-      window.scrollBy({top:dir==="down"?step:-step,left:0,behavior:"auto"});
-      if(target&&fullyVisible(target)){
-        target.focus({preventScroll:true});mark(target);
-        return;
-      }
-      if(!inViewport(active)){
-        const candidates=controls().filter(el=>el!==active&&inViewport(el));
-        let keeper=null,score=Infinity;
-        for(const el of candidates){
-          const r=el.getBoundingClientRect();
-          const edge=dir==="down"?Math.abs(r.top-36):Math.abs(r.bottom-(window.innerHeight-36));
-          if(edge<score){score=edge;keeper=el;}
-        }
-        if(keeper){keeper.focus({preventScroll:true});mark(keeper);}
-        else if(target){target.focus({preventScroll:true});mark(target);}
-      }
-      return;
-    }
-    if(target){target.focus({preventScroll:true});mark(target);}
-    else{
-      const stepX=Math.max(90,Math.min(140,window.innerWidth*0.16));
-      window.scrollBy({left:dir==="right"?stepX:-stepX,behavior:"auto"});
-    }
-  },true);
-})();
-</script>
+
 <!-- pages deploy retry -->
+<script src="../shared/tv-remote.js?v=20261210-unified1"></script>
 </body></html>

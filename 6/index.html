@@ -6,8 +6,9 @@
 <meta name="description" content="Nur-TV Premium — приложения, IPTV, кинотеатры, игры и понятные инструкции для Android-устройств.">
 <title>Nur-TV Premium — личный каталог</title>
 <link rel="stylesheet" href="style.css?v=20261210-sectionback2">
+<link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
 </head>
-<body>
+<body data-tv-mode="premium">
 <main class="center-panel">
 <section class="notice-strip landing-warning" role="note" aria-label="Важная информация перед скачиванием">
   <span class="notice-icon" aria-hidden="true">!</span>
@@ -67,144 +68,6 @@
 <script src="admin.js?v=20261210-editor3"></script>
 
 
-<script>
-/* Пульт: механика навигации и зелёного фокуса перенесена с /1/1/. */
-(function(){
- const arrows=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"];
- const page=document.querySelector("main");
- const modal=document.getElementById("modal");
- function activePanel(){return modal&&!modal.hidden?modal:page;}
- function visibleButtons(panel){
-  return [...panel.querySelectorAll("button:not(:disabled)")].filter(b=>
-   b.getClientRects().length&&!b.closest("[hidden]")&&getComputedStyle(b).visibility!=="hidden"
-  );
- }
- function paintRemoteFocus(button){
-  if(!button||!button.matches("button"))return;
-  for(const [prop,value] of Object.entries({
-   "background-color":"#16c75a","color":"#ffffff","border-color":"transparent",
-   "outline":"none","box-shadow":"none","filter":"none","appearance":"none"
-  }))button.style.setProperty(prop,value,"important");
- }
- function clearRemoteFocus(button){
-  if(!button||!button.matches("button"))return;
-  for(const prop of ["background-color","color","border-color","outline","box-shadow","filter","appearance"])button.style.removeProperty(prop);
- }
- function keepFocusedButtonVisible(target){
-  if(!target||!target.matches||!target.matches("button"))return;
-  // После смены фокуса подводим выбранную кнопку в видимую область экрана.
-  // Это важно для длинных разделов и Android TV/WebView.
-  requestAnimationFrame(()=>{
-   if(!target.isConnected)return;
-   target.scrollIntoView({block:"nearest",inline:"nearest",behavior:"auto"});
-  });
- }
- function onRemoteFocusIn(e){paintRemoteFocus(e.target);keepFocusedButtonVisible(e.target);}
- page.addEventListener("focusin",onRemoteFocusIn);
- page.addEventListener("focusout",e=>clearRemoteFocus(e.target));
- modal.addEventListener("focusin",onRemoteFocusIn);
- modal.addEventListener("focusout",e=>clearRemoteFocus(e.target));
- document.addEventListener("keydown",e=>{
-  if(!arrows.includes(e.key))return;
-  const panel=activePanel(),active=document.activeElement;
-  // Текстовый документ: сначала прокручиваем его вручную, не отдавая стрелки странице.
-  const reader=active&&active.closest?active.closest(".doc-content"):null;
-  if(reader&&(e.key==="ArrowUp"||e.key==="ArrowDown")){
-   const maxScroll=Math.max(0,reader.scrollHeight-reader.clientHeight);
-   const atTop=reader.scrollTop<=1;
-   const atBottom=reader.scrollTop>=maxScroll-2;
-   e.preventDefault();
-   if(e.key==="ArrowDown"){
-    if(atBottom){
-     const firstButton=panel.querySelector("#videoPlayer .doc-toolbar button:not(:disabled)");
-     if(firstButton){firstButton.focus();firstButton.scrollIntoView({block:"nearest",behavior:"auto"});}
-    }else reader.scrollTop=Math.min(maxScroll,reader.scrollTop+56);
-   }else if(atTop){
-    const copyButton=panel.querySelector("#videoPlayer .doc-toolbar button:not(:disabled)");
-    if(copyButton){copyButton.focus();copyButton.scrollIntoView({block:"nearest",behavior:"auto"});}
-   }else reader.scrollTop=Math.max(0,reader.scrollTop-56);
-   return;
-  }
-  // Внутри открытого раздела сначала навигация по карточкам сверху вниз.
-  if(document.body.classList.contains("section-open")){
-   // В открытом разделе кнопки обходятся строго по порядку в DOM:
-   // «Как использовать» -> «Открыть изображение» -> «Скачать файл» -> следующий файл.
-   const orderedButtons=[...panel.querySelectorAll("#modalItems button:not(:disabled),#videoPlayer button:not(:disabled),#installNotice button:not(:disabled),#sectionBackBottom")].filter(b=>
-    b.getClientRects().length&&!b.closest("[hidden]")&&getComputedStyle(b).visibility!=="hidden"
-   );
-   const currentIndex=orderedButtons.indexOf(active);
-   // Стрелка вверх с первой кнопки возвращает фокус в текстовый документ.
-   const documentReader=panel.querySelector("#videoPlayer .doc-content");
-   const copyButton=panel.querySelector("#videoPlayer .doc-toolbar button:not(:disabled)");
-   if(documentReader&&active===copyButton&&e.key==="ArrowUp"){
-    e.preventDefault();
-    const topBack=panel.querySelector("#modalClose");
-    if(topBack){topBack.focus();topBack.scrollIntoView({block:"nearest",behavior:"auto"});}
-    return;
-   }
-   if(documentReader&&currentIndex===0&&e.key==="ArrowUp"){
-    e.preventDefault();
-    documentReader.focus();
-    return;
-   }
-   const moveTo=index=>{
-    const target=orderedButtons[index];
-    if(!target)return false;
-    e.preventDefault();
-    target.focus();
-    target.scrollIntoView({block:"nearest",inline:"nearest",behavior:"auto"});
-    return true;
-   };
-   if(e.key==="ArrowDown"||e.key==="ArrowUp"){
-    if(currentIndex>=0){
-     moveTo(currentIndex+(e.key==="ArrowDown"?1:-1));
-     return;
-    }
-    if(active===document.getElementById("modalClose")&&e.key==="ArrowDown"&&orderedButtons.length){
-     moveTo(0);return;
-    }
-    if(active===document.getElementById("modalClose")&&e.key==="ArrowUp"){
-     e.preventDefault();return;
-    }
-   }
-   // В пределах одной карточки влево/вправо тоже переходят к соседней кнопке,
-   // а не перескакивают через действие.
-   if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&currentIndex>=0){
-    const row=active.closest(".modal-row");
-    if(row){
-     const rowButtons=orderedButtons.filter(b=>b.closest(".modal-row")===row);
-     const rowIndex=rowButtons.indexOf(active);
-     const next=rowButtons[rowIndex+(e.key==="ArrowRight"?1:-1)];
-     if(next){e.preventDefault();next.focus();next.scrollIntoView({block:"nearest",inline:"nearest",behavior:"auto"});return;}
-    }
-   }
-  }
-  const items=visibleButtons(panel);
-  if(!items.length)return;
-  const current=items.indexOf(active);
-  // Если Android 9 теряет DOM-фокус после OK, первая стрелка возвращает его.
-  if(current<0){
-   e.preventDefault();
-   items[0].focus();
-   if(document.activeElement!==items[0])paintRemoteFocus(items[0]);
-   return;
-  }
-  const from=items[current].getBoundingClientRect();
-  const cx=from.left+from.width/2,cy=from.top+from.height/2;
-  let target=null,bestScore=Infinity;
-  for(const button of items){
-   if(button===active)continue;
-   const rect=button.getBoundingClientRect();
-   const dx=rect.left+rect.width/2-cx,dy=rect.top+rect.height/2-cy;
-   const primary=e.key==="ArrowRight"?dx:e.key==="ArrowLeft"?-dx:e.key==="ArrowDown"?dy:-dy;
-   if(primary<=1)continue;
-   const secondary=(e.key==="ArrowLeft"||e.key==="ArrowRight")?Math.abs(dy):Math.abs(dx);
-   const score=primary+secondary*2.5;
-   if(score<bestScore){bestScore=score;target=button;}
-  }
-  if(target){e.preventDefault();target.focus();}
-  // На краю панели стрелка не блокируется: страница или окно прокручивается.
- },{capture:true});
-})();
-</script>
+
+<script src="../shared/tv-remote.js?v=20261210-unified1"></script>
 </body></html>

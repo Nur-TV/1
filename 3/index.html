@@ -30,8 +30,9 @@ summary:focus-visible{padding:8px}
 footer{text-align:center;color:#8495ac;font-size:12px;margin:20px auto 0}footer a{color:#9bcaff}
 @media(max-width:520px){body{padding:10px 9px 24px}.notice,.panel,.step,.faq,.warning,.download-panel{padding:15px}h1{font-size:22px}.app{font-size:35px}.download{font-size:16px}}
 </style>
+<link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
 </head>
-<body><main class="wrap">
+<body data-tv-autofocus="first" data-tv-landmarks=".step h3,.panel h2,.warning h2,.faq h2"><main class="wrap">
 <div class="notice"><strong>ВАЖНО! ПРОЧИТАЙТЕ ИНСТРУКЦИЮ ДО КОНЦА ПЕРЕД ПОДКЛЮЧЕНИЕМ.</strong>Все изображения ниже — настоящие фотографии экранов AnyDesk и Android на русском языке, а не нарисованные макеты. Версии приложения и Android могут отличаться, поэтому ориентируйтесь также на пояснения.</div>
 <section class="download-panel">
 <div class="brand">NUR-TV · УДАЛЁННАЯ ПОМОЩЬ</div><div class="app">AnyDesk</div>
@@ -80,44 +81,6 @@ footer{text-align:center;color:#8495ac;font-size:12px;margin:20px auto 0}footer 
 </section>
 <footer>Реальные русскоязычные фотографии экранов взяты из опубликованных инструкций и материалов об AnyDesk. Они относятся к более ранним версиям приложения и приведены как визуальные ориентиры, а не как точная копия меню текущей версии. <a href="https://support.anydesk.com/anydesk-for-android" target="_blank" rel="noopener">Актуальная официальная инструкция AnyDesk для Android</a>.</footer>
 </main>
-<script>
-(function(){
-  var selector='.download, .step h3, .panel h2, .warning h2, .faq h2, summary, footer a';
-  var items=Array.from(document.querySelectorAll(selector));
-  if(!items.length)return;
-  items.forEach(function(el,i){
-    if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');
-  });
-  var selected=0;
-  function paint(index){
-    selected=Math.max(0,Math.min(items.length-1,index));
-    items.forEach(function(el,i){el.classList.toggle('tv-selected',i===selected);});
-    var el=items[selected];
-    var r=el.getBoundingClientRect();
-    if(r.top<12||r.bottom>window.innerHeight-12){
-      el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
-    }
-    el.focus({preventScroll:true});
-  }
-  paint(0);
-  document.addEventListener('keydown',function(event){
-    var key=event.key,code=event.keyCode||event.which;
-    var up=key==='ArrowUp'||key==='DPAD_UP'||code===19;
-    var down=key==='ArrowDown'||key==='DPAD_DOWN'||code===20;
-    var left=key==='ArrowLeft'||key==='DPAD_LEFT'||code===21;
-    var right=key==='ArrowRight'||key==='DPAD_RIGHT'||code===22;
-    var enter=key==='Enter'||key===' '||key==='DPAD_CENTER'||code===13||code===23||code===66;
-    if(up||left||down||right){
-      event.preventDefault();event.stopImmediatePropagation();
-      paint(selected+((up||left)?-1:1));
-    }else if(enter){
-      var el=items[selected];
-      if(el.matches('a,button,summary')){
-        event.preventDefault();event.stopImmediatePropagation();
-        if(el.matches('summary'))el.click();else el.click();
-      }
-    }
-  },true);
-})();
-</script>
+
+<script src="../shared/tv-remote.js?v=20261210-unified1"></script>
 </body></html>
