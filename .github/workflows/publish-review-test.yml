@@ -10,6 +10,10 @@ permissions:
   actions: read
   contents: write
 
+concurrency:
+  group: nurtv-all-workflows
+  queue: max
+
 jobs:
   publish-test-copy:
     runs-on: ubuntu-latest

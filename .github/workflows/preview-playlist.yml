@@ -12,6 +12,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: nurtv-all-workflows
+  queue: max
+
 jobs:
   preview:
     runs-on: ubuntu-latest

@@ -7,12 +7,8 @@ on:
     - cron: "0 6,18 * * *"
 
 concurrency:
-  group: nur-tv-epg-update
+  group: nurtv-all-workflows
   queue: max
-  cancel-in-progress: false
-
-permissions:
-  contents: write
 
 jobs:
   update-epg:

@@ -5,6 +5,10 @@ on:
     paths:
       - 'downloader-android/**'
       - '.github/workflows/build-downloader.yml'
+concurrency:
+  group: nurtv-all-workflows
+  queue: max
+
 jobs:
   build:
     runs-on: ubuntu-latest

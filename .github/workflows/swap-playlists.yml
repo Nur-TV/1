@@ -13,8 +13,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: swap-nur-tv-playlists
-  cancel-in-progress: false
+  group: nurtv-all-workflows
+  queue: max
 
 jobs:
   swap:

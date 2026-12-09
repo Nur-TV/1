@@ -13,9 +13,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: nur-tv-main-playlist-update
+  group: nurtv-all-workflows
   queue: max
-  cancel-in-progress: false
 
 jobs:
   update-playlist:
