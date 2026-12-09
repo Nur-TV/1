@@ -107,8 +107,25 @@
  document.addEventListener("keydown",e=>{
   if(!arrows.includes(e.key))return;
   const panel=activePanel(),active=document.activeElement;
-  // Когда открыт текстовый документ, стрелки вверх/вниз прокручивают сам текст, а не меню и страницу.
-  if(active&&active.closest&&active.closest(".doc-content")&&(e.key==="ArrowUp"||e.key==="ArrowDown"))return;
+  // Текстовый документ: сначала прокручиваем его вручную, не отдавая стрелки странице.
+  const reader=active&&active.closest?active.closest(".doc-content"):null;
+  if(reader&&(e.key==="ArrowUp"||e.key==="ArrowDown")){
+   const maxScroll=Math.max(0,reader.scrollHeight-reader.clientHeight);
+   const atTop=reader.scrollTop<=1;
+   const atBottom=reader.scrollTop>=maxScroll-2;
+   e.preventDefault();
+   if(e.key==="ArrowDown"){
+    if(atBottom){
+     const firstButton=panel.querySelector("#videoPlayer .doc-toolbar button:not(:disabled)");
+     if(firstButton){firstButton.focus();firstButton.scrollIntoView({block:"nearest",behavior:"auto"});}
+    }else{
+     reader.scrollTop=Math.min(maxScroll,reader.scrollTop+56);
+    }
+   }else if(!atTop){
+    reader.scrollTop=Math.max(0,reader.scrollTop-56);
+   }
+   return;
+  }
   // Внутри открытого раздела сначала навигация по карточкам сверху вниз.
   if(document.body.classList.contains("section-open")){
    // В открытом разделе кнопки обходятся строго по порядку в DOM:
@@ -117,6 +134,13 @@
     b.getClientRects().length&&!b.closest("[hidden]")&&getComputedStyle(b).visibility!=="hidden"
    );
    const currentIndex=orderedButtons.indexOf(active);
+   // Стрелка вверх с первой кнопки возвращает фокус в текстовый документ.
+   const documentReader=panel.querySelector("#videoPlayer .doc-content");
+   if(documentReader&&currentIndex===0&&e.key==="ArrowUp"){
+    e.preventDefault();
+    documentReader.focus();
+    return;
+   }
    const moveTo=index=>{
     const target=orderedButtons[index];
     if(!target)return false;
