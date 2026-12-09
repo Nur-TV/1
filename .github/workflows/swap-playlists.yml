@@ -45,10 +45,10 @@ jobs:
                   while i<len(lines) and (not lines[i].strip() or lines[i].startswith('#')):
                       i+=1
                   if i<len(lines):
-                      result.append((lines[i].strip(), '\\n'.join(lines[start:i+1])))
+                      result.append((lines[i].strip(), '\n'.join(lines[start:i+1])))
                       i+=1
                   else:
-                      result.append(('', '\\n'.join(lines[start:])))
+                      result.append(('', '\n'.join(lines[start:])))
               return result
           old_main=Path('/tmp/old-main.m3u').read_text(encoding='utf-8-sig')
           old_candidate=Path('/tmp/old-candidate.m3u').read_text(encoding='utf-8-sig')
@@ -58,7 +58,7 @@ jobs:
           missing_urls=[u for u,_ in a if u not in urls]
           if len(a)!=2540 or len(b)!=31086 or len(missing)!=88 or len(set(missing_urls))!=88:
               raise SystemExit(f'ABORT: unexpected source counts main={len(a)} candidate={len(b)} missing={len(missing)}')
-          main_text=old_candidate.rstrip()+'\\n'+'\\n'.join(missing)+'\\n'
+          main_text=old_candidate.rstrip()+'\n'+'\n'.join(missing)+'\n'
           if len(records(main_text))!=31174:
               raise SystemExit('ABORT: resulting main count is not 31174')
           Path('/tmp/new-main.m3u').write_text(main_text,encoding='utf-8')
