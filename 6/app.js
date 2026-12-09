@@ -138,8 +138,7 @@ function guideForItem(x){
 }
 function showGuide(path){const x=data.items.find(y=>y.path===path);if(!x)return;const guide=guideForItem(x);$('#modalTitle').textContent='Как использовать: '+displayName(x);$('#modalDesc').textContent='Индивидуальная инструкция для выбранного файла.';renderDocument(guide.text);if(guide.actions)$('#videoPlayer').insertAdjacentHTML('beforeend','<div class="guide-actions">'+guide.actions+'</div>');revealViewer();}
 function showSectionPanel(){
- const modal=$('#modal'),main=document.querySelector('main');
- if(modal.parentNode!==main)main.appendChild(modal);
+ // Keep the fixed modal as a direct child of body; nesting it inside main can clip it on TV browsers.
  document.body.classList.add('section-open');
  $('#modalClose').textContent='← К разделам';
  $('#modalClose').setAttribute('aria-label','Вернуться к разделам');
