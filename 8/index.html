@@ -108,49 +108,39 @@
   const panel=activePanel(),active=document.activeElement;
   // Внутри открытого раздела сначала навигация по карточкам сверху вниз.
   if(document.body.classList.contains("section-open")){
-   const rows=[...panel.querySelectorAll(".modal-row")].filter(row=>row.getClientRects().length&&!row.closest("[hidden]"));
-   const mainButton=row=>{
-    const actions=[...row.querySelectorAll(".row-actions button:not(:disabled)")].filter(b=>b.getClientRects().length);
-    const guide=actions.find(b=>b.classList.contains("guide-open"));
-    return guide||actions[0]||row.querySelector("button:not(:disabled)");
+   // В открытом разделе кнопки обходятся строго по порядку в DOM:
+   // «Как использовать» -> «Открыть изображение» -> «Скачать файл» -> следующий файл.
+   const orderedButtons=[...panel.querySelectorAll("#modalItems button:not(:disabled),#videoPlayer button:not(:disabled),#installNotice button:not(:disabled)")].filter(b=>
+    b.getClientRects().length&&!b.closest("[hidden]")&&getComputedStyle(b).visibility!=="hidden"
+   );
+   const currentIndex=orderedButtons.indexOf(active);
+   const moveTo=index=>{
+    const target=orderedButtons[index];
+    if(!target)return false;
+    e.preventDefault();
+    target.focus();
+    target.scrollIntoView({block:"nearest",inline:"nearest",behavior:"auto"});
+    return true;
    };
-   const mainButtons=rows.map(mainButton).filter(Boolean);
-   const row=active.closest&&active.closest(".modal-row");
-   const rowIndex=rows.indexOf(row);
-   if(rowIndex>=0){
-    const primary=mainButton(row);
-    const sideButtons=[...row.querySelectorAll(".row-actions button:not(:disabled):not(.guide-open),.related-video button:not(:disabled),.zona-actions button:not(:disabled)")].filter(b=>b.getClientRects().length);
-    if(e.key==="ArrowDown"||e.key==="ArrowUp"){
-     const next=mainButtons[rowIndex+(e.key==="ArrowDown"?1:-1)];
-     if(next){e.preventDefault();next.focus();next.scrollIntoView({block:"nearest"});}
+   if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    if(currentIndex>=0){
+     moveTo(currentIndex+(e.key==="ArrowDown"?1:-1));
      return;
     }
-    if(e.key==="ArrowLeft"&&active===primary){
-     const side=sideButtons[0]||row.querySelector(".guide-open");
-     if(side){e.preventDefault();side.focus();side.scrollIntoView({block:"nearest"});}
-     return;
+    if(active===document.getElementById("modalClose")&&e.key==="ArrowDown"&&orderedButtons.length){
+     moveTo(0);return;
     }
-    if(e.key==="ArrowRight"&&active!==primary){
-     if(primary){e.preventDefault();primary.focus();primary.scrollIntoView({block:"nearest"});}
-     return;
+   }
+   // В пределах одной карточки влево/вправо тоже переходят к соседней кнопке,
+   // а не перескакивают через действие.
+   if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&currentIndex>=0){
+    const row=active.closest(".modal-row");
+    if(row){
+     const rowButtons=orderedButtons.filter(b=>b.closest(".modal-row")===row);
+     const rowIndex=rowButtons.indexOf(active);
+     const next=rowButtons[rowIndex+(e.key==="ArrowRight"?1:-1)];
+     if(next){e.preventDefault();next.focus();next.scrollIntoView({block:"nearest",inline:"nearest",behavior:"auto"});return;}
     }
-    if(e.key==="ArrowLeft"&&sideButtons.includes(active)){
-     const sideIndex=sideButtons.indexOf(active);
-     if(sideIndex>0){e.preventDefault();sideButtons[sideIndex-1].focus();}
-     return;
-    }
-    if(e.key==="ArrowRight"&&sideButtons.includes(active)){
-     const sideIndex=sideButtons.indexOf(active);
-     if(sideIndex<sideButtons.length-1){e.preventDefault();sideButtons[sideIndex+1].focus();}
-     else if(primary){e.preventDefault();primary.focus();}
-     return;
-    }
-   }else if(active===document.getElementById("modalClose")&&e.key==="ArrowDown"&&mainButtons.length){
-    e.preventDefault();mainButtons[0].focus();mainButtons[0].scrollIntoView({block:"nearest"});return;
-   }else if(rowIndex<0&&(e.key==="ArrowDown"||e.key==="ArrowUp")){
-    const current=mainButtons.indexOf(active);
-    if(current>=0)return;
-    if(e.key==="ArrowDown"&&mainButtons.length){e.preventDefault();mainButtons[0].focus();mainButtons[0].scrollIntoView({block:"nearest"});return;}
    }
   }
   const items=visibleButtons(panel);
