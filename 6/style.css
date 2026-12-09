@@ -348,3 +348,5 @@ body.section-open #modal .modal-close:focus-visible{
  body.section-open .catalog-section{padding-top:12px!important}
  body.section-open #modal .modal{padding:18px!important}
 }
+
+.section-back-bottom{display:block;width:100%;margin:24px 0 4px;padding:13px 16px;border:1px solid #55764e;border-radius:10px;background:#102638;color:var(--green);font-size:12px;font-weight:800;text-align:center;cursor:pointer}.section-back-bottom:hover{background:var(--green);color:#09141e}
