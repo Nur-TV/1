@@ -212,7 +212,7 @@ function renderDocument(txt){
   const link=match[0].replace(/[),.;!?]+$/,'');
   return `<div class="doc-line">${esc(line)} <button class="copy-link" data-copy="${esc(link)}">Копировать ссылку</button></div>`;
  }).join('');
- $('#videoPlayer').innerHTML=`<div class="doc-toolbar"><button class="copy-all" data-copy-all="1">Скопировать весь текст</button><span id="copyStatus" aria-live="polite"></span></div><div class="doc-content">${lines}</div>`;revealViewer();
+ $('#videoPlayer').innerHTML=`<div class="doc-toolbar"><button class="copy-all" data-copy-all="1">Скопировать весь текст</button><span id="copyStatus" aria-live="polite"></span></div><div class="doc-content" tabindex="0" role="region" aria-label="Текст документа. Используйте стрелки вверх и вниз для прокрутки.">${lines}</div>`;const reader=$('#videoPlayer .doc-content');if(reader){reader.scrollTop=0;reader.focus();}revealViewer();
 }
 function renderPlaylist(txt){
  currentDocText=txt;
