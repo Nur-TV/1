@@ -8,6 +8,7 @@ on:
 
 concurrency:
   group: nur-tv-epg-update
+  queue: max
   cancel-in-progress: false
 
 permissions:

@@ -14,6 +14,7 @@ permissions:
 
 concurrency:
   group: nur-tv-main-playlist-update
+  queue: max
   cancel-in-progress: false
 
 jobs:
