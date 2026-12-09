@@ -1,0 +1,28 @@
+/* Shared Nur-TV remote focus: consistent green selection on TV, keyboard and WebView. */
+.tv-remote-focus{
+  outline:none!important;
+  outline-offset:0!important;
+  background-color:#16c75a!important;
+  color:#fff!important;
+  border-color:#16c75a!important;
+  box-shadow:0 0 0 2px #16c75a55!important;
+  -webkit-tap-highlight-color:transparent;
+}
+a.tv-remote-focus,button.tv-remote-focus,summary.tv-remote-focus{
+  border-radius:8px;
+}
+[data-tv-landmarks] .tv-remote-focus{
+  display:table;
+  max-width:100%;
+  padding:6px 9px;
+  border-radius:8px;
+}
+input.tv-remote-focus,textarea.tv-remote-focus,select.tv-remote-focus{
+  background-color:transparent!important;
+  color:inherit!important;
+  border-color:#16c75a!important;
+  box-shadow:0 0 0 2px #16c75a55!important;
+}
+.tv-remote-focus img,.tv-remote-focus svg{
+  pointer-events:none;
+}
