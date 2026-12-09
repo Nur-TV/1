@@ -22,6 +22,12 @@
 
   let lastFocusOutsideModal = null;
   let modalWasOpen = false;
+  let lastRemoteTarget = null;
+  const virtualFocusMode = document.body.dataset.tvVirtualFocus === "android" && /Android/i.test(navigator.userAgent);
+
+  if(virtualFocusMode){
+    document.querySelectorAll("a[href],button,summary").forEach(element=>element.setAttribute("tabindex","-1"));
+  }
 
   function direction(event){
     return KEY_MAP[event.key] || CODE_MAP[event.keyCode || event.which || 0] || null;
@@ -90,8 +96,16 @@
 
   function focusTarget(element){
     if(!element || !isVisible(element)) return false;
+    document.querySelectorAll("."+FOCUS_CLASS).forEach(item=>item.classList.remove(FOCUS_CLASS));
+    lastRemoteTarget = element;
+    if(virtualFocusMode && element.matches("a[href],button,summary")){
+      element.classList.add(FOCUS_CLASS);
+      try{ element.scrollIntoView({block:"nearest",inline:"nearest",behavior:"auto"}); }catch(error){ element.scrollIntoView(false); }
+      return true;
+    }
     try{ element.focus({preventScroll:true}); }
     catch(error){ try{ element.focus(); }catch(ignore){} }
+    element.classList.add(FOCUS_CLASS);
     if(document.activeElement !== element && !element.hasAttribute("tabindex")){
       element.setAttribute("tabindex","-1");
       try{ element.focus(); }catch(ignore){}
@@ -268,9 +282,17 @@
     return false;
   }
 
+  function currentTarget(scope){
+    const actual = document.activeElement;
+    if(actual && actual !== document.body && scope.contains(actual) && isVisible(actual)) return actual;
+    if(lastRemoteTarget && scope.contains(lastRemoteTarget) && isVisible(lastRemoteTarget)) return lastRemoteTarget;
+    return actual;
+  }
+
   function handleKey(event){
     const dir = direction(event);
-    const active = document.activeElement;
+    const scope = activeScope();
+    const active = currentTarget(scope);
 
     if(!dir){
       if(isCenter(event) && active && active !== document.body &&
@@ -283,8 +305,6 @@
     }
 
     if(isTextEditing(active,dir)) return;
-
-    const scope = activeScope();
 
     if(document.body.dataset.tvMode === "premium" && activeModal()){
       if(premiumNavigation(event,dir,scope,active)) return;
@@ -317,12 +337,13 @@
   }
 
   function updateFocusClass(event){
+    if(virtualFocusMode) return;
     const old = document.querySelectorAll("."+FOCUS_CLASS);
     old.forEach(element=>element.classList.remove(FOCUS_CLASS));
     const target = event.target;
     if(target && target.matches && target.matches(
       'a[href],button,input,select,textarea,summary,video,[tabindex],h1,h2,h3,h4'
-    )) target.classList.add(FOCUS_CLASS);
+    )){ target.classList.add(FOCUS_CLASS); lastRemoteTarget = target; }
   }
 
   document.addEventListener("focusin",updateFocusClass,true);
@@ -335,7 +356,7 @@
     const observer = new MutationObserver(()=>{
       const open = !!activeModal();
       if(open && !modalWasOpen){
-        lastFocusOutsideModal = document.activeElement;
+        lastFocusOutsideModal = currentTarget(document.body);
         modalWasOpen = true;
       }else if(!open && modalWasOpen){
         modalWasOpen = false;
