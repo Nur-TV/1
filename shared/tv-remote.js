@@ -192,7 +192,7 @@
     const copyButton = scope.querySelector("#videoPlayer .doc-toolbar button:not(:disabled)");
     const ordered = Array.from(scope.querySelectorAll(
       "#videoPlayer button:not(:disabled),#modalItems button:not(:disabled),#installNotice button:not(:disabled),#sectionBackBottom"
-    )).filter(isVisible);
+    )).filter(element=>isVisible(element) && !element.closest(".doc-content"));
     const vertical = dir === "up" || dir === "down";
 
     const move = element=>{
@@ -229,9 +229,10 @@
 
     if(active === copyButton && vertical){
       if(dir === "up") return move(topBack);
+      if(reader) return move(reader);
       const index = ordered.indexOf(copyButton);
       if(index >= 0 && ordered[index+1]) return move(ordered[index+1]);
-      return move(reader || bottomBack);
+      return move(bottomBack);
     }
 
     if(active === bottomBack && dir === "down") return move(null);
