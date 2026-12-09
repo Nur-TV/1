@@ -89,9 +89,19 @@
   if(!button||!button.matches("button"))return;
   for(const prop of ["background-color","color","border-color","outline","box-shadow","filter","appearance"])button.style.removeProperty(prop);
  }
- page.addEventListener("focusin",e=>paintRemoteFocus(e.target));
+ function keepFocusedButtonVisible(target){
+  if(!target||!target.matches||!target.matches("button"))return;
+  // После смены фокуса подводим выбранную кнопку в видимую область экрана.
+  // Это важно для длинных разделов и Android TV/WebView.
+  requestAnimationFrame(()=>{
+   if(!target.isConnected)return;
+   target.scrollIntoView({block:"nearest",inline:"nearest",behavior:"auto"});
+  });
+ }
+ function onRemoteFocusIn(e){paintRemoteFocus(e.target);keepFocusedButtonVisible(e.target);}
+ page.addEventListener("focusin",onRemoteFocusIn);
  page.addEventListener("focusout",e=>clearRemoteFocus(e.target));
- modal.addEventListener("focusin",e=>paintRemoteFocus(e.target));
+ modal.addEventListener("focusin",onRemoteFocusIn);
  modal.addEventListener("focusout",e=>clearRemoteFocus(e.target));
  document.addEventListener("keydown",e=>{
   if(!arrows.includes(e.key))return;
