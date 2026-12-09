@@ -293,6 +293,7 @@
     const dir = direction(event);
     const scope = activeScope();
     const active = currentTarget(scope);
+    if(active && active !== document.body && active.classList && isVisible(active)) active.classList.add(FOCUS_CLASS);
 
     if(!dir){
       if(isCenter(event) && active && active !== document.body &&
