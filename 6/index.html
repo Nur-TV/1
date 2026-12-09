@@ -107,6 +107,8 @@
  document.addEventListener("keydown",e=>{
   if(!arrows.includes(e.key))return;
   const panel=activePanel(),active=document.activeElement;
+  // Когда открыт текстовый документ, стрелки вверх/вниз прокручивают сам текст, а не меню и страницу.
+  if(active&&active.closest&&active.closest(".doc-content")&&(e.key==="ArrowUp"||e.key==="ArrowDown"))return;
   // Внутри открытого раздела сначала навигация по карточкам сверху вниз.
   if(document.body.classList.contains("section-open")){
    // В открытом разделе кнопки обходятся строго по порядку в DOM:
