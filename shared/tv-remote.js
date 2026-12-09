@@ -369,7 +369,10 @@
     observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:["class","hidden","aria-hidden","style"]});
   }
 
-  if(document.body.getAttribute("data-tv-autofocus") === "first"){
+  const autofocusMode = document.body.getAttribute("data-tv-autofocus");
+  const shouldAutofocus = autofocusMode === "first" ||
+    (autofocusMode === "android-first" && /Android/i.test(navigator.userAgent));
+  if(shouldAutofocus){
     const start = ()=>{
       if(activeModal()) return;
       const list = controls(document.body);
