@@ -53,7 +53,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,
 summary.tv-remote-focus {display:block;padding:9px 10px;border-radius:8px}
 
 @media(max-width:650px){.inline-video-wrap{padding:12px;margin-top:15px}.inline-video{max-height:55vh}}
-</style></head><body>
+</style><link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
+</head><body>
 <header><div class="wrap"><div class="brand">NUR-TV</div></div></header>
 <main class="wrap">
 <section class="intro"><h2>YouTube и видеосервисы</h2><p>Выберите нужное приложение, скачайте APK и установите его. Для YouTube откройте текстовую инструкцию и видео рядом с ByeByeDPI. Если видео или сервис не загружается, результат зависит от сети, провайдера и региона.</p></section>
@@ -135,12 +136,12 @@ summary.tv-remote-focus {display:block;padding:9px 10px;border-radius:8px}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&backdrop.classList.contains('open'))closeViewer();});
  document.querySelector('[data-open-attention]').addEventListener('click',()=>{
   openViewer('ВНИМАНИЕ!!!');
-  const doc=document.createElement('div');doc.className='viewer-doc';doc.textContent=attentionText;
+  const doc=document.createElement('div');doc.className='viewer-doc';doc.tabIndex=0;doc.setAttribute('role','region');doc.setAttribute('aria-label','Текст предупреждения');doc.textContent=attentionText;
   content.replaceChildren(doc);
  });
  document.querySelector('[data-open-document]').addEventListener('click',()=>{
   openViewer('Текстовая инструкция по YouTube');
-  const doc=document.createElement('div');doc.className='viewer-doc';doc.textContent=instructionText;
+  const doc=document.createElement('div');doc.className='viewer-doc';doc.tabIndex=0;doc.setAttribute('role','region');doc.setAttribute('aria-label','Текстовая инструкция');doc.textContent=instructionText;
   content.replaceChildren(doc);
  });
 })();
@@ -148,4 +149,5 @@ summary.tv-remote-focus {display:block;padding:9px 10px;border-radius:8px}
 
 
 <!-- pages deploy retry -->
+<script src="../shared/tv-remote.js?v=20261210-unified1"></script>
 </body></html>
