@@ -69,3 +69,6 @@
 .video-guide-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 .video-guide-play{border:1px solid #46b87b;border-radius:10px;padding:11px 15px;background:#176344;color:#fff;font-size:12px;font-weight:900;cursor:pointer}
 .video-guide-card .inline-video-download{padding:11px 14px}
+
+/* Tutorial is isolated in its first subfolder; navigation list stays unobstructed */
+.video-guide-card,.video-guide-actions{display:none!important}
