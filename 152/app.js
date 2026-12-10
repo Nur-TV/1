@@ -35,18 +35,16 @@ function countDirect(n){return (n.children||[]).length;}
 function folderCard(n){const id=++nextFolderId;folderRefs.set(String(id),n);return '<button class="tree-folder" data-folder="'+id+'"><span class="tree-folder-icon">▰</span><span class="tree-folder-copy"><strong>'+esc(fixName(n.name))+'</strong><small>'+countFiles(n)+' файлов · '+countDirect(n)+' элементов</small></span><span class="tree-arrow">›</span></button>';}
 function fileCard(x){return '<article class="tree-file"><div class="tree-file-icon">'+(x.type==="DOCX"?"W":x.type==="MP4"?"▶":"PDF")+'</div><div class="tree-file-main"><strong>'+esc(x.title)+'</strong><small>'+x.type+' · '+size(x.bytes||0)+'</small><div class="tree-file-actions">'+(x.type==="MP4"?"":'<button class="guide-btn" data-guide="'+x.id+'">Как пользоваться</button>')+'<button class="open-btn" data-read="'+x.id+'">'+(x.type==="MP4"?"Смотреть видео":"Открыть материал")+'</button><button class="download-btn" data-download="'+x.id+'">Скачать</button></div></div></article>';}
 function renderCurrent(){
- const children=currentNode.children||[];
- const folders=children.filter(x=>x.kind==="folder"),files=children.filter(x=>x.kind==="file");
+ const children=[...(currentNode.children||[])].sort((a,b)=>{const na=a.kind==="folder"?fixName(a.name):a.title;const nb=b.kind==="folder"?fixName(b.name):b.title;return na.localeCompare(nb,"ru",{numeric:true,sensitivity:"base"});});
  const rootIndex=ROOTS.indexOf(folderStack.length?folderStack[0]:currentNode);
  $("#modalTitle").textContent=folderStack.length?fixName(currentNode.name):ROOT_LABELS[rootIndex]||fixName(currentNode.name);
- $("#modalDesc").textContent=folderStack.length?"Папки и файлы расположены в том же порядке и по той же вложенности, что и в исходном комплекте.":ROOT_DESC[rootIndex]||"Содержимое исходной папки.";
+ $("#modalDesc").textContent=folderStack.length?"Папки и файлы расположены по исходной вложенности. Порядок названий сохранён с учётом нумерации.":ROOT_DESC[rootIndex]||"Содержимое исходной папки.";
  $("#modalCount").textContent=countFiles(currentNode)+" файлов";
  $("#modalItems").hidden=false;$("#videoPlayer").hidden=true;
  const crumbs=folderStack.map((n,i)=>'<button data-crumb="'+i+'">'+esc(fixName(n.name))+'</button>').join('<span> / </span>');
  $("#modalItems").innerHTML='<div class="tree-toolbar"><button class="tree-back" data-folder-back>← '+(folderStack.length?"Назад":"К главной")+'</button><div class="tree-breadcrumb">'+crumbs+'</div></div>'+
- (folders.length?'<div class="tree-folder-list">'+folders.map(folderCard).join("")+'</div>':"")+
- (files.length?'<div class="tree-file-list">'+files.map(fileCard).join("")+'</div>':"")+
- (!folders.length&&!files.length?'<p class="empty-folder">В этой папке пока нет файлов.</p>':"");
+ '<div class="tree-file-list">'+children.map(n=>n.kind==="folder"?folderCard(n):fileCard(n)).join("")+'</div>'+
+ (!children.length?'<p class="empty-folder">В этой папке пока нет файлов.</p>':"");
 }
 function openRoot(i,trigger){const n=ROOTS[i];if(!n)return;lastTrigger=trigger||document.activeElement;folderStack=[];currentNode=n;folderRefs.clear();nextFolderId=0;$("#modal").hidden=false;$("#modal").setAttribute("aria-hidden","false");document.body.classList.add("section-open");$("#modalEyebrow").textContent="ИСХОДНАЯ СТРУКТУРА КОМПЛЕКТА";renderCurrent();$("#modalClose").focus();}
 function openFolder(id){const n=folderRefs.get(String(id));if(!n)return;folderStack.push(currentNode);currentNode=n;folderRefs.clear();nextFolderId=0;renderCurrent();$("#modalItems").querySelector("[data-folder]")?.focus();}
