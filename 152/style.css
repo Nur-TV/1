@@ -35,3 +35,5 @@
 .tree-file-actions .download-btn{background:#1b3449}
 .empty-folder{padding:24px;color:#9eb0bd}
 @media(max-width:720px){.home-folders{grid-template-columns:1fr;gap:12px}.home-folder{min-height:215px;padding:22px}.tree-file{padding:13px}.tree-file-actions{gap:6px}.tree-file-actions button{padding:9px 10px}}
+
+.video-frame{display:block;width:min(100%,1100px);max-height:72vh;margin:16px auto;background:#000;border-radius:14px}
