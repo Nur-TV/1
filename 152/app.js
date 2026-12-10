@@ -1,7 +1,7 @@
 "use strict";
 (function(){
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-let DATA=[],ROOTS=[],currentNode=null,folderStack=[],lastTrigger=null,folderRefs=new Map(),nextFolderId=0;
+let DATA=[],ROOTS=[],currentNode=null,folderStack=[],lastTrigger=null,folderRefs=new Map(),nextFolderId=0,FILES_BY_ID=new Map();
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function size(n){return n<1024?n+" Б":n<1048576?Math.round(n/1024)+" КБ":(n/1048576).toFixed(1)+" МБ";}
 function url(x){return new URL(x.path,location.href).href;}
@@ -33,7 +33,7 @@ function renderHome(){
 function countFiles(n){if(n.kind==="file")return 1;return (n.children||[]).reduce((a,x)=>a+countFiles(x),0);}
 function countDirect(n){return (n.children||[]).length;}
 function folderCard(n){const id=++nextFolderId;folderRefs.set(String(id),n);return '<button class="tree-folder" data-folder="'+id+'"><span class="tree-folder-icon">▰</span><span class="tree-folder-copy"><strong>'+esc(fixName(n.name))+'</strong><small>'+countFiles(n)+' файлов · '+countDirect(n)+' элементов</small></span><span class="tree-arrow">›</span></button>';}
-function fileCard(x){return '<article class="tree-file"><div class="tree-file-icon">'+(x.type==="DOCX"?"W":x.type==="MP4"?"▶":"PDF")+'</div><div class="tree-file-main"><strong>'+esc(x.title)+'</strong><small>'+x.type+' · '+size(x.bytes||0)+'</small><div class="tree-file-actions"><button class="guide-btn" data-guide="'+x.id+'">Как пользоваться</button><button class="open-btn" data-read="'+x.id+'">Открыть материал</button><button class="download-btn" data-download="'+x.id+'">Скачать</button></div></div></article>';}
+function fileCard(x){return '<article class="tree-file"><div class="tree-file-icon">'+(x.type==="DOCX"?"W":x.type==="MP4"?"▶":"PDF")+'</div><div class="tree-file-main"><strong>'+esc(x.title)+'</strong><small>'+x.type+' · '+size(x.bytes||0)+'</small><div class="tree-file-actions">'+(x.type==="MP4"?"":'<button class="guide-btn" data-guide="'+x.id+'">Как пользоваться</button>')+'<button class="open-btn" data-read="'+x.id+'">'+(x.type==="MP4"?"Смотреть видео":"Открыть материал")+'</button><button class="download-btn" data-download="'+x.id+'">Скачать</button></div></div></article>';}
 function renderCurrent(){
  const children=currentNode.children||[];
  const folders=children.filter(x=>x.kind==="folder"),files=children.filter(x=>x.kind==="file");
@@ -52,7 +52,7 @@ function openRoot(i,trigger){const n=ROOTS[i];if(!n)return;lastTrigger=trigger||
 function openFolder(id){const n=folderRefs.get(String(id));if(!n)return;folderStack.push(currentNode);currentNode=n;folderRefs.clear();nextFolderId=0;renderCurrent();$("#modalItems").querySelector("[data-folder]")?.focus();}
 function backFolder(){if(folderStack.length){currentNode=folderStack.pop();folderRefs.clear();nextFolderId=0;renderCurrent();}else closeModal();}
 function closeModal(){stopViewer();$("#modal").hidden=true;$("#modal").setAttribute("aria-hidden","true");document.body.classList.remove("section-open");if(lastTrigger&&lastTrigger.isConnected){lastTrigger.focus();lastTrigger.scrollIntoView({block:"center"});}lastTrigger=null;}
-function item(id){return DATA.find(x=>x.id===id);}
+function indexFiles(n){if(n.kind==="file"){FILES_BY_ID.set(n.id,n);return;}(n.children||[]).forEach(indexFiles);}function item(id){return FILES_BY_ID.get(id)||DATA.find(x=>x.id===id);}
 function toolbar(x){return '<div class="viewer-toolbar"><div><h3 class="viewer-title">'+esc(x.title)+'</h3><div class="viewer-meta">'+x.type+" · "+size(x.bytes||0)+'</div></div><div class="viewer-toolbar-actions"><button data-view-back>← К папке</button><a class="primary viewer-download" href="'+esc(url(x))+'" download="'+esc(x.path.split("/").pop())+'">Скачать оригинал ↓</a></div></div>';}
 function stopViewer(){$("#videoPlayer").innerHTML="";$("#videoPlayer").hidden=true;$("#modalItems").hidden=false;}
 function startViewer(x){$("#modalItems").hidden=true;$("#videoPlayer").hidden=false;$("#videoPlayer").innerHTML=toolbar(x)+'<div class="viewer-loading">Открываем оригинальный документ…</div>';}
@@ -81,6 +81,6 @@ document.addEventListener("click",e=>{
 $("#modalClose").addEventListener("click",backFolder);$("#sectionBackBottom").addEventListener("click",backFolder);
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")backFolder();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden){e.preventDefault();if(!$("#videoPlayer").hidden){stopViewer();}else backFolder();}});
-async function init(){try{const [cr,hr]=await Promise.all([fetch("catalog.json?v=20261211-structure"),fetch("hierarchy.json?v=20261211-structure")]);if(!cr.ok||!hr.ok)throw Error("Не удалось загрузить структуру");const c=await cr.json(),h=await hr.json();if(!Array.isArray(c.items)||!Array.isArray(h.roots)||h.roots.length!==3)throw Error("Неверная структура каталога");DATA=c.items;ROOTS=h.roots;renderHome();}catch(e){$("#homeFolders").textContent="Не удалось загрузить материалы. Обновите страницу.";}}
+async function init(){try{const [cr,hr]=await Promise.all([fetch("catalog.json?v=20261211-structure"),fetch("hierarchy.json?v=20261211-structure")]);if(!cr.ok||!hr.ok)throw Error("Не удалось загрузить структуру");const c=await cr.json(),h=await hr.json();if(!Array.isArray(c.items)||!Array.isArray(h.roots)||h.roots.length!==3)throw Error("Неверная структура каталога");DATA=c.items;ROOTS=h.roots;FILES_BY_ID.clear();ROOTS.forEach(indexFiles);renderHome();}catch(e){$("#homeFolders").textContent="Не удалось загрузить материалы. Обновите страницу.";}}
 init();
 })();
