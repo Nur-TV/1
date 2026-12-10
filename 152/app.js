@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(
 let DATA=[],ROOTS=[],currentNode=null,folderStack=[],lastTrigger=null,folderRefs=new Map(),nextFolderId=0,FILES_BY_ID=new Map(),pdfDoc=null,pdfPage=1,pdfScale=1,pdfRenderTask=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function size(n){return n<1024?n+" Б":n<1048576?Math.round(n/1024)+" КБ":(n/1048576).toFixed(1)+" МБ";}
-function url(x){return new URL(x.path,location.href).href;}
+function url(x){return /^https?:\/\//i.test(String(x.path||""))?x.path:new URL(x.path,location.href).href;}
 function fixName(s){return String(s==null?"":s);}
 const ROOT_LABELS=["1-й сервис","2-й сервис","3-я папка с бонусами"];
 const ROOT_DESC=[
@@ -25,12 +25,14 @@ function renderHome(){
 }
 function countFiles(n){if(n.kind==="file")return 1;return (n.children||[]).reduce((a,x)=>a+countFiles(x),0);}
 function countDirect(n){return (n.children||[]).length;}
+const FIRST_VIDEO_URL="https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/1-.mp4";
+const FIRST_VIDEO_TITLE="Обучающее видео по работе с 1-м сервисом";
 function folderCard(n){const id=++nextFolderId;folderRefs.set(String(id),n);return '<button class="tree-folder" data-folder="'+id+'"><span class="tree-folder-icon">▰</span><span class="tree-folder-copy"><strong>'+esc(fixName(n.name))+'</strong><small>'+countFiles(n)+' файлов · '+countDirect(n)+' элементов</small></span><span class="tree-arrow">›</span></button>';}
 function fileCard(x){return '<article class="tree-file"><div class="tree-file-icon">'+(x.type==="DOCX"?"W":x.type==="MP4"?"▶":"PDF")+'</div><div class="tree-file-main"><strong>'+esc(x.title)+'</strong><small>'+x.type+' · '+size(x.bytes||0)+'</small><div class="tree-file-actions">'+(x.type==="MP4"?"":'<button class="guide-btn" data-guide="'+x.id+'">Как пользоваться</button>')+'<button class="open-btn" data-read="'+x.id+'">'+(x.type==="MP4"?"Смотреть видео":"Открыть материал")+'</button><button class="download-btn" data-download="'+x.id+'">Скачать</button></div></div></article>';}
 function renderCurrent(){
  const children=[...(currentNode.children||[])];
  const rootIndex=ROOTS.indexOf(folderStack.length?folderStack[0]:currentNode);
- const rootVideo=(!folderStack.length&&rootIndex===0)?children.find(n=>n.kind==="file"&&n.type==="MP4"):null;
+ const rootVideo=(!folderStack.length&&rootIndex===0)?(children.find(n=>n.kind==="file"&&n.type==="MP4")||{kind:"file",id:"video-001",title:FIRST_VIDEO_TITLE,type:"MP4",bytes:129726357,path:FIRST_VIDEO_URL}):null;
  const visibleChildren=rootVideo?children.filter(n=>n!==rootVideo):children;
  $("#modalTitle").textContent=folderStack.length?fixName(currentNode.name):ROOT_LABELS[rootIndex]||fixName(currentNode.name);
  $("#modalDesc").textContent=folderStack.length?"Папки и файлы расположены в исходной последовательности.":ROOT_DESC[rootIndex]||"Содержимое исходной папки.";
