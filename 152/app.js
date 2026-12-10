@@ -77,13 +77,13 @@ document.addEventListener("click",e=>{
  b=target.closest("[data-pdf-zoom-in]");if(b){pdfScale=Math.min(2.5,pdfScale+0.15);renderPdfPage();return;}
  b=target.closest("[data-pdf-zoom-out]");if(b){pdfScale=Math.max(0.6,pdfScale-0.15);renderPdfPage();return;}
  b=target.closest("[data-root]");if(b){e.preventDefault();openRoot(Number(b.dataset.root),b);return;}
- b=target.closest("[data-folder]");if(b){e.preventDefault();e.stopPropagation();openFolder(b.dataset.folder);return;}
- b=target.closest("[data-folder-back]");if(b){e.preventDefault();e.stopPropagation();backFolder();return;}
+ b=target.closest("[data-folder]");if(b){e.preventDefault();openFolder(b.dataset.folder);return;}
+ b=target.closest("[data-folder-back]");if(b){e.preventDefault();backFolder();return;}
  b=target.closest("[data-crumb]");if(b){const i=Number(b.dataset.crumb),rootIndex=Number($("#modal").dataset.root||0);const nodes=[ROOTS[rootIndex],...folderStack.slice(1),...(folderStack.length?[currentNode]:[])].filter(Boolean);currentNode=nodes[i]||ROOTS[rootIndex];folderStack=nodes.slice(0,i);folderRefs.clear();nextFolderId=0;renderCurrent();return;}
- b=target.closest("[data-guide]");if(b){e.preventDefault();e.stopPropagation();const x=item(b.dataset.guide);if(x)openGuide(x);return;}
- b=target.closest("[data-read]");if(b){e.preventDefault();e.stopPropagation();const x=item(b.dataset.read);if(x)readDoc(x);return;}
- b=target.closest("[data-download]");if(b){e.preventDefault();e.stopPropagation();const x=item(b.dataset.download);if(x)download(x);return;}
- b=target.closest("[data-view-back]");if(b){e.preventDefault();e.stopPropagation();stopViewer();return;}
+ b=target.closest("[data-guide]");if(b){e.preventDefault();const x=item(b.dataset.guide);if(x)openGuide(x);return;}
+ b=target.closest("[data-read]");if(b){e.preventDefault();const x=item(b.dataset.read);if(x)readDoc(x);return;}
+ b=target.closest("[data-download]");if(b){e.preventDefault();const x=item(b.dataset.download);if(x)download(x);return;}
+ b=target.closest("[data-view-back]");if(b){e.preventDefault();stopViewer();return;}
 });
 $("#modalClose").addEventListener("click",backFolder);$("#sectionBackBottom").addEventListener("click",backFolder);
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")backFolder();});
