@@ -37,3 +37,19 @@
 @media(max-width:720px){.home-folders{grid-template-columns:1fr;gap:12px}.home-folder{min-height:215px;padding:22px}.tree-file{padding:13px}.tree-file-actions{gap:6px}.tree-file-actions button{padding:9px 10px}}
 
 .video-frame{display:block;width:min(100%,1100px);max-height:72vh;margin:16px auto;background:#000;border-radius:14px}
+
+/* PDF.js: inline page viewer, never navigate away from the library */
+.pdf-viewer{margin:14px 0 24px;border:1px solid #304b60;border-radius:13px;overflow:hidden;background:#dce3e9}
+.pdf-controls{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px;background:#10263a;color:#fff}
+.pdf-controls button{border:1px solid #45617a;border-radius:8px;padding:8px 11px;background:#1a3b52;color:#fff;font-size:12px;font-weight:800}
+.pdf-controls span{font-size:11px;font-weight:800;min-width:80px;text-align:center}
+.pdf-canvas-wrap{display:flex;justify-content:center;overflow:auto;max-height:calc(100dvh - 245px);padding:12px;background:#526171}
+#pdfCanvas{display:block;max-width:100%;height:auto!important;background:#fff;box-shadow:0 3px 16px #0005}
+.doc-content.tv-remote-focus{background:#fff!important;color:#172333!important;outline:2px solid #a6f36b!important;outline-offset:0!important;box-shadow:none!important}
+.inline-video{margin:14px 0 22px;padding:16px;border:1px solid #37634f;border-radius:15px;background:linear-gradient(145deg,#102d29,#102234)}
+.inline-video-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.inline-video-head strong{display:block;font-size:15px}
+.inline-video-head small{display:block;margin-top:4px;color:#a6c5b7;font-size:11px}
+.inline-video-download{display:inline-flex;padding:9px 13px;border-radius:9px;background:#176344;color:#fff;font-size:11px;font-weight:800}
+.inline-video-player{display:block;width:100%;max-height:65vh;aspect-ratio:16/9;background:#000;border-radius:10px}
+@media(max-width:600px){.pdf-controls{gap:5px;padding:8px}.pdf-controls button{padding:8px;font-size:10px}.pdf-canvas-wrap{padding:6px;max-height:calc(100dvh - 220px)}.inline-video{padding:11px}}
