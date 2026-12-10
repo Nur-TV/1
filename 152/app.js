@@ -32,24 +32,24 @@ function fileCard(x){return '<article class="tree-file"><div class="tree-file-ic
 function renderCurrent(){
  const children=[...(currentNode.children||[])];
  const rootIndex=ROOTS.indexOf(folderStack.length?folderStack[0]:currentNode);
- const rootVideo=(!folderStack.length&&rootIndex===0)?(children.find(n=>n.kind==="file"&&n.type==="MP4")||{kind:"file",id:"video-001",title:FIRST_VIDEO_TITLE,type:"MP4",bytes:129726357,path:FIRST_VIDEO_URL}):null;
- const visibleChildren=rootVideo?children.filter(n=>n!==rootVideo):children;
+ const rootVideo=null;
+ const visibleChildren=children;
  $("#modalTitle").textContent=folderStack.length?fixName(currentNode.name):ROOT_LABELS[rootIndex]||fixName(currentNode.name);
  $("#modalDesc").textContent=folderStack.length?"Папки и файлы расположены в исходной последовательности.":ROOT_DESC[rootIndex]||"Содержимое исходной папки.";
  $("#modalCount").textContent=countFiles(currentNode)+" файлов";
  $("#modalItems").hidden=false;$("#videoPlayer").hidden=true;
  const crumbNodes=[ROOTS[rootIndex],...folderStack.slice(1),...(folderStack.length? [currentNode]:[])].filter(Boolean);
  const crumbs=crumbNodes.map((n,i)=>'<button data-crumb="'+i+'">'+esc(i===0?ROOT_LABELS[rootIndex]:fixName(n.name))+'</button>').join('<span> / </span>');
- const videoBlock=rootVideo?'<section class="video-guide-card"><div class="video-guide-kicker">ОБЯЗАТЕЛЬНО К ПРОСМОТРУ</div><strong>'+esc(rootVideo.title)+'</strong><p>Пожалуйста, посмотрите видео полностью — от начала до конца. В нём собрана вся необходимая информация о работе с сервисом, функциях и порядке действий. Ответы на основные вопросы уже есть в видео и материалах ниже.</p><div class="video-guide-actions"><button class="video-guide-play" data-play-intro>▶ Смотреть видео полностью</button><a class="inline-video-download" href="'+esc(url(rootVideo))+'" download="obuchayuschee-video.mp4">Скачать видео ↓</a></div></section>':'';
+ const videoBlock="";
  $("#modalItems").innerHTML='<div class="tree-toolbar"><button class="tree-back" data-folder-back>← '+(folderStack.length?"Назад":"К главной")+'</button><div class="tree-breadcrumb">'+crumbs+'</div></div>'+
- (rootVideo?'<div class="must-watch-note"><b>Важное замечание.</b> Перед работой обязательно изучите видео полностью, от начала до конца. Там подробно разобраны сервис и порядок действий. Большинство ответов уже есть в видео и инструкциях — пожалуйста, сначала ознакомьтесь с ними.</div>':"")+
+ 
  videoBlock+
  '<div class="tree-file-list">'+visibleChildren.map(n=>n.kind==="folder"?folderCard(n):fileCard(n)).join("")+'</div>'+
  (!visibleChildren.length&&!rootVideo?'<p class="empty-folder">В этой папке пока нет файлов.</p>':"");
 }
 function openRoot(i,trigger){const n=ROOTS[i];if(!n)return;lastTrigger=trigger||document.activeElement;folderStack=[];currentNode=n;$("#modal").dataset.root=String(i);folderRefs.clear();nextFolderId=0;$("#modal").hidden=false;$("#modal").setAttribute("aria-hidden","false");document.body.classList.add("section-open");$("#modalEyebrow").textContent="ИСХОДНАЯ СТРУКТУРА КОМПЛЕКТА";renderCurrent();$("#modalClose").focus();}
-function openFolder(id){const n=folderRefs.get(String(id));if(!n)return;folderStack.push(currentNode);currentNode=n;folderRefs.clear();nextFolderId=0;renderCurrent();$("#modalItems").querySelector("[data-folder]")?.focus();}
-function backFolder(){if(folderStack.length){currentNode=folderStack.pop();folderRefs.clear();nextFolderId=0;renderCurrent();}else closeModal();}
+function openFolder(id){const n=folderRefs.get(String(id));if(!n)return;stopViewer();folderStack.push(currentNode);currentNode=n;folderRefs.clear();nextFolderId=0;renderCurrent();$("#modalItems").querySelector("[data-folder], [data-read]")?.focus();}
+function backFolder(){stopViewer();if(folderStack.length){currentNode=folderStack.pop();folderRefs.clear();nextFolderId=0;renderCurrent();}else closeModal();}
 function closeModal(){stopViewer();$("#modal").hidden=true;$("#modal").setAttribute("aria-hidden","true");document.body.classList.remove("section-open");if(lastTrigger&&lastTrigger.isConnected){lastTrigger.focus();lastTrigger.scrollIntoView({block:"center"});}lastTrigger=null;}
 function indexFiles(n){if(n.kind==="file"){FILES_BY_ID.set(n.id,n);return;}(n.children||[]).forEach(indexFiles);}function item(id){return FILES_BY_ID.get(id)||DATA.find(x=>x.id===id);}
 function toolbar(x){return '<div class="viewer-toolbar"><div><h3 class="viewer-title">'+esc(x.title)+'</h3><div class="viewer-meta">'+x.type+" · "+size(x.bytes||0)+'</div></div><div class="viewer-toolbar-actions"><button data-view-back>← К папке</button><a class="primary viewer-download" href="'+esc(url(x))+'" download="'+esc(x.path.split("/").pop())+'">Скачать оригинал ↓</a></div></div>';}
@@ -78,7 +78,6 @@ document.addEventListener("click",e=>{
  b=e.target.closest("[data-folder]");if(b){openFolder(b.dataset.folder);return;}
  b=e.target.closest("[data-folder-back]");if(b){backFolder();return;}
  b=e.target.closest("[data-crumb]");if(b){const i=Number(b.dataset.crumb),rootIndex=Number($("#modal").dataset.root||0);const nodes=[ROOTS[rootIndex],...folderStack.slice(1),...(folderStack.length?[currentNode]:[])].filter(Boolean);currentNode=nodes[i]||ROOTS[rootIndex];folderStack=nodes.slice(0,i);folderRefs.clear();nextFolderId=0;renderCurrent();return;}
- b=e.target.closest("[data-play-intro]");if(b){readDoc({kind:"file",id:"video-001",title:FIRST_VIDEO_TITLE,type:"MP4",bytes:129726357,path:FIRST_VIDEO_URL});return;}
  b=e.target.closest("[data-guide]");if(b){const x=item(b.dataset.guide);if(x)openGuide(x);return;}
  b=e.target.closest("[data-read]");if(b){const x=item(b.dataset.read);if(x)readDoc(x);return;}
  b=e.target.closest("[data-download]");if(b){const x=item(b.dataset.download);if(x)download(x);return;}
