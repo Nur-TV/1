@@ -40,8 +40,9 @@ function renderCurrent(){
  $("#modalItems").hidden=false;$("#videoPlayer").hidden=true;
  const crumbNodes=[ROOTS[rootIndex],...folderStack.slice(1),...(folderStack.length? [currentNode]:[])].filter(Boolean);
  const crumbs=crumbNodes.map((n,i)=>'<button data-crumb="'+i+'">'+esc(i===0?ROOT_LABELS[rootIndex]:fixName(n.name))+'</button>').join('<span> / </span>');
- const videoBlock=rootVideo?'<section class="inline-video"><div class="inline-video-head"><div><strong>'+esc(rootVideo.title)+'</strong><small>Воспроизведение прямо на сайте · '+size(rootVideo.bytes||0)+'</small></div><a class="inline-video-download" href="'+esc(url(rootVideo))+'" download="obuchayuschee-video.mp4">Скачать видео ↓</a></div><video class="inline-video-player" controls playsinline preload="metadata" src="'+esc(url(rootVideo))+'">Ваш браузер не поддерживает воспроизведение видео. <a href="'+esc(url(rootVideo))+'">Скачать видео</a>.</video></section>':'';
+ const videoBlock=rootVideo?'<section class="video-guide-card"><div class="video-guide-kicker">ОБЯЗАТЕЛЬНО К ПРОСМОТРУ</div><strong>'+esc(rootVideo.title)+'</strong><p>Пожалуйста, посмотрите видео полностью — от начала до конца. В нём собрана вся необходимая информация о работе с сервисом, функциях и порядке действий. Ответы на основные вопросы уже есть в видео и материалах ниже.</p><div class="video-guide-actions"><button class="video-guide-play" data-play-intro>▶ Смотреть видео полностью</button><a class="inline-video-download" href="'+esc(url(rootVideo))+'" download="obuchayuschee-video.mp4">Скачать видео ↓</a></div></section>':'';
  $("#modalItems").innerHTML='<div class="tree-toolbar"><button class="tree-back" data-folder-back>← '+(folderStack.length?"Назад":"К главной")+'</button><div class="tree-breadcrumb">'+crumbs+'</div></div>'+
+ (rootVideo?'<div class="must-watch-note"><b>Важное замечание.</b> Перед работой обязательно изучите видео полностью, от начала до конца. Там подробно разобраны сервис и порядок действий. Большинство ответов уже есть в видео и инструкциях — пожалуйста, сначала ознакомьтесь с ними.</div>':"")+
  videoBlock+
  '<div class="tree-file-list">'+visibleChildren.map(n=>n.kind==="folder"?folderCard(n):fileCard(n)).join("")+'</div>'+
  (!visibleChildren.length&&!rootVideo?'<p class="empty-folder">В этой папке пока нет файлов.</p>':"");
@@ -77,6 +78,7 @@ document.addEventListener("click",e=>{
  b=e.target.closest("[data-folder]");if(b){openFolder(b.dataset.folder);return;}
  b=e.target.closest("[data-folder-back]");if(b){backFolder();return;}
  b=e.target.closest("[data-crumb]");if(b){const i=Number(b.dataset.crumb),rootIndex=Number($("#modal").dataset.root||0);const nodes=[ROOTS[rootIndex],...folderStack.slice(1),...(folderStack.length?[currentNode]:[])].filter(Boolean);currentNode=nodes[i]||ROOTS[rootIndex];folderStack=nodes.slice(0,i);folderRefs.clear();nextFolderId=0;renderCurrent();return;}
+ b=e.target.closest("[data-play-intro]");if(b){readDoc({kind:"file",id:"video-001",title:FIRST_VIDEO_TITLE,type:"MP4",bytes:129726357,path:FIRST_VIDEO_URL});return;}
  b=e.target.closest("[data-guide]");if(b){const x=item(b.dataset.guide);if(x)openGuide(x);return;}
  b=e.target.closest("[data-read]");if(b){const x=item(b.dataset.read);if(x)readDoc(x);return;}
  b=e.target.closest("[data-download]");if(b){const x=item(b.dataset.download);if(x)download(x);return;}
