@@ -83,6 +83,6 @@ document.addEventListener("click",e=>{
 $("#modalClose").addEventListener("click",backFolder);$("#sectionBackBottom").addEventListener("click",backFolder);
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")backFolder();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden){e.preventDefault();if(!$("#videoPlayer").hidden){stopViewer();}else backFolder();}});
-async function init(){try{const [cr,hr]=await Promise.all([fetch("catalog.json?v=20261210-folder4"),fetch("hierarchy.json?v=20261210-folder4")]);if(!cr.ok||!hr.ok)throw Error("Не удалось загрузить структуру");const c=await cr.json(),h=await hr.json();if(!Array.isArray(c.items)||!Array.isArray(h.roots)||h.roots.length!==3)throw Error("Неверная структура каталога");DATA=c.items;ROOTS=h.roots;FILES_BY_ID.clear();ROOTS.forEach(indexFiles);renderHome();}catch(e){$("#homeFolders").textContent="Не удалось загрузить материалы. Обновите страницу.";}}
+async function init(){try{const [cr,hr]=await Promise.all([fetch("catalog.json?v=20261211-repair1"),fetch("hierarchy.json?v=20261211-repair1")]);if(!cr.ok||!hr.ok)throw Error("Не удалось загрузить структуру");const c=await cr.json(),h=await hr.json();if(!Array.isArray(c.items)||!Array.isArray(h.roots)||h.roots.length!==3)throw Error("Неверная структура каталога");DATA=c.items;ROOTS=h.roots;FILES_BY_ID.clear();ROOTS.forEach(indexFiles);renderHome();}catch(e){$("#homeFolders").textContent="Не удалось загрузить материалы. Обновите страницу.";}}
 init();
 })();
