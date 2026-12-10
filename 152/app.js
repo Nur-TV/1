@@ -69,7 +69,7 @@ return '<div class="guide-sheet"><div class="eyebrow">КРАТКОЕ РУКОВ�
 function openGuide(x){$("#modalItems").hidden=true;$("#videoPlayer").hidden=false;$("#videoPlayer").innerHTML=toolbar(x)+guide(x);$("#videoPlayer").scrollIntoView({block:"start"});}
 function download(x){const a=document.createElement("a");a.href=url(x);a.download=x.path.split("/").pop();a.rel="noopener";document.body.append(a);a.click();a.remove();}
 document.addEventListener("click",e=>{
- const target=e.target instanceof Element?e.target:null;if(!target)return;
+ const target=e.target && e.target.closest ? e.target : (e.target && e.target.parentElement);if(!target || !target.closest)return;
  let b=target.closest(".archive-folder");if(b){if(!window.confirm("Полный архив весит около 364 МБ. Скачать весь комплект сейчас?")){e.preventDefault();}return;}
  b=target.closest("[data-pdf-prev]");if(b){if(pdfDoc&&pdfPage>1){pdfPage--;renderPdfPage();}return;}
  b=target.closest("[data-pdf-next]");if(b){if(pdfDoc&&pdfPage<pdfDoc.numPages){pdfPage++;renderPdfPage();}return;}
@@ -82,7 +82,7 @@ document.addEventListener("click",e=>{
  b=target.closest("[data-guide]");if(b){const x=item(b.dataset.guide);if(x)openGuide(x);return;}
  b=target.closest("[data-read]");if(b){const x=item(b.dataset.read);if(x)readDoc(x);return;}
  b=target.closest("[data-download]");if(b){const x=item(b.dataset.download);if(x)download(x);return;}
- b=target.closest("[data-view-back]");if(b){stopViewer();return;}},true);;
+ b=target.closest("[data-view-back]");if(b){stopViewer();return;}});
 $("#modalClose").addEventListener("click",backFolder);$("#sectionBackBottom").addEventListener("click",backFolder);
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")backFolder();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden){e.preventDefault();if(!$("#videoPlayer").hidden){stopViewer();}else backFolder();}});
