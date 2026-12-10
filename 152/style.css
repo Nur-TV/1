@@ -53,3 +53,19 @@
 .inline-video-download{display:inline-flex;padding:9px 13px;border-radius:9px;background:#176344;color:#fff;font-size:11px;font-weight:800}
 .inline-video-player{display:block;width:100%;max-height:65vh;aspect-ratio:16/9;background:#000;border-radius:10px}
 @media(max-width:600px){.pdf-controls{gap:5px;padding:8px}.pdf-controls button{padding:8px;font-size:10px}.pdf-canvas-wrap{padding:6px;max-height:calc(100dvh - 220px)}.inline-video{padding:11px}}
+
+/* Mandatory first-service tutorial: open separately so playback never covers the file list */
+.must-watch-home,.must-watch-note{display:flex;align-items:flex-start;gap:15px;border:1px solid #b88735;border-radius:15px;background:linear-gradient(120deg,#342b18,#1c2930);color:#fff1cf}
+.must-watch-home{margin:8px 0 34px;padding:20px 22px}
+.must-watch-mark{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:#e8ae43;color:#18202a;font-size:22px;font-weight:900}
+.must-watch-home strong{display:block;font-size:14px;line-height:1.5;color:#ffcf72}
+.must-watch-home p{margin:7px 0 0;color:#e5d7b8;font-size:13px;line-height:1.65}
+.must-watch-note{display:block;margin:10px 0 16px;padding:14px 16px;font-size:12px;line-height:1.65}
+.must-watch-note b{color:#ffcf72}
+.video-guide-card{margin:12px 0 20px;padding:18px;border:1px solid #3c795d;border-radius:16px;background:linear-gradient(140deg,#123b30,#10283a)}
+.video-guide-kicker{margin-bottom:8px;color:#8ef0ad;font-size:10px;font-weight:900;letter-spacing:1.4px}
+.video-guide-card>strong{display:block;font-size:16px;line-height:1.45}
+.video-guide-card>p{margin:9px 0 14px;color:#c5d8ce;font-size:12px;line-height:1.7}
+.video-guide-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.video-guide-play{border:1px solid #46b87b;border-radius:10px;padding:11px 15px;background:#176344;color:#fff;font-size:12px;font-weight:900;cursor:pointer}
+.video-guide-card .inline-video-download{padding:11px 14px}
