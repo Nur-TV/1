@@ -32,7 +32,7 @@
   const ROOT_LABELS = ["1-й сервис", "2-й сервис", "3-я папка с бонусами"];
   const ROOT_DESCRIPTIONS = [
     "Обучающее видео, руководства и материалы первого AI-сервиса.",
-    "Рекомендации и ссылки для работы со вторым AI-сервисом.",
+    "Видео-пример работы, рекомендации и ссылки для второго AI-сервиса.",
     "AI-навигатор и тематическая библиотека промптов."
   ];
 
@@ -62,6 +62,12 @@
 
   function countDirect(node) {
     return (node.children || []).length;
+  }
+
+  function countType(node, type) {
+    if (!node) return 0;
+    if (node.kind === "file") return node.type === type ? 1 : 0;
+    return (node.children || []).reduce((total, child) => total + countType(child, type), 0);
   }
 
   function indexFiles(node) {
@@ -108,11 +114,12 @@
       filesById.clear();
       ROOTS.forEach(indexFiles);
       const total = ROOTS.reduce((sum, root) => sum + countFiles(root), 0);
-      if (total !== CATALOG.length + 1 || !CATALOG.length) {
-        throw new Error("Проверка комплекта не пройдена: число файлов в структуре не совпадает с каталогом.");
+      const videos = ROOTS.reduce((sum, root) => sum + countType(root, "MP4"), 0);
+      if (total !== CATALOG.length + videos || !CATALOG.length) {
+        throw new Error("Проверка комплекта не пройдена: число документов и видео не совпадает с каталогом.");
       }
-      $$("#categoryGrid [data-root]").forEach(button => { button.disabled = false; });
-      setStatus("Готово: 3 раздела, 460 документов и 1 обучающее видео. Порядок исходных папок сохранён.");
+      $("#categoryGrid [data-root]").forEach(button => { button.disabled = false; });
+      setStatus("Готово: 3 раздела, 460 документов и " + videos + " видео. Порядок исходных папок сохранён.");
     } catch (error) {
       setStatus("Не удалось загрузить каталог. " + (error.message || "Проверьте интернет и повторите попытку."), true);
     }
