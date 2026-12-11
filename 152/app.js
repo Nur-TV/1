@@ -544,7 +544,7 @@
       video.controls = true;
       video.playsInline = true;
       video.preload = "metadata";
-      video.controlsList = "nodownload";
+      video.setAttribute("controlslist", "nodownload");
       video.disablePictureInPicture = true;
       video.tabIndex = 0;
       video.setAttribute("aria-label", file.title);
