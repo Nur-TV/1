@@ -71,6 +71,14 @@
           "type": "DOCX",
           "bytes": 20202,
           "path": "files/doc-006.docx"
+        },
+        {
+          "kind": "file",
+          "id": "video-002",
+          "title": "Видео-пример работы 2-го сервиса",
+          "type": "MP4",
+          "bytes": 23245491,
+          "path": "https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/video-2-service.mp4"
         }
       ]
     },
