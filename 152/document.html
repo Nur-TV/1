@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<title>Просмотр документа — Nur-AI</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#102238;--line:#29445d;--text:#eef6ff;--muted:#a8bbce;--green:#a6f36b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,Segoe UI,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(14px,calc((100vw - 1100px)/2));background:#08111fee;border-bottom:1px solid #ffffff20}
+a{color:var(--green);text-decoration:none}.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid #45617a;border-radius:9px;background:#ffffff0b;color:#fff;font-weight:750;cursor:pointer}
+main{width:min(1100px,calc(100% - 24px));margin:22px auto 60px}.meta{color:var(--muted);font-size:12px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+#status{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted)}
+.doc{padding:22px;background:#fff;color:#20242a;border-radius:10px;overflow-wrap:anywhere}.doc img{max-width:100%;height:auto}.doc table{border-collapse:collapse;max-width:100%}.doc td,.doc th{border:1px solid #aaa;padding:5px}
+.pdf-pages{display:grid;gap:18px}.pdf-page{background:#fff;padding:10px;border-radius:6px;overflow:hidden}.pdf-page canvas{display:block;max-width:100%;height:auto;margin:auto}.page-label{text-align:center;color:#556;font-size:11px;margin-bottom:5px}
+.error{color:#ffd2d2!important;border-color:#a44!important}
+@media(max-width:600px){header{padding:10px}.btn,button{font-size:12px}.doc{padding:12px}}
+</style>
+</head>
+<body>
+<header><a href="learning.html">← Назад к обучению</a><a href="index.html">К библиотеке</a></header>
+<main>
+<h1 id="title">Просмотр документа</h1><div class="meta" id="meta"></div>
+<div class="toolbar" id="toolbar" hidden>
+<button id="zoomOut" type="button">− Уменьшить</button><span id="zoomLabel">100%</span><button id="zoomIn" type="button">+ Увеличить</button>
+<a class="btn" id="download" href="#" download>Скачать оригинал ↓</a>
+</div>
+<div id="status">Загружаем документ…</div><div id="content"></div>
+</main>
+<script>
+(function(){
+"use strict";
+const allowed={
+ "doc-001.docx":"Prompt Builder PRO",
+ "doc-002.docx":"Промпты для наглядного теста возможностей Arena.ai",
+ "doc-003.pdf":"Руководство пользования (1-й сервис)",
+ "doc-004.pdf":"Главное — AI-площадка",
+ "doc-005.docx":"Рекомендации по 2-му сервису",
+ "doc-006.docx":"Ссылка на 2-й сервис и дополнительные материалы",
+ "doc-007.docx":"AI-навигатор по нейросетям 2026"
+};
+const name=new URLSearchParams(location.search).get("file")||"";
+if(!Object.prototype.hasOwnProperty.call(allowed,name)){document.getElementById("status").className="error";document.getElementById("status").textContent="Документ не найден.";return;}
+const url="files/"+encodeURIComponent(name);
+const title=allowed[name],isPdf=name.toLowerCase().endsWith(".pdf");
+document.title=title+" — Nur-AI";document.getElementById("title").textContent=title;
+document.getElementById("meta").textContent=isPdf?"PDF · просмотр на сайте":"DOCX · просмотр на сайте";
+const toolbar=document.getElementById("toolbar"),status=document.getElementById("status"),content=document.getElementById("content"),download=document.getElementById("download");
+download.href=url;download.download=name;toolbar.hidden=false;
+let zoom=1,pdfDoc=null;
+function setStatus(s,error){status.textContent=s;status.className=error?"error":"";}
+function renderPage(n){return pdfDoc.getPage(n).then(page=>{const base=page.getViewport({scale:1});const scale=Math.min(1.5,Math.max(.5,(content.clientWidth-24)/base.width))*zoom;const vp=page.getViewport({scale});const wrap=document.createElement("section");wrap.className="pdf-page";const label=document.createElement("div");label.className="page-label";label.textContent="Страница "+n+" / "+pdfDoc.numPages;wrap.appendChild(label);const canvas=document.createElement("canvas");const ratio=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.ceil(vp.width*ratio);canvas.height=Math.ceil(vp.height*ratio);canvas.style.width=vp.width+"px";canvas.style.height=vp.height+"px";wrap.appendChild(canvas);content.appendChild(wrap);return page.render({canvasContext:canvas.getContext("2d",{alpha:false}),viewport:vp,transform:ratio!==1?[ratio,0,0,ratio,0,0]:null}).promise;});}
+async function renderPdf(){content.innerHTML="";for(let n=1;n<=pdfDoc.numPages;n++)await renderPage(n);setStatus("Документ открыт. Все страницы доступны для прокрутки.");}
+async function start(){
+ try{
+  if(isPdf){
+   const lib=await new Promise((resolve,reject)=>{if(window.pdfjsLib)return resolve(window.pdfjsLib);const s=document.createElement("script");s.src="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js";s.onload=()=>resolve(window.pdfjsLib);s.onerror=()=>reject(new Error("Не удалось загрузить PDF-просмотрщик."));document.head.appendChild(s);});
+   lib.GlobalWorkerOptions.workerSrc="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+   pdfDoc=await lib.getDocument({url}).promise;await renderPdf();
+  }else{
+   await new Promise((resolve,reject)=>{if(window.mammoth)return resolve();const s=document.createElement("script");s.src="https://unpkg.com/mammoth@1.9.0/mammoth.browser.min.js";s.onload=resolve;s.onerror=()=>reject(new Error("Не удалось загрузить просмотрщик Word."));document.head.appendChild(s);});
+   const response=await fetch(url);if(!response.ok)throw new Error("Файл недоступен: HTTP "+response.status);
+   const result=await window.mammoth.convertToHtml({arrayBuffer:await response.arrayBuffer()});
+   const article=document.createElement("article");article.className="doc";article.innerHTML=result.value||"<p>В документе нет текста.</p>";content.appendChild(article);setStatus("Документ Word открыт для просмотра.");
+  }
+ }catch(e){setStatus((e&&e.message?e.message:"Не удалось открыть документ.")+" Используйте отдельную кнопку «Скачать оригинал».",true);}
+}
+document.getElementById("zoomIn").addEventListener("click",async()=>{if(!pdfDoc)return;zoom=Math.min(2.2,zoom+.15);document.getElementById("zoomLabel").textContent=Math.round(zoom*100)+"%";await renderPdf();});
+document.getElementById("zoomOut").addEventListener("click",async()=>{if(!pdfDoc)return;zoom=Math.max(.55,zoom-.15);document.getElementById("zoomLabel").textContent=Math.round(zoom*100)+"%";await renderPdf();});
+start();
+})();
+</script>
+</body></html>
