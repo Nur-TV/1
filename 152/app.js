@@ -96,7 +96,7 @@
     setStatus("Загружаем структуру папок и список документов…");
     $$("#categoryGrid [data-root]").forEach(button => { button.disabled = true; });
     try {
-      const version = "20261211-rebuild1";
+      const version = "20261211-videos-pdf2";
       const [catalogResponse, hierarchyResponse] = await Promise.all([
         fetch("catalog.json?v=" + version, { cache: "no-cache" }),
         fetch("hierarchy.json?v=" + version, { cache: "no-cache" })
