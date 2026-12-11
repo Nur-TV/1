@@ -174,7 +174,7 @@
       const isVideo = child.type === "MP4";
       const icon = isVideo ? "▶" : child.type === "DOCX" ? "W" : "PDF";
       const actions = isVideo
-        ? '<button type="button" class="open-btn" data-read="' + esc(child.id) + '">Смотреть видео</button><button type="button" data-download="' + esc(child.id) + '">Скачать</button>'
+        ? '<button type="button" class="open-btn" data-read="' + esc(child.id) + '">Смотреть видео</button>'
         : '<button type="button" class="guide-btn" data-guide="' + esc(child.id) + '">Как пользоваться</button><button type="button" class="open-btn" data-read="' + esc(child.id) + '">Открыть материал</button><button type="button" data-download="' + esc(child.id) + '">Скачать</button>';
       return '<article class="modal-row file-row"><div class="row-main"><span class="row-icon">' + icon +
         '</span><span class="row-copy"><strong>' + esc(child.title) + '</strong><small>' + esc(child.type) +
@@ -283,7 +283,8 @@
   function viewerToolbar(file) {
     return '<div class="viewer-toolbar"><div><h3 class="viewer-title">' + esc(file.title) +
       '</h3><div class="viewer-meta">' + esc(file.type) + ' · ' + formatSize(file.bytes) +
-      '</div></div><div class="viewer-toolbar-actions doc-toolbar"><button type="button" data-download="' + esc(file.id) + '">Скачать оригинал ↓</button>' +
+      '</div></div><div class="viewer-toolbar-actions doc-toolbar">' +
+      (file.type !== "MP4" ? '<button type="button" data-download="' + esc(file.id) + '">Скачать оригинал ↓</button>' : '') +
       (file.type === "MP4" ? '<button type="button" data-video-toggle>▶ Воспроизвести</button>' : '') +
       '<button type="button" data-view-back>← К папке</button></div></div>';
   }
