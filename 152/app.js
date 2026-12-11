@@ -94,7 +94,7 @@
     setStatus("Загружаем структуру папок и список документов…");
     $$("#categoryGrid [data-root]").forEach(button => { button.disabled = true; });
     try {
-      const version = "20261211-course-order1";
+      const version = "20261211-bonus-reorg1";
       const [catalogResponse, hierarchyResponse] = await Promise.all([
         fetch("catalog.json?v=" + version, { cache: "no-cache" }),
         fetch("hierarchy.json?v=" + version, { cache: "no-cache" })
@@ -152,10 +152,10 @@
 
     $("#modalTitle").textContent = folderStack.length ? currentNode.name : ROOT_LABELS[activeRootIndex];
     $("#modalDesc").textContent = folderStack.length
-      ? "Папки и файлы расположены в исходной последовательности."
+      ? (currentNode.description || "Выберите нужный материал в этом подразделе.")
       : ROOT_DESCRIPTIONS[activeRootIndex];
-    $("#modalCount").textContent = countFiles(currentNode) + " файлов · " + countDirect(currentNode) + " элементов";
-    $("#modalEyebrow").textContent = "ИСХОДНАЯ СТРУКТУРА КОМПЛЕКТА";
+    $("#modalCount").textContent = countFiles(currentNode) + " материалов · " + countDirect(currentNode) + " элементов";
+    $("#modalEyebrow").textContent = activeRootIndex === 2 ? "ТЕМАТИЧЕСКАЯ БИБЛИОТЕКА" : "МАТЕРИАЛЫ РАЗДЕЛА";
     $("#videoPlayer").hidden = true;
     $("#modalItems").hidden = false;
 
