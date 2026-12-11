@@ -202,7 +202,7 @@
     activeRootIndex = index;
     currentNode = root;
     folderStack = [];
-    stopViewer();
+    closeViewer();
     $("#modal").hidden = false;
     $("#modal").setAttribute("aria-hidden", "false");
     document.body.classList.add("section-open");
@@ -213,7 +213,7 @@
   function openFolder(id) {
     const folder = folderRefs.get(String(id));
     if (!folder) return;
-    stopViewer();
+    closeViewer();
     folderStack.push(currentNode);
     currentNode = folder;
     renderFolder();
