@@ -382,6 +382,7 @@
     const baseViewport = page.getViewport({ scale: 1 });
     const fit = Math.min(1.35, Math.max(0.45, (wrap.clientWidth - 28) / baseViewport.width));
     const viewport = page.getViewport({ scale: fit * pdfZoom });
+    item.style.minHeight = Math.ceil(viewport.height + 45) + "px";
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.floor(viewport.width * ratio);
     canvas.height = Math.floor(viewport.height * ratio);
@@ -450,9 +451,19 @@
       if ("IntersectionObserver" in window) {
         pdfPageObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
             const pageNumber = Number(entry.target.dataset.pdfPage);
             if (!Number.isInteger(pageNumber)) return;
+            if (!entry.isIntersecting) {
+              if (pdfRenderedPages.has(pageNumber)) {
+                const item = entry.target;
+                item.style.minHeight = item.offsetHeight + "px";
+                const canvas = item.querySelector("canvas");
+                if (canvas) canvas.remove();
+                item.classList.remove("pdf-page-ready");
+                pdfRenderedPages.delete(pageNumber);
+              }
+              return;
+            }
             pdfPage = pageNumber;
             $("#pdfPageInfo").textContent = "Страница " + pageNumber + " / " + totalPages;
             queuePdfPage(pageNumber, generation);
