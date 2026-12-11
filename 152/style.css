@@ -237,3 +237,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
  .pdf-controls{position:sticky;top:0}
  .pdf-scroll-hint{font-size:11px}
 }
+
+
+/* Final learning-page polish and accessible video transport controls. */
+.learning-notice{align-items:flex-start;gap:16px}
+.learning-notice>div{min-width:0}
+.learning-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.learning-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:11px 15px;border:1px solid #45617a;border-radius:10px;background:#ffffff08;color:#edf6ff;text-decoration:none;font-size:12px;font-weight:850;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.learning-action.primary{background:var(--green);border-color:var(--green);color:#07111f}
+.learning-action:hover{transform:translateY(-1px);border-color:var(--green);text-decoration:none}
+.learning-action:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.vpn-hint{margin-top:15px!important;padding:10px 12px;border:1px solid #68d9ed30;border-radius:9px;background:#68d9ed0c;color:#b9dce6!important;font-size:11px!important;line-height:1.6}
+.viewer-toolbar-actions [data-video-seek],.viewer-toolbar-actions [data-video-fullscreen]{min-width:92px}
+.video-frame{outline:none;object-fit:contain}
+.video-frame:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(max-width:600px){
+ .learning-actions{display:grid;grid-template-columns:1fr}
+ .learning-action{width:100%;min-height:46px;font-size:13px}
+ .viewer-toolbar-actions [data-video-seek],.viewer-toolbar-actions [data-video-fullscreen]{flex:1 1 40%;min-width:0}
+}
