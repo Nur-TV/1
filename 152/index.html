@@ -1,10 +1,120 @@
-<!doctype html><html lang="ru"><head>
-<meta name="robots" content="noindex, nofollow, noarchive, nosnippet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><meta name="description" content="Nur-AI — библиотека нейросетей, промптов и практических материалов."><title>Nur-AI — библиотека искусственного интеллекта</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1"><link rel="stylesheet" href="style.css?v=20261211-restore-shared2"></head><body data-tv-mode="premium">
-<header class="topbar"><a class="brand" href="#" data-page="home"><span class="brand-mark">N</span><span>Nur<span class="accent">-AI</span><small>ПРАКТИЧЕСКАЯ БИБЛИОТЕКА</small></span></a><nav><button data-page="home" class="active">Главная</button></nav><span class="status">● БАЗА МАТЕРИАЛОВ</span></header>
-<main><section class="page active" id="page-home"><div class="hero wrap"><div><div class="eyebrow">ВАША AI-МАСТЕРСКАЯ</div><h1>Работайте с AI.<br><em>Уверенно и системно.</em></h1><p>Весь комплект разложен по трём исходным папкам. Открывайте разделы по порядку, переходите во вложенные папки, смотрите материалы и скачивайте только то, что нужно.</p><div class="actions"><button class="primary" data-root="0">Открыть 1-й сервис →</button><button class="secondary" data-root="2">Перейти к бонусам</button></div><div class="stats"><b>3 <small>исходные папки</small></b><b>460 <small>документов</small></b><b>PDF + DOCX <small>просмотр на сайте</small></b></div></div><div class="hero-art"><div class="art-panel"><small>NEURAL WORKSPACE · ONLINE</small><strong>N<span>AI</span></strong><hr><small>IDEAS → PROMPTS → RESULTS</small><div class="pills"><i>LEARN</i><i>CREATE</i><i>GROW</i></div></div></div></div><div class="wrap"><div class="must-watch-home"><div class="must-watch-mark">!</div><div><strong>ВАЖНО — СНАЧАЛА ПОСМОТРИТЕ ОБУЧАЮЩЕЕ ВИДЕО ПОЛНОСТЬЮ</strong><p>В видео от начала до конца собрана вся необходимая информация: показан порядок работы, возможности сервиса и ответы на основные вопросы. Пожалуйста, внимательно изучите его и материалы на сайте перед обращением с вопросами — это поможет быстрее во всём разобраться.</p></div></div></div><div class="wrap"><div class="heading"><div class="eyebrow">ИСХОДНАЯ СТРУКТУРА</div><h2>Выберите нужную папку</h2><p>Четыре понятных действия: три раздела с материалами и скачивание полного архива.</p></div><div class="home-folders" id="homeFolders">Загружаем исходные папки…</div></div></section>
-<section class="page" id="page-services"><div class="pagehead wrap"><div class="eyebrow">ПЛАТФОРМЫ И ИНСТРУМЕНТЫ</div><h1>AI-сервисы</h1><p>Начните с руководств и ознакомьтесь с дополнительными материалами каждой платформы.</p></div><div class="wrap" id="serviceCards">Загружаем материалы…</div></section>
-<section class="page" id="page-library"><div class="pagehead wrap"><div class="eyebrow">БИБЛИОТЕКА ЗНАНИЙ</div><h1>Выберите направление</h1><p>22 тематических раздела. Внутри — документы, сгруппированные по темам.</p></div><div class="wrap"><label class="search">⌕ <input id="search" placeholder="Поиск по материалам, темам и названиям…"></label><div class="categories" id="allCategories">Загружаем каталог…</div><section id="searchResults" hidden><h2>Результаты поиска <small id="resultCount"></small></h2><div id="resultCards" class="results"></div></section></div></section>
-<section class="page" id="page-archive"><div class="pagehead wrap"><div class="eyebrow">ОРИГИНАЛЬНЫЕ МАТЕРИАЛЫ</div><h1>Полный комплект</h1><p>Сохраните исходный архив максимального тарифа.</p></div><div class="wrap archive"><div class="zip">ZIP</div><div><div class="eyebrow">ЕДИНЫЙ АРХИВ</div><h2>Материалы Nur-AI</h2><p>Оригинальный ZIP-архив · около 364 МБ. Документы, бонусы и видеоуроки.</p><ul><li>460 документов в каталоге</li><li>PDF и DOCX</li><li>Дополнительные материалы и видео</li></ul><a class="primary download" href="https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/_._.zip">Скачать полный архив ↓</a></div></div><div class="wrap archive-note"><b>Как открыть архив</b><p>После загрузки распакуйте ZIP стандартным архиватором или файловым менеджером. Документы также доступны на сайте для просмотра без обязательного скачивания.</p></div></section></main>
-<footer><div class="wrap">Nur<span class="accent">-AI</span> <small>Библиотека знаний и практических материалов по искусственному интеллекту.</small></div></footer>
-<div id="modal" class="backdrop modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><header><div><div class="eyebrow" id="modalEyebrow">БИБЛИОТЕКА NUR-AI</div><h2 id="modalTitle">Материалы</h2><p id="modalDesc"></p></div><button id="modalClose" class="close">← К разделам</button></header><div class="modal-scroll"><div id="videoPlayer" hidden></div><div id="modalItems"></div></div><footer><span id="modalCount"></span><button id="sectionBackBottom" class="secondary">← К разделам</button></footer></section></div>
-<script src="https://unpkg.com/mammoth@1.9.0/mammoth.browser.min.js"></script><script src="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js?v=20261211-restore-shared2"></script><script>if(window.pdfjsLib){window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js";}</script><script src="app.js?v=20261211-modal-rebuild1"></script><script src="../shared/tv-remote.js?v=20261210-unified1"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08111f">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+  <meta name="description" content="Nur-AI — библиотека нейросетей, промптов и практических материалов.">
+  <title>Nur-AI — практическая библиотека</title>
+  <link rel="stylesheet" href="style.css?v=20261211-rebuild1">
+  <link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
+</head>
+<body data-tv-mode="premium">
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Nur-AI — главная">
+      <span class="brand-mark">N</span>
+      <span>Nur<span class="accent">-AI</span><small>ПРАКТИЧЕСКАЯ БИБЛИОТЕКА</small></span>
+    </a>
+    <div class="top-status"><span class="status-dot"></span> БИБЛИОТЕКА МАТЕРИАЛОВ</div>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">ВАША AI-МАСТЕРСКАЯ</div>
+        <h1>Работайте с AI.<br><em>Уверенно и системно.</em></h1>
+        <p>Три исходных раздела, вложенные папки и документы из комплекта. Открывайте материалы прямо на сайте или скачивайте оригиналы.</p>
+        <div class="hero-facts">
+          <div><b>3</b><span>основных раздела</span></div>
+          <i></i>
+          <div><b>460</b><span>документов PDF и DOCX</span></div>
+          <i></i>
+          <div><b>1</b><span>обучающее видео</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-panel">
+          <small>NEURAL WORKSPACE · ONLINE</small>
+          <strong>N<span>AI</span></strong>
+          <hr>
+          <small>IDEAS → PROMPTS → RESULTS</small>
+          <div class="pills"><i>LEARN</i><i>CREATE</i><i>GROW</i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap notice-strip">
+      <span class="notice-icon" aria-hidden="true">!</span>
+      <div>
+        <strong>ВАЖНО — НАЧНИТЕ С ОБУЧАЮЩЕГО ВИДЕО</strong>
+        <p>В первом разделе откройте папку «00. ОБЯЗАТЕЛЬНО: обучающее видео» и посмотрите ролик полностью. Затем изучайте документы по порядку.</p>
+      </div>
+    </section>
+
+    <section class="wrap catalog-section" aria-labelledby="catalogTitle">
+      <div class="section-head">
+        <div><div class="eyebrow">ИСХОДНАЯ СТРУКТУРА КОМПЛЕКТА</div><h2 id="catalogTitle">Выберите нужный раздел</h2></div>
+        <p>Порядок папок и документов сохранён по исходной структуре архива.</p>
+      </div>
+
+      <div class="category-grid" id="categoryGrid">
+        <button class="category-card c-service" data-root="0" disabled>
+          <span class="cat-icon">01</span><span class="cat-count">ПЛАТФОРМА №1</span>
+          <strong>1-й сервис</strong><small>Обучающее видео, инструкции и рабочие материалы</small><span class="cat-arrow">↗</span>
+        </button>
+        <button class="category-card c-service2" data-root="1" disabled>
+          <span class="cat-icon">02</span><span class="cat-count">ПЛАТФОРМА №2</span>
+          <strong>2-й сервис</strong><small>Рекомендации, ссылки и дополнительные материалы</small><span class="cat-arrow">↗</span>
+        </button>
+        <button class="category-card c-bonus" data-root="2" disabled>
+          <span class="cat-icon">✦</span><span class="cat-count">БИБЛИОТЕКА ЗНАНИЙ</span>
+          <strong>3-я папка с бонусами</strong><small>AI-навигатор и тематические промпты по направлениям</small><span class="cat-arrow">↗</span>
+        </button>
+        <a class="category-card c-archive" id="archiveDownload"
+           href="https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/_._.zip"
+           data-archive-download>
+          <span class="cat-icon">ZIP</span><span class="cat-count">ПОЛНЫЙ КОМПЛЕКТ</span>
+          <strong>Скачать весь архив</strong><small>Оригинальный архив · около 364 МБ</small><span class="cat-arrow">↓</span>
+        </a>
+      </div>
+      <div id="loadStatus" class="load-status" role="status" aria-live="polite">Загружаем структуру папок и список документов…</div>
+      <button id="retryLoad" class="secondary retry-button" hidden>Повторить загрузку</button>
+    </section>
+
+    <section class="wrap archive-note">
+      <strong>Как открыть полный архив</strong>
+      <p>После загрузки распакуйте ZIP стандартным архиватором или файловым менеджером. Документы также доступны на сайте для просмотра без обязательного скачивания.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Nur<span class="accent">-AI</span><small>Библиотека знаний и практических материалов по искусственному интеллекту.</small></div>
+  </footer>
+
+  <div class="modal-backdrop" id="modal" hidden aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <div class="modal-heading">
+          <div class="eyebrow" id="modalEyebrow">БИБЛИОТЕКА NUR-AI</div>
+          <h2 id="modalTitle">Материалы</h2>
+          <p id="modalDesc"></p>
+        </div>
+        <button id="modalClose" class="modal-close" type="button">← К разделам</button>
+      </header>
+      <div class="modal-scroll" id="modalScroll">
+        <div id="videoPlayer" hidden></div>
+        <div id="modalItems"></div>
+      </div>
+      <footer class="modal-footer">
+        <span id="modalCount"></span>
+        <button id="sectionBackBottom" class="secondary" type="button">← Назад</button>
+      </footer>
+    </section>
+  </div>
+
+  <script src="app.js?v=20261211-rebuild1"></script>
+  <script src="../shared/tv-remote.js?v=20261210-unified1"></script>
+</body>
+</html>
