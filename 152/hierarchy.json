@@ -6,6 +6,22 @@
       "children": [
         {
           "kind": "file",
+          "id": "video-001",
+          "title": "Обучающее видео по работе с 1-м сервисом",
+          "type": "MP4",
+          "bytes": 129726357,
+          "path": "https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/1-.mp4"
+        },
+        {
+          "kind": "file",
+          "id": "003",
+          "title": "Руководство пользования (1-й сервис). Обязательно изучите!",
+          "type": "PDF",
+          "bytes": 350590,
+          "path": "files/doc-003.pdf"
+        },
+        {
+          "kind": "file",
           "id": "001",
           "title": "Prompt Builder PRO",
           "type": "DOCX",
@@ -21,34 +37,12 @@
           "path": "files/doc-004.pdf"
         },
         {
-          "kind": "folder",
-          "name": "00. ОБЯЗАТЕЛЬНО: обучающее видео",
-          "children": [
-            {
-              "kind": "file",
-              "id": "video-001",
-              "title": "Обучающее видео по работе с 1-м сервисом",
-              "type": "MP4",
-              "bytes": 129726357,
-              "path": "https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/1-.mp4"
-            }
-          ]
-        },
-        {
           "kind": "file",
           "id": "002",
           "title": "Промпты для наглядного теста возможностей Arena.ai",
           "type": "DOCX",
           "bytes": 18352,
           "path": "files/doc-002.docx"
-        },
-        {
-          "kind": "file",
-          "id": "003",
-          "title": "Руководство пользования (1-й сервис). Обязательно изучите!",
-          "type": "PDF",
-          "bytes": 350590,
-          "path": "files/doc-003.pdf"
         }
       ]
     },
