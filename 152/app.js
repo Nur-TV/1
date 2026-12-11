@@ -29,8 +29,8 @@
 
   const ROOT_LABELS = ["1-й сервис", "2-й сервис", "3-я папка с бонусами"];
   const ROOT_DESCRIPTIONS = [
-    "Обучающее видео, руководства и материалы первого AI-сервиса.",
-    "Видео-пример работы, рекомендации и ссылки для второго AI-сервиса.",
+    "Видеоурок расположен первым. Посмотрите его, затем переходите к руководству и дополнительным материалам.",
+    "Видео-пример расположен первым. Сначала посмотрите демонстрацию, затем изучите рекомендации и дополнительные материалы.",
     "AI-навигатор и тематическая библиотека промптов."
   ];
 
@@ -94,7 +94,7 @@
     setStatus("Загружаем структуру папок и список документов…");
     $$("#categoryGrid [data-root]").forEach(button => { button.disabled = true; });
     try {
-      const version = "20261211-bonus-reorg1";
+      const version = "20261211-final-polish1";
       const [catalogResponse, hierarchyResponse] = await Promise.all([
         fetch("catalog.json?v=" + version, { cache: "no-cache" }),
         fetch("hierarchy.json?v=" + version, { cache: "no-cache" })
@@ -294,15 +294,16 @@
       '</h3><div class="viewer-meta">' + esc(file.type) + ' · ' + formatSize(file.bytes) +
       '</div></div><div class="viewer-toolbar-actions doc-toolbar">' +
       (file.type !== "MP4" ? '<button type="button" data-download="' + esc(file.id) + '">Скачать оригинал ↓</button>' : '') +
-      (file.type === "MP4" ? '<button type="button" data-video-toggle>▶ Воспроизвести</button>' : '') +
+      (file.type === "MP4" ? '<button type="button" data-video-toggle aria-label="Воспроизвести или поставить на паузу">▶ Воспроизвести</button><button type="button" data-video-seek="-10" aria-label="Перемотать назад на 10 секунд">↶ 10 сек.</button><button type="button" data-video-seek="10" aria-label="Перемотать вперёд на 10 секунд">10 сек. ↷</button><button type="button" data-video-fullscreen aria-label="Полный экран">⛶ Полный экран</button>' : '') +
       '<button type="button" data-view-back>← К папке</button></div></div>';
   }
 
   function showViewerError(message, file) {
     const host = $("#videoPlayer");
-    const link = file ? '<p><a class="viewer-download" href="' + esc(fileUrl(file)) + '" download>Скачать оригинал</a></p>' : "";
+    const link = file && file.type !== "MP4" ? '<p><a class="viewer-download" href="' + esc(fileUrl(file)) + '" download>Скачать оригинал</a></p>' : "";
     const box = document.createElement("div");
     box.className = "viewer-error";
+    if (file && file.type === "MP4") message = "Не удалось загрузить видео. Проверьте подключение к интернету, при необходимости включите VPN и попробуйте открыть ролик ещё раз.";
     const nativePdf = file && file.type === "PDF"
       ? '<iframe class="pdf-fallback" title="Просмотр PDF" src="' + esc(fileUrl(file)) + '#toolbar=1&navpanes=0"></iframe>'
       : "";
@@ -543,7 +544,15 @@
       video.controls = true;
       video.playsInline = true;
       video.preload = "metadata";
+      video.controlsList = "nodownload";
+      video.disablePictureInPicture = true;
+      video.tabIndex = 0;
+      video.setAttribute("aria-label", file.title);
       video.src = fileUrl(file);
+      const playButton = $("#videoPlayer").querySelector("[data-video-toggle]");
+      video.addEventListener("play", () => { if (playButton) playButton.textContent = "Ⅱ Пауза"; });
+      video.addEventListener("pause", () => { if (playButton) playButton.textContent = "▶ Воспроизвести"; });
+      video.addEventListener("ended", () => { if (playButton) playButton.textContent = "↻ Повторить"; });
       video.addEventListener("error", () => {
         if (generation === viewerGeneration) showViewerError("Браузер не смог воспроизвести видео. Скачайте оригинал и откройте его в видеоплеере.", file);
       }, { once: true });
@@ -667,15 +676,43 @@
         event.preventDefault();
         const video = $("#videoPlayer").querySelector("video");
         if (video) {
-          if (video.paused) {
+          if (video.paused || video.ended) {
+            if (video.ended) video.currentTime = 0;
             const play = video.play();
             if (play && play.catch) play.catch(showActionError);
-            button.textContent = "Пауза";
           } else {
             video.pause();
-            button.textContent = "Продолжить";
           }
-          focusElement(video);
+          focusElement(button);
+        }
+        return;
+      }
+
+      button = elementFromEvent(event, "[data-video-seek]");
+      if (button) {
+        event.preventDefault();
+        const video = $("#videoPlayer").querySelector("video");
+        if (video && Number.isFinite(video.duration)) {
+          const delta = Number(button.dataset.videoSeek) || 0;
+          video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + delta));
+          focusElement(button);
+        }
+        return;
+      }
+
+      button = elementFromEvent(event, "[data-video-fullscreen]");
+      if (button) {
+        event.preventDefault();
+        const video = $("#videoPlayer").querySelector("video");
+        if (video) {
+          if (document.fullscreenElement) {
+            document.exitFullscreen().catch(showActionError);
+          } else if (video.requestFullscreen) {
+            video.requestFullscreen().catch(showActionError);
+          } else if (video.webkitEnterFullscreen) {
+            video.webkitEnterFullscreen();
+          }
+          focusElement(button);
         }
         return;
       }
