@@ -94,7 +94,7 @@
     setStatus("Загружаем структуру папок и список документов…");
     $$("#categoryGrid [data-root]").forEach(button => { button.disabled = true; });
     try {
-      const version = "20261211-videos-pdf2";
+      const version = "20261211-course-order1";
       const [catalogResponse, hierarchyResponse] = await Promise.all([
         fetch("catalog.json?v=" + version, { cache: "no-cache" }),
         fetch("hierarchy.json?v=" + version, { cache: "no-cache" })
@@ -117,7 +117,7 @@
         throw new Error("Проверка комплекта не пройдена: число документов и видео не совпадает с каталогом.");
       }
       $$("#categoryGrid [data-root]").forEach(button => { button.disabled = false; });
-      setStatus("Готово: 3 раздела, 460 документов и " + videos + " видео. Порядок исходных папок сохранён.");
+      setStatus("Готово: 3 раздела, " + CATALOG.length + " документов и " + videos + " обучающих видео.");
     } catch (error) {
       setStatus("Не удалось загрузить каталог. " + (error.message || "Проверьте интернет и повторите попытку."), true);
     }
@@ -161,7 +161,16 @@
 
     folderRefs.clear();
     nextFolderId = 0;
-    const children = currentNode.children || [];
+    const children = [...(currentNode.children || [])];
+    if (activeRootIndex === 2) {
+      const natural = new Intl.Collator("ru", { numeric: true, sensitivity: "base" });
+      children.sort((a, b) => {
+        if (a.kind === "folder" && b.kind === "folder") return natural.compare(a.name, b.name);
+        if (a.kind === "folder") return -1;
+        if (b.kind === "folder") return 1;
+        return 0;
+      });
+    }
     const rows = children.map(child => {
       if (child.kind === "folder") {
         const id = String(++nextFolderId);
