@@ -1,0 +1,59 @@
+name: Inspect original Nur-AI source archives
+
+on:
+  push:
+    paths:
+      - ".github/workflows/inspect-nurtv-ai-archives.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download original archives from the existing GitHub release
+        run: |
+          set -euo pipefail
+          mkdir -p source
+          curl -L --fail --retry 3 "https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/D.zip" -o source/D.zip
+          curl -L --fail --retry 3 "https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/_._.zip" -o source/full-source.zip
+          ls -lh source
+
+      - name: Inspect archive trees without changing the source files
+        run: |
+          python - <<'PY'
+          import json, zipfile
+          from pathlib import Path
+          out = Path("report")
+          out.mkdir()
+          records = []
+          lines = []
+          for archive in [Path("source/D.zip"), Path("source/full-source.zip")]:
+              lines.append(f"ARCHIVE: {archive.name} ({archive.stat().st_size} bytes)")
+              with zipfile.ZipFile(archive) as z:
+                  entries = z.infolist()
+                  files = [x for x in entries if not x.is_dir()]
+                  dirs = sorted({"/".join(x.filename.replace("\\","/").split("/")[:i]) for x in entries for i in range(1,len(x.filename.replace("\\","/").split("/")))})
+                  lines.append(f"  entries={len(entries)} files={len(files)} directories={len(dirs)}")
+                  rows = []
+                  for x in entries:
+                      row = {"path": x.filename, "size": x.file_size, "compressed": x.compress_size, "is_dir": x.is_dir()}
+                      rows.append(row)
+                      if x.is_dir() or len(rows) <= 10000:
+                          lines.append(("  DIR  " if x.is_dir() else "  FILE ") + x.filename + ("" if x.is_dir() else f" [{x.file_size} bytes]"))
+                  records.append({"archive":archive.name,"entry_count":len(entries),"file_count":len(files),"entries":rows})
+              lines.append("")
+          (out/"archive-manifest.txt").write_text("\n".join(lines),encoding="utf-8")
+          (out/"archive-manifest.json").write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding="utf-8")
+          print("\n".join(lines[:100]))
+          PY
+
+      - name: Upload archive inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: nurtv-ai-original-archive-inventory
+          path: report/
+          retention-days: 14
+          if-no-files-found: error
