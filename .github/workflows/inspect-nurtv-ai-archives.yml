@@ -43,8 +43,8 @@ jobs:
           prompts=next(x for x in bonus["children"] if "промпт" in x["name"].casefold())
           current_top=[x["name"] for x in prompts["children"]]
           def key(s):
-              import re
-              return norm(re.sub(r"^\d+\.\\s*","",s))
+              parts=s.split(".",1)
+              return norm(parts[1].strip() if len(parts)==2 and parts[0].strip().isdigit() else s)
           original_keys={key(x):x for x in original_top}
           current_keys={key(x):x for x in current_top}
           missing_dirs=[v for k,v in original_keys.items() if k not in current_keys]
