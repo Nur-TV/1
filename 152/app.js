@@ -3,7 +3,6 @@
 
   const $ = selector => document.querySelector(selector);
   const $$ = selector => Array.from(document.querySelectorAll(selector));
-  const ARCHIVE_URL = "https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/_._.zip";
   const PDF_JS_URL = "https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js";
   const PDF_WORKER_URL = "https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
   const MAMMOTH_URL = "https://unpkg.com/mammoth@1.9.0/mammoth.browser.min.js";
@@ -27,7 +26,6 @@
   let viewerGeneration = 0;
   let pdfScriptPromise = null;
   let mammothScriptPromise = null;
-  let archiveTrigger = null;
 
   const ROOT_LABELS = ["1-й сервис", "2-й сервис", "3-я папка с бонусами"];
   const ROOT_DESCRIPTIONS = [
@@ -189,13 +187,6 @@
       '<div class="tree-list">' + (rows || '<div class="empty-folder">В этой папке пока нет файлов.</div>') + '</div>';
     // Never inherit a stale scroll offset from the parent folder.
     $("#modalScroll").scrollTop = 0;
-  }
-
-  function openArchiveConfirm(trigger) {
-    archiveTrigger = trigger || document.activeElement;
-    $("#archiveConfirm").hidden = false;
-    $("#archiveConfirm").setAttribute("aria-hidden", "false");
-    focusElement($("#archiveCancel"));
   }
 
   function closeArchiveConfirm() {
@@ -621,13 +612,7 @@
 
   document.addEventListener("click", event => {
     try {
-      let button = elementFromEvent(event, "[data-archive-download]");
-      if (button) {
-        if (!window.confirm("Полный архив весит около 364 МБ. Скачать весь комплект сейчас?")) event.preventDefault();
-        return;
-      }
-
-      button = elementFromEvent(event, "[data-root]");
+      let button = elementFromEvent(event, "[data-root]");
       if (button) {
         event.preventDefault();
         if (button.disabled) return;
@@ -711,10 +696,6 @@
     }
   });
 
-  $("#archiveConfirm").addEventListener("click", event => {
-    if (event.target === $("#archiveConfirm")) closeArchiveConfirm();
-  });
-
   $("#modal").addEventListener("click", event => {
     if (event.target === $("#modal")) {
       if (!$("#videoPlayer").hidden) { closeViewer(); focusCurrent(); }
@@ -725,11 +706,6 @@
 
   document.addEventListener("keydown", event => {
     if (event.key !== "Escape") return;
-    if (!$("#archiveConfirm").hidden) {
-      event.preventDefault();
-      closeArchiveConfirm();
-      return;
-    }
     if (!$("#modal").hidden) {
       event.preventDefault();
       goBack();
