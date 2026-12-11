@@ -259,9 +259,8 @@
   function viewerToolbar(file) {
     return '<div class="viewer-toolbar"><div><h3 class="viewer-title">' + esc(file.title) +
       '</h3><div class="viewer-meta">' + esc(file.type) + ' · ' + formatSize(file.bytes) +
-      '</div></div><div class="viewer-toolbar-actions"><button type="button" data-view-back>← К папке</button>' +
-      '<a class="viewer-download" href="' + esc(fileUrl(file)) + '" download="' +
-      esc(String(file.path).split("/").pop()) + '">Скачать оригинал ↓</a></div></div>';
+      '</div></div><div class="viewer-toolbar-actions doc-toolbar"><button type="button" data-download="' + esc(file.id) + '">Скачать оригинал ↓</button>' +
+      '<button type="button" data-view-back>← К папке</button></div></div>';
   }
 
   function showViewerError(message, file) {
