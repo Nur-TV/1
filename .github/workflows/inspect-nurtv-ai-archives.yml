@@ -13,47 +13,71 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v4
       - name: Download original archives from the existing GitHub release
         run: |
           set -euo pipefail
           mkdir -p source
           curl -L --fail --retry 3 "https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/D.zip" -o source/D.zip
           curl -L --fail --retry 3 "https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/_._.zip" -o source/full-source.zip
-          ls -lh source
 
-      - name: Inspect archive trees without changing the source files
+      - name: Compare original archive with the website catalog and hierarchy
         run: |
           python - <<'PY'
-          import json, zipfile
+          import json, zipfile, unicodedata
           from pathlib import Path
-          out = Path("report")
-          out.mkdir()
-          records = []
-          lines = []
-          for archive in [Path("source/D.zip"), Path("source/full-source.zip")]:
-              lines.append(f"ARCHIVE: {archive.name} ({archive.stat().st_size} bytes)")
-              with zipfile.ZipFile(archive) as z:
-                  entries = z.infolist()
-                  files = [x for x in entries if not x.is_dir()]
-                  dirs = sorted({"/".join(x.filename.replace("\\","/").split("/")[:i]) for x in entries for i in range(1,len(x.filename.replace("\\","/").split("/")))})
-                  lines.append(f"  entries={len(entries)} files={len(files)} directories={len(dirs)}")
-                  rows = []
-                  for x in entries:
-                      row = {"path": x.filename, "size": x.file_size, "compressed": x.compress_size, "is_dir": x.is_dir()}
-                      rows.append(row)
-                      if x.is_dir() or len(rows) <= 10000:
-                          lines.append(("  DIR  " if x.is_dir() else "  FILE ") + x.filename + ("" if x.is_dir() else f" [{x.file_size} bytes]"))
-                  records.append({"archive":archive.name,"entry_count":len(entries),"file_count":len(files),"entries":rows})
-              lines.append("")
-          (out/"archive-manifest.txt").write_text("\n".join(lines),encoding="utf-8")
-          (out/"archive-manifest.json").write_text(json.dumps(records,ensure_ascii=False,indent=2),encoding="utf-8")
-          print("\n".join(lines[:100]))
+          from collections import Counter
+          archive=Path("source/full-source.zip")
+          with zipfile.ZipFile(archive) as z:
+              entries=z.infolist()
+          root="Материалы (максимальный тариф)/БОНУСЫ (AI сервисы + Промпты)/Промпты/"
+          originals=[x for x in entries if not x.is_dir() and x.filename.startswith(root)]
+          def norm(s):
+              return " ".join(unicodedata.normalize("NFC",s).replace("\\","/").strip().casefold().split())
+          catalog=json.loads(Path("152/catalog.json").read_text(encoding="utf-8"))["items"]
+          current={norm(x["title"]) for x in catalog}
+          missing=[x.filename for x in originals if norm(Path(x.filename).stem) not in current]
+          original_top=sorted({x.filename[len(root):].split("/")[0] for x in entries if x.filename.startswith(root) and x.filename[len(root):]})
+          hierarchy=json.loads(Path("152/hierarchy.json").read_text(encoding="utf-8"))
+          bonus=next(x for x in hierarchy["roots"] if "бонус" in x["name"].casefold())
+          prompts=next(x for x in bonus["children"] if "промпт" in x["name"].casefold())
+          current_top=[x["name"] for x in prompts["children"]]
+          def key(s):
+              import re
+              return norm(re.sub(r"^\d+\.\\s*","",s))
+          original_keys={key(x):x for x in original_top}
+          current_keys={key(x):x for x in current_top}
+          missing_dirs=[v for k,v in original_keys.items() if k not in current_keys]
+          extra_dirs=[v for k,v in current_keys.items() if k not in original_keys]
+          out=Path("report");out.mkdir(exist_ok=True)
+          lines=[
+           f"Original prompt documents: {len(originals)}",
+           f"Website catalog documents: {len(catalog)}",
+           f"Prompt documents absent from catalog by filename: {len(missing)}",
+           f"Original top-level prompt folders: {len(original_top)}",
+           f"Website top-level prompt folders: {len(current_top)}",
+           f"Missing top-level folders: {len(missing_dirs)}",
+           "",
+           "MISSING TOP-LEVEL FOLDERS:",*missing_dirs,
+           "",
+           "PROMPT FILES ABSENT FROM WEBSITE CATALOG:",*missing,
+           "",
+           "WEBSITE TOP-LEVEL FOLDERS:",*current_top
+          ]
+          (out/"comparison-report.txt").write_text("\n".join(lines),encoding="utf-8")
+          (out/"comparison-report.json").write_text(json.dumps({
+           "original_prompt_documents":len(originals),"website_catalog_documents":len(catalog),
+           "missing_prompt_documents":missing,"original_top_level_folders":original_top,
+           "website_top_level_folders":current_top,"missing_top_level_folders":missing_dirs,
+           "extra_top_level_folders":extra_dirs
+          },ensure_ascii=False,indent=2),encoding="utf-8")
+          print("\n".join(lines[:40]))
           PY
 
-      - name: Upload archive inventory
+      - name: Upload source comparison report
         uses: actions/upload-artifact@v4
         with:
-          name: nurtv-ai-original-archive-inventory
+          name: nurtv-ai-source-vs-site-comparison
           path: report/
           retention-days: 14
           if-no-files-found: error
