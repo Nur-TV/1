@@ -1,0 +1,175 @@
+name: Rebuild Nur-AI from original source
+on:
+  push:
+    paths:
+      - ".github/workflows/rebuild-nur-ai.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download original archive
+        run: |
+          curl -L --fail --retry 3 "https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/_._.zip" -o /tmp/source.zip
+      - name: Rebuild complete catalog and hierarchy
+        run: |
+          cat > /tmp/rebuild.py <<'PY'
+          import zipfile, json, os, re, shutil, unicodedata
+          from pathlib import PurePosixPath
+          ROOT="Материалы (максимальный тариф)/"
+          PROMPTS=ROOT+"БОНУСЫ (AI сервисы + Промпты)/Промпты/"
+          BASE="152"
+          with open(BASE+"/catalog.json",encoding="utf-8") as f: old=json.load(f)
+          old_items=old["items"]
+          def norm(s):
+              s=unicodedata.normalize("NFKC",s).casefold()
+              s=re.sub(r"\.(pdf|docx|mp4)$","",s)
+              return re.sub(r"[^0-9a-zа-яё]+","",s)
+          by_name={}
+          for x in old_items:
+              by_name.setdefault(norm(x["title"]),[]).append(x)
+          used=set()
+          next_id=max(int(x["id"]) for x in old_items)+1
+          catalog=[]
+          roots={}
+          def folder(parent,name):
+              for c in parent["children"]:
+                  if c["kind"]=="folder" and c["name"]==name: return c
+              n={"kind":"folder","name":name,"children":[]}
+              parent["children"].append(n); return n
+          def add_file(parent, item):
+              parent["children"].append(item)
+          def file_record(zname, zinfo, section, sub, is_prompt=False):
+              nonlocal_dummy=None
+              global next_id
+              name=PurePosixPath(zname).name
+              ext=PurePosixPath(name).suffix.lower()
+              title=PurePosixPath(name).stem
+              match=None
+              candidates=by_name.get(norm(title),[])
+              for c in candidates:
+                  if c["id"] not in used and c["type"]==ext[1:].upper():
+                      match=c; break
+              if match:
+                  used.add(match["id"])
+                  item=dict(match)
+                  item["title"]=title
+                  item["section"]=section
+                  item["sub"]=sub
+              else:
+                  ident=f"{next_id:03d}"; next_id+=1
+                  rel=f"files/doc-{ident}.{ext[1:]}"
+                  os.makedirs(BASE+"/files",exist_ok=True)
+                  with zf.open(zinfo) as src, open(BASE+"/"+rel,"wb") as dst: shutil.copyfileobj(src,dst)
+                  item={"id":ident,"title":title,"section":section,"sub":sub,"type":ext[1:].upper(),"path":rel,"bytes":zinfo.file_size}
+              catalog.append(item)
+              return {"kind":"file","id":item["id"],"title":item["title"],"type":item["type"],"bytes":item["bytes"],"path":item["path"]}
+          with zipfile.ZipFile("/tmp/source.zip") as zf:
+              infos=zf.infolist()
+              # Three principal folders in the source package
+              service1={"kind":"folder","name":"1-й сервис","children":[]}
+              service2={"kind":"folder","name":"2-й сервис","children":[]}
+              bonus={"kind":"folder","name":"3-я папка с бонусами","children":[]}
+              # service 1
+              p1=ROOT+"1-й сервис (расширенный тариф)/"
+              for zi in infos:
+                  if zi.is_dir() or not zi.filename.startswith(p1): continue
+                  fn=PurePosixPath(zi.filename).name
+                  if fn.lower().endswith(".mp4"):
+                      add_file(folder(service1,"00. ОБЯЗАТЕЛЬНО: обучающее видео"),{"kind":"file","id":"video-001","title":"Обучающее видео по работе с 1-м сервисом","type":"MP4","bytes":zi.file_size,"path":"https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/1-.mp4"})
+                  else:
+                      rec=file_record(zi.filename,zi,"AI-сервис №1","Инструкции и материалы")
+                      add_file(service1,rec)
+              # service 2
+              p2=ROOT+"2-й сервис (без цензуры) + доп. сервисы/"
+              for zi in infos:
+                  if zi.is_dir() or not zi.filename.startswith(p2): continue
+                  fn=PurePosixPath(zi.filename).name
+                  if fn.lower().endswith(".mp4"):
+                      add_file(service2,{"kind":"file","id":"video-002","title":"Видео-пример работы 2-го сервиса","type":"MP4","bytes":zi.file_size,"path":"https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/video-2-service.mp4"})
+                  else:
+                      add_file(service2,file_record(zi.filename,zi,"AI-сервис №2","Инструкции и материалы"))
+              # AI navigator and prompts
+              pbonus=ROOT+"БОНУСЫ (AI сервисы + Промпты)/"
+              for zi in infos:
+                  if zi.is_dir() or not zi.filename.startswith(pbonus): continue
+                  if zi.filename.startswith(PROMPTS): continue
+                  rec=file_record(zi.filename,zi,"AI-навигатор","Каталог нейросетей")
+                  add_file(bonus,rec)
+              prompts_root=folder(bonus,"Промпты")
+              # Preserve directory entries, including empty folders
+              dirs=set()
+              for zi in infos:
+                  if zi.filename.startswith(PROMPTS) and zi.is_dir():
+                      rel=zi.filename[len(PROMPTS):].rstrip("/")
+                      if rel:
+                          parts=rel.split("/")
+                          for i in range(1,len(parts)+1): dirs.add("/".join(parts[:i]))
+              for d in sorted(dirs,key=lambda x:(x.count("/"),x.casefold())):
+                  cur=prompts_root
+                  for part in d.split("/"): cur=folder(cur,part)
+              # Insert prompt PDFs into exact source folders
+              prompt_count=0
+              for zi in infos:
+                  if zi.is_dir() or not zi.filename.startswith(PROMPTS): continue
+                  rel=zi.filename[len(PROMPTS):]
+                  parts=rel.split("/")
+                  if len(parts)<2 or not rel.lower().endswith(".pdf"): continue
+                  cur=prompts_root
+                  for part in parts[:-1]: cur=folder(cur,part)
+                  section=parts[0]
+                  sub=" / ".join(parts[1:-1]) if len(parts)>2 else parts[0]
+                  rec=file_record(zi.filename,zi,section,sub,True)
+                  add_file(cur,rec); prompt_count+=1
+              # Ensure exact source-derived totals before writing
+              if prompt_count != 525: raise SystemExit(f"Expected 525 prompts, got {prompt_count}")
+              if len(catalog) != 532: raise SystemExit(f"Expected 532 documents incl. 7 main docs, got {len(catalog)}")
+              with open(BASE+"/catalog.json","w",encoding="utf-8") as f:
+                  json.dump({"title":"Nur-AI","total":len(catalog),"items":catalog},f,ensure_ascii=False,indent=2)
+                  f.write("\n")
+              with open(BASE+"/hierarchy.json","w",encoding="utf-8") as f:
+                  json.dump({"roots":[service1,service2,bonus]},f,ensure_ascii=False,indent=2)
+                  f.write("\n")
+              print(f"REBUILT: prompts={prompt_count}; documents={len(catalog)}; matched_existing={len(used)}; added_files={len(catalog)-len(used)}")
+          PY
+          python /tmp/rebuild.py
+      - name: Validate every catalog path and hierarchy
+        run: |
+          python - <<'PY'
+          import json,os
+          c=json.load(open("152/catalog.json",encoding="utf-8"))
+          h=json.load(open("152/hierarchy.json",encoding="utf-8"))
+          missing=[x["path"] for x in c["items"] if x["path"].startswith("files/") and not os.path.isfile("152/"+x["path"])]
+          ids=[x["id"] for x in c["items"]]
+          def walk(n):
+            for x in n.get("children",[]):
+              if x["kind"]=="file": yield x
+              else: yield from walk(x)
+          nodes=list(walk({"children":h["roots"]}))
+          prompts=[x for x in nodes if x["type"]=="PDF" and x["path"].startswith("files/") and x["id"] not in {"003","004"}]
+          roots=h["roots"][2]["children"]
+          pr=next(x for x in roots if x["kind"]=="folder" and x["name"]=="Промпты")
+          tops=[x for x in pr["children"] if x["kind"]=="folder"]
+          assert len(c["items"])==532, len(c["items"])
+          assert len(set(ids))==len(ids), "duplicate ids"
+          assert not missing, missing[:10]
+          assert len(tops)==24, len(tops)
+          assert len([x for x in nodes if x["type"]=="PDF" and x["id"] not in {"003","004"}])==525
+          print("VALID: 532 docs; 525 prompt PDFs; 24 top-level prompt folders; all local files exist.")
+          PY
+      - name: Commit rebuilt library
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 152/catalog.json 152/hierarchy.json 152/files
+          git commit -m "Rebuild Nur-AI library from complete original archive" || echo "No changes"
+          git push origin main
