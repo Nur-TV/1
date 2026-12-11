@@ -128,7 +128,8 @@
   }
 
   function focusViewer() {
-    const target = $("#videoPlayer").querySelector("[data-view-back]");
+    const host = $("#videoPlayer");
+    const target = host.querySelector(".doc-toolbar button:not(:disabled)") || host.querySelector("[data-view-back]");
     if (target) focusElement(target);
   }
 
@@ -276,6 +277,7 @@
     return '<div class="viewer-toolbar"><div><h3 class="viewer-title">' + esc(file.title) +
       '</h3><div class="viewer-meta">' + esc(file.type) + ' · ' + formatSize(file.bytes) +
       '</div></div><div class="viewer-toolbar-actions doc-toolbar"><button type="button" data-download="' + esc(file.id) + '">Скачать оригинал ↓</button>' +
+      (file.type === "MP4" ? '<button type="button" data-video-toggle>▶ Воспроизвести</button>' : '') +
       '<button type="button" data-view-back>← К папке</button></div></div>';
   }
 
@@ -491,7 +493,10 @@
     $("#videoPlayer").hidden = false;
     const section = file.section || "выбранной темы";
     const guide = document.createElement("section");
-    guide.className = "guide-sheet";
+    guide.className = "guide-sheet doc-content";
+    guide.tabIndex = 0;
+    guide.setAttribute("role", "region");
+    guide.setAttribute("aria-label", "Краткое руководство по материалу");
     guide.innerHTML =
       '<div class="eyebrow">КРАТКОЕ РУКОВОДСТВО</div><h3>' + esc(file.title) + '</h3>' +
       '<p>Материал относится к теме «' + esc(section) + '». Сначала изучите оригинальный документ, затем адаптируйте примеры под свою задачу.</p>' +
@@ -586,6 +591,24 @@
 
       button = elementFromEvent(event, "[data-download]");
       if (button) { event.preventDefault(); downloadFile(getFile(button.dataset.download)); return; }
+
+      button = elementFromEvent(event, "[data-video-toggle]");
+      if (button) {
+        event.preventDefault();
+        const video = $("#videoPlayer").querySelector("video");
+        if (video) {
+          if (video.paused) {
+            const play = video.play();
+            if (play && play.catch) play.catch(showActionError);
+            button.textContent = "Пауза";
+          } else {
+            video.pause();
+            button.textContent = "Продолжить";
+          }
+          focusElement(video);
+        }
+        return;
+      }
 
       button = elementFromEvent(event, "[data-view-back]");
       if (button) { event.preventDefault(); closeViewer(); focusCurrent(); return; }
