@@ -70,24 +70,66 @@ return '<div class="guide-sheet"><div class="eyebrow">КРАТКОЕ РУКОВ�
 
 function openGuide(x){$("#modalItems").hidden=true;$("#videoPlayer").hidden=false;$("#videoPlayer").innerHTML=toolbar(x)+guide(x);$("#videoPlayer").scrollIntoView({block:"start"});focusViewer();}
 function download(x){const a=document.createElement("a");a.href=url(x);a.download=x.path.split("/").pop();a.rel="noopener";document.body.append(a);a.click();a.remove();}
+function closestFromEvent(e,selector){
+ const target=e.target instanceof Element?e.target:e.target&&e.target.parentElement;
+ return target&&target.closest?target.closest(selector):null;
+}
+function showInteractionError(err){
+ const message=err&&err.message?err.message:String(err||"Неизвестная ошибка");
+ const box=document.createElement("div");
+ box.className="viewer-error";
+ box.innerHTML="<strong>Не удалось выполнить действие</strong><p>"+esc(message)+"</p><p>Обновите страницу и попробуйте ещё раз.</p>";
+ const host=$("#videoPlayer");
+ if(host&&!host.hidden){host.append(box);}
+ else{$("#modalItems").prepend(box);}
+}
 document.addEventListener("click",e=>{
- let b=e.target.closest(".archive-folder");if(b){if(!window.confirm("Полный архив весит около 364 МБ. Скачать весь комплект сейчас?")){e.preventDefault();}return;}
- b=e.target.closest("[data-pdf-prev]");if(b){if(pdfDoc&&pdfPage>1){pdfPage--;renderPdfPage();}return;}
- b=e.target.closest("[data-pdf-next]");if(b){if(pdfDoc&&pdfPage<pdfDoc.numPages){pdfPage++;renderPdfPage();}return;}
- b=e.target.closest("[data-pdf-zoom-in]");if(b){pdfScale=Math.min(2.5,pdfScale+0.15);renderPdfPage();return;}
- b=e.target.closest("[data-pdf-zoom-out]");if(b){pdfScale=Math.max(0.6,pdfScale-0.15);renderPdfPage();return;}
- b=e.target.closest("[data-root]");if(b){openRoot(Number(b.dataset.root),b);return;}
- b=e.target.closest("[data-folder]");if(b){openFolder(b.dataset.folder);return;}
- b=e.target.closest("[data-folder-back]");if(b){backFolder();return;}
- b=e.target.closest("[data-crumb]");if(b){const i=Number(b.dataset.crumb),rootIndex=Number($("#modal").dataset.root||0);const nodes=[ROOTS[rootIndex],...folderStack.slice(1),...(folderStack.length?[currentNode]:[])].filter(Boolean);currentNode=nodes[i]||ROOTS[rootIndex];folderStack=nodes.slice(0,i);folderRefs.clear();nextFolderId=0;renderCurrent();focusCurrent();return;}
- b=e.target.closest("[data-guide]");if(b){const x=item(b.dataset.guide);if(x)openGuide(x);return;}
- b=e.target.closest("[data-read]");if(b){const x=item(b.dataset.read);if(x)readDoc(x);return;}
- b=e.target.closest("[data-download]");if(b){const x=item(b.dataset.download);if(x)download(x);return;}
- b=e.target.closest("[data-view-back]");if(b){stopViewer();focusCurrent();return;}
+ try{
+  let b=closestFromEvent(e,".archive-folder");
+  if(b){if(!window.confirm("Полный архив весит около 364 МБ. Скачать весь комплект сейчас?"))e.preventDefault();return;}
+  b=closestFromEvent(e,"[data-pdf-prev]");
+  if(b){e.preventDefault();if(pdfDoc&&pdfPage>1){pdfPage--;renderPdfPage().catch(showInteractionError);}return;}
+  b=closestFromEvent(e,"[data-pdf-next]");
+  if(b){e.preventDefault();if(pdfDoc&&pdfPage<pdfDoc.numPages){pdfPage++;renderPdfPage().catch(showInteractionError);}return;}
+  b=closestFromEvent(e,"[data-pdf-zoom-in]");
+  if(b){e.preventDefault();pdfScale=Math.min(2.5,pdfScale+0.15);renderPdfPage().catch(showInteractionError);return;}
+  b=closestFromEvent(e,"[data-pdf-zoom-out]");
+  if(b){e.preventDefault();pdfScale=Math.max(0.6,pdfScale-0.15);renderPdfPage().catch(showInteractionError);return;}
+  b=closestFromEvent(e,"[data-root]");
+  if(b){e.preventDefault();openRoot(Number(b.dataset.root),b);return;}
+  b=closestFromEvent(e,"[data-folder]");
+  if(b){e.preventDefault();openFolder(b.dataset.folder);return;}
+  b=closestFromEvent(e,"[data-folder-back]");
+  if(b){e.preventDefault();backFolder();return;}
+  b=closestFromEvent(e,"[data-crumb]");
+  if(b){
+   e.preventDefault();
+   const i=Number(b.dataset.crumb),rootIndex=Number($("#modal").dataset.root||0);
+   const nodes=[ROOTS[rootIndex],...folderStack.slice(1),...(folderStack.length?[currentNode]:[])].filter(Boolean);
+   currentNode=nodes[i]||ROOTS[rootIndex];
+   folderStack=nodes.slice(0,i);
+   folderRefs.clear();nextFolderId=0;renderCurrent();focusCurrent();return;
+  }
+  b=closestFromEvent(e,"[data-guide]");
+  if(b){e.preventDefault();const x=item(b.dataset.guide);if(x)openGuide(x);return;}
+  b=closestFromEvent(e,"[data-read]");
+  if(b){e.preventDefault();const x=item(b.dataset.read);if(x)readDoc(x).catch(showInteractionError);return;}
+  b=closestFromEvent(e,"[data-download]");
+  if(b){e.preventDefault();const x=item(b.dataset.download);if(x)download(x);return;}
+  b=closestFromEvent(e,"[data-view-back]");
+  if(b){e.preventDefault();stopViewer();focusCurrent();return;}
+ }catch(err){showInteractionError(err);}
 });
-$("#modalClose").addEventListener("click",backFolder);$("#sectionBackBottom").addEventListener("click",backFolder);
-$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")backFolder();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden){e.preventDefault();if(!$("#videoPlayer").hidden){stopViewer();}else backFolder();}});
+$("#modalClose").addEventListener("click",e=>{e.preventDefault();backFolder();});
+$("#sectionBackBottom").addEventListener("click",e=>{e.preventDefault();backFolder();});
+$("#modal").addEventListener("click",e=>{if(e.target===$("#modal"))backFolder();});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!$("#modal").hidden){
+  e.preventDefault();
+  if(!$("#videoPlayer").hidden){stopViewer();focusCurrent();}
+  else backFolder();
+ }
+});
 async function init(){try{const [cr,hr]=await Promise.all([fetch("catalog.json?v=20261211-repair2"),fetch("hierarchy.json?v=20261211-repair2")]);if(!cr.ok||!hr.ok)throw Error("Не удалось загрузить структуру");const c=await cr.json(),h=await hr.json();if(!Array.isArray(c.items)||!Array.isArray(h.roots)||h.roots.length!==3)throw Error("Неверная структура каталога");DATA=c.items;ROOTS=h.roots;FILES_BY_ID.clear();ROOTS.forEach(indexFiles);renderHome();}catch(e){$("#homeFolders").textContent="Не удалось загрузить материалы. Обновите страницу.";}}
 init();
 })();
