@@ -118,7 +118,7 @@
       if (total !== CATALOG.length + videos || !CATALOG.length) {
         throw new Error("Проверка комплекта не пройдена: число документов и видео не совпадает с каталогом.");
       }
-      $("#categoryGrid [data-root]").forEach(button => { button.disabled = false; });
+      $$("#categoryGrid [data-root]").forEach(button => { button.disabled = false; });
       setStatus("Готово: 3 раздела, 460 документов и " + videos + " видео. Порядок исходных папок сохранён.");
     } catch (error) {
       setStatus("Не удалось загрузить каталог. " + (error.message || "Проверьте интернет и повторите попытку."), true);
