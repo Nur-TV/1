@@ -1,0 +1,69 @@
+name: Restore second AI service video
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/restore-second-ai-video.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download original materials archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/nur-ai-source"
+          gh release download nurtv-ai-source-20261210-124427 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "_._.zip" \
+            --dir "$RUNNER_TEMP/nur-ai-source"
+
+      - name: Extract the original second-service MP4
+        run: |
+          python - <<'PY'
+          import io
+          import pathlib
+          import zipfile
+
+          archive = pathlib.Path("$RUNNER_TEMP/nur-ai-source/_._.zip")
+          output = pathlib.Path("$RUNNER_TEMP/video-2-service.mp4")
+          expected_size = 23245491
+
+          def find_video(zf, depth=0):
+              for info in zf.infolist():
+                  if info.is_dir():
+                      continue
+                  if info.filename.lower().endswith(".mp4") and info.file_size == expected_size:
+                      output.write_bytes(zf.read(info))
+                      print(f"Found original second-service video: {info.filename} ({info.file_size} bytes)")
+                      return True
+                  if depth < 2 and info.filename.lower().endswith(".zip"):
+                      try:
+                          nested_data = zf.read(info)
+                          with zipfile.ZipFile(io.BytesIO(nested_data)) as nested:
+                              if find_video(nested, depth + 1):
+                                  return True
+                      except (zipfile.BadZipFile, RuntimeError):
+                          pass
+              return False
+
+          with zipfile.ZipFile(archive) as source:
+              found = find_video(source)
+          if not found or not output.exists() or output.stat().st_size != expected_size:
+              raise SystemExit("The original second-service MP4 was not found in the release archive.")
+          PY
+
+      - name: Publish second-service video asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload nurtv-ai-source-20261210-124427 \
+            "$RUNNER_TEMP/video-2-service.mp4#Видео-пример работы 2-го сервиса" \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber
