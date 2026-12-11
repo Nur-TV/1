@@ -114,7 +114,19 @@
     </section>
   </div>
 
-  <script src="app.js?v=20261211-rebuild1"></script>
+
+  <div class="modal-backdrop archive-confirm-backdrop" id="archiveConfirm" hidden aria-hidden="true">
+    <section class="archive-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="archiveConfirmTitle">
+      <div class="eyebrow">ПОЛНЫЙ КОМПЛЕКТ NUR-AI</div>
+      <h2 id="archiveConfirmTitle">Скачать весь архив?</h2>
+      <p>Оригинальный ZIP весит около 364 МБ. Загрузка может занять некоторое время.</p>
+      <div class="archive-confirm-actions">
+        <button class="secondary" id="archiveCancel" type="button" data-archive-cancel>Отмена</button>
+        <a class="confirm-download" id="archiveProceed" href="https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/_._.zip" download>Скачать архив ↓</a>
+      </div>
+    </section>
+  </div>
+  <script src="app.js?v=20261211-rebuild2"></script>
   <script src="../shared/tv-remote.js?v=20261210-unified1"></script>
 </body>
 </html>

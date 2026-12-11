@@ -24,6 +24,7 @@
   let viewerGeneration = 0;
   let pdfScriptPromise = null;
   let mammothScriptPromise = null;
+  let archiveTrigger = null;
 
   const ROOT_LABELS = ["1-й сервис", "2-й сервис", "3-я папка с бонусами"];
   const ROOT_DESCRIPTIONS = [
@@ -177,6 +178,21 @@
       '<div class="tree-list">' + (rows || '<div class="empty-folder">В этой папке пока нет файлов.</div>') + '</div>';
     // Never inherit a stale scroll offset from the parent folder.
     $("#modalScroll").scrollTop = 0;
+  }
+
+  function openArchiveConfirm(trigger) {
+    archiveTrigger = trigger || document.activeElement;
+    $("#archiveConfirm").hidden = false;
+    $("#archiveConfirm").setAttribute("aria-hidden", "false");
+    focusElement($("#archiveCancel"));
+  }
+
+  function closeArchiveConfirm() {
+    $("#archiveConfirm").hidden = true;
+    $("#archiveConfirm").setAttribute("aria-hidden", "true");
+    const trigger = archiveTrigger;
+    archiveTrigger = null;
+    if (trigger && trigger.isConnected) focusElement(trigger);
   }
 
   function openRoot(index, trigger) {
@@ -611,6 +627,10 @@
     }
   });
 
+  $("#archiveConfirm").addEventListener("click", event => {
+    if (event.target === $("#archiveConfirm")) closeArchiveConfirm();
+  });
+
   $("#modal").addEventListener("click", event => {
     if (event.target === $("#modal")) {
       if (!$("#videoPlayer").hidden) { closeViewer(); focusCurrent(); }
@@ -620,9 +640,16 @@
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key !== "Escape" || $("#modal").hidden) return;
-    event.preventDefault();
-    goBack();
+    if (event.key !== "Escape") return;
+    if (!$("#archiveConfirm").hidden) {
+      event.preventDefault();
+      closeArchiveConfirm();
+      return;
+    }
+    if (!$("#modal").hidden) {
+      event.preventDefault();
+      goBack();
+    }
   });
 
   $("#retryLoad").addEventListener("click", loadData);
