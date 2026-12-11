@@ -19,6 +19,9 @@
   let filesById = new Map();
   let pdfDocument = null;
   let pdfRenderTask = null;
+  let pdfPageObserver = null;
+  let pdfRenderQueue = Promise.resolve();
+  let pdfRenderedPages = new Set();
   let pdfPage = 1;
   let pdfZoom = 1;
   let viewerGeneration = 0;
@@ -223,6 +226,12 @@
 
   function closeViewer() {
     viewerGeneration++;
+    if (pdfPageObserver) {
+      try { pdfPageObserver.disconnect(); } catch (_) {}
+      pdfPageObserver = null;
+    }
+    pdfRenderQueue = Promise.resolve();
+    pdfRenderedPages.clear();
     if (pdfRenderTask) {
       try { pdfRenderTask.cancel(); } catch (_) {}
       pdfRenderTask = null;
@@ -350,25 +359,28 @@
     return mammothScriptPromise;
   }
 
-  async function renderPdfPage(generation) {
+  async function renderPdfPage(pageNumber, generation, force = false) {
     if (!pdfDocument || generation !== viewerGeneration) return;
-    if (pdfRenderTask) {
-      try { pdfRenderTask.cancel(); } catch (_) {}
-      pdfRenderTask = null;
-    }
-    const page = await pdfDocument.getPage(pdfPage);
+    if (pdfRenderedPages.has(pageNumber) && !force) return;
+    const page = await pdfDocument.getPage(pageNumber);
     if (generation !== viewerGeneration) return;
+    const item = $("#pdf-page-" + pageNumber);
     const wrap = $("#pdfCanvasWrap");
-    const canvas = $("#pdfCanvas");
-    if (!wrap || !canvas) return;
+    if (!item || !wrap) return;
+    let canvas = item.querySelector("canvas");
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      item.appendChild(canvas);
+    }
     const baseViewport = page.getViewport({ scale: 1 });
-    const fit = Math.min(1.2, Math.max(0.45, (wrap.clientWidth - 20) / baseViewport.width));
+    const fit = Math.min(1.35, Math.max(0.45, (wrap.clientWidth - 28) / baseViewport.width));
     const viewport = page.getViewport({ scale: fit * pdfZoom });
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.floor(viewport.width * ratio);
     canvas.height = Math.floor(viewport.height * ratio);
     canvas.style.width = viewport.width + "px";
     canvas.style.height = viewport.height + "px";
+    canvas.style.maxWidth = "100%";
     const context = canvas.getContext("2d", { alpha: false });
     pdfRenderTask = page.render({
       canvasContext: context,
@@ -377,21 +389,28 @@
     });
     try {
       await pdfRenderTask.promise;
+      pdfRenderedPages.add(pageNumber);
     } catch (error) {
       if (!error || error.name !== "RenderingCancelledException") throw error;
     } finally {
       pdfRenderTask = null;
     }
     if (generation !== viewerGeneration || !pdfDocument) return;
-    $("#pdfPageInfo").textContent = "Страница " + pdfPage + " / " + pdfDocument.numPages;
-    $("#pdfZoomInfo").textContent = Math.round(fit * pdfZoom * 100) + "%";
-    $("#pdfPrev").disabled = pdfPage <= 1;
-    $("#pdfNext").disabled = pdfPage >= pdfDocument.numPages;
+    item.classList.add("pdf-page-ready");
+  }
+
+  function queuePdfPage(pageNumber, generation, force = false) {
+    pdfRenderQueue = pdfRenderQueue
+      .then(() => renderPdfPage(pageNumber, generation, force))
+      .catch(error => {
+        if (generation === viewerGeneration) showActionError(error);
+      });
+    return pdfRenderQueue;
   }
 
   async function openPdf(file, generation) {
     const host = $("#videoPlayer");
-    host.insertAdjacentHTML("beforeend", '<div class="viewer-loading" id="viewerLoading">Подготавливаем просмотр PDF…</div>');
+    host.insertAdjacentHTML("beforeend", '<div class="viewer-loading" id="viewerLoading">Подготавливаем непрерывный просмотр PDF…</div>');
     try {
       const pdfjs = await loadPdfJs();
       if (generation !== viewerGeneration) return;
@@ -403,23 +422,61 @@
       }
       pdfPage = 1;
       pdfZoom = 1;
+      pdfRenderedPages.clear();
+      const totalPages = pdfDocument.numPages;
       const loading = $("#viewerLoading");
       if (!loading) return;
       loading.outerHTML =
         '<div class="pdf-viewer"><div class="pdf-controls">' +
-        '<button type="button" id="pdfPrev" data-pdf-prev disabled>← Предыдущая</button>' +
-        '<span id="pdfPageInfo">Страница 1 / ' + pdfDocument.numPages + '</span>' +
-        '<button type="button" id="pdfNext" data-pdf-next>Следующая →</button>' +
-        '<button type="button" data-pdf-zoom-out>−</button><span id="pdfZoomInfo">100%</span>' +
-        '<button type="button" data-pdf-zoom-in>+</button></div>' +
-        '<div class="pdf-canvas-wrap" id="pdfCanvasWrap"><canvas id="pdfCanvas"></canvas></div></div>';
-      await renderPdfPage(generation);
+        '<span id="pdfPageInfo">Страница 1 / ' + totalPages + '</span>' +
+        '<button type="button" data-pdf-zoom-out aria-label="Уменьшить масштаб">−</button>' +
+        '<span id="pdfZoomInfo">По ширине</span>' +
+        '<button type="button" data-pdf-zoom-in aria-label="Увеличить масштаб">+</button>' +
+        '<span class="pdf-scroll-hint">Листайте вниз — все страницы подряд</span></div>' +
+        '<div class="pdf-pages" id="pdfCanvasWrap" aria-label="Все страницы PDF">' +
+        Array.from({length: totalPages}, (_, index) =>
+          '<section class="pdf-page" id="pdf-page-' + (index + 1) + '" data-pdf-page="' + (index + 1) + '">' +
+          '<div class="pdf-page-label">Страница ' + (index + 1) + '</div></section>'
+        ).join("") + '</div></div>';
+
+      const wrap = $("#pdfCanvasWrap");
+      if ("IntersectionObserver" in window) {
+        pdfPageObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const pageNumber = Number(entry.target.dataset.pdfPage);
+            if (!Number.isInteger(pageNumber)) return;
+            pdfPage = pageNumber;
+            $("#pdfPageInfo").textContent = "Страница " + pageNumber + " / " + totalPages;
+            queuePdfPage(pageNumber, generation);
+          });
+        }, { root: $("#modalScroll"), rootMargin: "900px 0px", threshold: 0.01 });
+        wrap.querySelectorAll("[data-pdf-page]").forEach(item => pdfPageObserver.observe(item));
+      } else {
+        for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) {
+          await queuePdfPage(pageNumber, generation);
+          if (generation !== viewerGeneration) return;
+        }
+      }
+      queuePdfPage(1, generation);
     } catch (error) {
       if (generation !== viewerGeneration) return;
       const loading = $("#viewerLoading");
       if (loading) loading.remove();
       showViewerError(error.message + " На этом устройстве можно открыть или скачать оригинальный PDF.", file);
     }
+  }
+
+  async function refreshPdfZoom() {
+    if (!pdfDocument) return;
+    const generation = viewerGeneration;
+    const rendered = Array.from(pdfRenderedPages);
+    pdfRenderedPages.clear();
+    for (const pageNumber of rendered) {
+      await queuePdfPage(pageNumber, generation, true);
+      if (generation !== viewerGeneration) return;
+    }
+    $("#pdfZoomInfo").textContent = Math.round(pdfZoom * 100) + "%";
   }
 
   async function openDocx(file, generation) {
@@ -613,25 +670,11 @@
       button = elementFromEvent(event, "[data-view-back]");
       if (button) { event.preventDefault(); closeViewer(); focusCurrent(); return; }
 
-      button = elementFromEvent(event, "[data-pdf-prev]");
-      if (button) {
-        event.preventDefault();
-        if (pdfDocument && pdfPage > 1) { pdfPage--; renderPdfPage(viewerGeneration).catch(showActionError); }
-        return;
-      }
-
-      button = elementFromEvent(event, "[data-pdf-next]");
-      if (button) {
-        event.preventDefault();
-        if (pdfDocument && pdfPage < pdfDocument.numPages) { pdfPage++; renderPdfPage(viewerGeneration).catch(showActionError); }
-        return;
-      }
-
       button = elementFromEvent(event, "[data-pdf-zoom-in]");
       if (button) {
         event.preventDefault();
         pdfZoom = Math.min(2.4, pdfZoom + 0.15);
-        renderPdfPage(viewerGeneration).catch(showActionError);
+        refreshPdfZoom().catch(showActionError);
         return;
       }
 
@@ -639,7 +682,7 @@
       if (button) {
         event.preventDefault();
         pdfZoom = Math.max(0.55, pdfZoom - 0.15);
-        renderPdfPage(viewerGeneration).catch(showActionError);
+        refreshPdfZoom().catch(showActionError);
         return;
       }
 
