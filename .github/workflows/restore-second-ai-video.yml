@@ -25,14 +25,18 @@ jobs:
             --dir "$RUNNER_TEMP/nur-ai-source"
 
       - name: Extract the original second-service MP4
+        env:
+          SOURCE_ARCHIVE: ${{ runner.temp }}/nur-ai-source/_._.zip
+          OUTPUT_VIDEO: ${{ runner.temp }}/video-2-service.mp4
         run: |
           python - <<'PY'
           import io
+          import os
           import pathlib
           import zipfile
 
-          archive = pathlib.Path("$RUNNER_TEMP/nur-ai-source/_._.zip")
-          output = pathlib.Path("$RUNNER_TEMP/video-2-service.mp4")
+          archive = pathlib.Path(os.environ["SOURCE_ARCHIVE"])
+          output = pathlib.Path(os.environ["OUTPUT_VIDEO"])
           expected_size = 23245491
 
           def find_video(zf, depth=0):
