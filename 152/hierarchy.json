@@ -5,6 +5,22 @@
       "name": "1-й сервис",
       "children": [
         {
+          "kind": "file",
+          "id": "001",
+          "title": "Prompt Builder PRO",
+          "type": "DOCX",
+          "bytes": 15113,
+          "path": "files/doc-001.docx"
+        },
+        {
+          "kind": "file",
+          "id": "004",
+          "title": "ГЛАВНОЕ - Ai Площадка",
+          "type": "PDF",
+          "bytes": 1200052,
+          "path": "files/doc-004.pdf"
+        },
+        {
           "kind": "folder",
           "name": "00. ОБЯЗАТЕЛЬНО: обучающее видео",
           "children": [
@@ -17,14 +33,6 @@
               "path": "https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/1-.mp4"
             }
           ]
-        },
-        {
-          "kind": "file",
-          "id": "001",
-          "title": "Prompt Builder PRO",
-          "type": "DOCX",
-          "bytes": 15113,
-          "path": "files/doc-001.docx"
         },
         {
           "kind": "file",
@@ -41,14 +49,6 @@
           "type": "PDF",
           "bytes": 350590,
           "path": "files/doc-003.pdf"
-        },
-        {
-          "kind": "file",
-          "id": "004",
-          "title": "ГЛАВНОЕ - Ai Площадка",
-          "type": "PDF",
-          "bytes": 1200052,
-          "path": "files/doc-004.pdf"
         }
       ]
     },
@@ -56,6 +56,14 @@
       "kind": "folder",
       "name": "2-й сервис",
       "children": [
+        {
+          "kind": "file",
+          "id": "video-002",
+          "title": "Видео-пример работы 2-го сервиса",
+          "type": "MP4",
+          "bytes": 23245491,
+          "path": "https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/video-2-service.mp4"
+        },
         {
           "kind": "file",
           "id": "005",
@@ -71,14 +79,6 @@
           "type": "DOCX",
           "bytes": 20202,
           "path": "files/doc-006.docx"
-        },
-        {
-          "kind": "file",
-          "id": "video-002",
-          "title": "Видео-пример работы 2-го сервиса",
-          "type": "MP4",
-          "bytes": 23245491,
-          "path": "https://github.com/Nur-TV/1/releases/download/nurtv-ai-source-20261210-124427/video-2-service.mp4"
         }
       ]
     },
@@ -104,15 +104,319 @@
               "children": [
                 {
                   "kind": "folder",
+                  "name": "10. Маркетинг TikTok",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "008",
+                      "title": "ChatGPT преобразует вашу карьеру в TikTok",
+                      "type": "PDF",
+                      "bytes": 559873,
+                      "path": "files/doc-008.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "010",
+                      "title": "Генерирование креативных идей для трендов TikTok",
+                      "type": "PDF",
+                      "bytes": 361339,
+                      "path": "files/doc-010.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "009",
+                      "title": "Написание вирусных сценариев тиктока",
+                      "type": "PDF",
+                      "bytes": 339210,
+                      "path": "files/doc-009.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "011",
+                      "title": "Создание идей для контента TikTok",
+                      "type": "PDF",
+                      "bytes": 343118,
+                      "path": "files/doc-011.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "13. Маркетинг влияния",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "012",
+                      "title": "Автоматизация работы с влиятельными лицами",
+                      "type": "PDF",
+                      "bytes": 336630,
+                      "path": "files/doc-012.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "018",
+                      "title": "Заключение соглашений с влиятельными лицами",
+                      "type": "PDF",
+                      "bytes": 342597,
+                      "path": "files/doc-018.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "015",
+                      "title": "Написание креативных брифов для Influencer",
+                      "type": "PDF",
+                      "bytes": 552343,
+                      "path": "files/doc-015.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "014",
+                      "title": "Написание отчетов о работе",
+                      "type": "PDF",
+                      "bytes": 360179,
+                      "path": "files/doc-014.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "016",
+                      "title": "Написание питча для инфлюенсера",
+                      "type": "PDF",
+                      "bytes": 570749,
+                      "path": "files/doc-016.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "013",
+                      "title": "Определение трендовых тем",
+                      "type": "PDF",
+                      "bytes": 572737,
+                      "path": "files/doc-013.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "017",
+                      "title": "Персонализация сообщений для влиятельных лиц",
+                      "type": "PDF",
+                      "bytes": 426940,
+                      "path": "files/doc-017.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "15. PR-маркетинг",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "019",
+                      "title": "Анализ эффективности рекламы",
+                      "type": "PDF",
+                      "bytes": 529982,
+                      "path": "files/doc-019.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "021",
+                      "title": "Генерация ключевых слов Google Ads",
+                      "type": "PDF",
+                      "bytes": 367254,
+                      "path": "files/doc-021.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "022",
+                      "title": "Генерирование идей рекламных копий",
+                      "type": "PDF",
+                      "bytes": 353196,
+                      "path": "files/doc-022.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "023",
+                      "title": "Генерирование идей таргетинга Instagram Ads",
+                      "type": "PDF",
+                      "bytes": 364571,
+                      "path": "files/doc-023.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "024",
+                      "title": "Генерирование идей таргетинга LinkedIn Ads",
+                      "type": "PDF",
+                      "bytes": 347019,
+                      "path": "files/doc-024.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "025",
+                      "title": "Генерирование идей таргетинга Pinterest Ads",
+                      "type": "PDF",
+                      "bytes": 364275,
+                      "path": "files/doc-025.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "026",
+                      "title": "Генерирование идей таргетинга для Twitter Ads",
+                      "type": "PDF",
+                      "bytes": 345088,
+                      "path": "files/doc-026.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "020",
+                      "title": "Проведение исследования ключевых слов",
+                      "type": "PDF",
+                      "bytes": 431073,
+                      "path": "files/doc-020.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "16. Партнерский маркетинг",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "027",
+                      "title": "Анализ показателей производительности",
+                      "type": "PDF",
+                      "bytes": 385153,
+                      "path": "files/doc-027.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "038",
+                      "title": "Ведение переговоров о ставках комиссионных",
+                      "type": "PDF",
+                      "bytes": 337151,
+                      "path": "files/doc-038.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "037",
+                      "title": "Выявление высокоэффективных партнеров",
+                      "type": "PDF",
+                      "bytes": 360772,
+                      "path": "files/doc-037.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "040",
+                      "title": "Запуск конкурсов для рефералов",
+                      "type": "PDF",
+                      "bytes": 530373,
+                      "path": "files/doc-040.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "028",
+                      "title": "Мониторинг соответствия",
+                      "type": "PDF",
+                      "bytes": 529525,
+                      "path": "files/doc-028.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "030",
+                      "title": "Общение с филиалами",
+                      "type": "PDF",
+                      "bytes": 573692,
+                      "path": "files/doc-030.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "029",
+                      "title": "Оптимизация для конверсии",
+                      "type": "PDF",
+                      "bytes": 531458,
+                      "path": "files/doc-029.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "031",
+                      "title": "Поиск новых партнеров",
+                      "type": "PDF",
+                      "bytes": 544716,
+                      "path": "files/doc-031.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "033",
+                      "title": "Предоставление отчетов о работе",
+                      "type": "PDF",
+                      "bytes": 358804,
+                      "path": "files/doc-033.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "032",
+                      "title": "Проведение вебинаров для аффилированных лиц",
+                      "type": "PDF",
+                      "bytes": 542315,
+                      "path": "files/doc-032.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "034",
+                      "title": "Разработка новых предложений",
+                      "type": "PDF",
+                      "bytes": 336282,
+                      "path": "files/doc-034.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "035",
+                      "title": "Создание программ стимулирования",
+                      "type": "PDF",
+                      "bytes": 363620,
+                      "path": "files/doc-035.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "036",
+                      "title": "Создание рекламных стратегий",
+                      "type": "PDF",
+                      "bytes": 339257,
+                      "path": "files/doc-036.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "039",
+                      "title": "Управление партнерскими отношениями",
+                      "type": "PDF",
+                      "bytes": 354578,
+                      "path": "files/doc-039.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
                   "name": "4. Сайт",
                   "children": [
                     {
                       "kind": "file",
-                      "id": "041",
-                      "title": "Оптимизация CTA",
+                      "id": "056",
+                      "title": "Внедрение стратегий повышения продаж",
                       "type": "PDF",
-                      "bytes": 359260,
-                      "path": "files/doc-041.pdf"
+                      "bytes": 352097,
+                      "path": "files/doc-056.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "049",
+                      "title": "Генерация заголовков посадочных страниц",
+                      "type": "PDF",
+                      "bytes": 572824,
+                      "path": "files/doc-049.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "050",
+                      "title": "Генерирование идей скидок",
+                      "type": "PDF",
+                      "bytes": 573669,
+                      "path": "files/doc-050.pdf"
                     },
                     {
                       "kind": "file",
@@ -148,11 +452,11 @@
                     },
                     {
                       "kind": "file",
-                      "id": "046",
-                      "title": "Поиск преимуществ продукта для Посадочная страница",
+                      "id": "041",
+                      "title": "Оптимизация CTA",
                       "type": "PDF",
-                      "bytes": 361115,
-                      "path": "files/doc-046.pdf"
+                      "bytes": 359260,
+                      "path": "files/doc-041.pdf"
                     },
                     {
                       "kind": "file",
@@ -164,6 +468,14 @@
                     },
                     {
                       "kind": "file",
+                      "id": "046",
+                      "title": "Поиск преимуществ продукта для Посадочная страница",
+                      "type": "PDF",
+                      "bytes": 361115,
+                      "path": "files/doc-046.pdf"
+                    },
+                    {
+                      "kind": "file",
                       "id": "048",
                       "title": "Реализация стратегий перекрестных продаж",
                       "type": "PDF",
@@ -172,27 +484,11 @@
                     },
                     {
                       "kind": "file",
-                      "id": "049",
-                      "title": "Генерация заголовков посадочных страниц",
+                      "id": "055",
+                      "title": "Создание визуальных идей для веб-сайта",
                       "type": "PDF",
-                      "bytes": 572824,
-                      "path": "files/doc-049.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "050",
-                      "title": "Генерирование идей скидок",
-                      "type": "PDF",
-                      "bytes": 573669,
-                      "path": "files/doc-050.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "051",
-                      "title": "Создание неотразимых предложений",
-                      "type": "PDF",
-                      "bytes": 545425,
-                      "path": "files/doc-051.pdf"
+                      "bytes": 445574,
+                      "path": "files/doc-055.pdf"
                     },
                     {
                       "kind": "file",
@@ -201,6 +497,14 @@
                       "type": "PDF",
                       "bytes": 360158,
                       "path": "files/doc-052.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "051",
+                      "title": "Создание неотразимых предложений",
+                      "type": "PDF",
+                      "bytes": 545425,
+                      "path": "files/doc-051.pdf"
                     },
                     {
                       "kind": "file",
@@ -217,22 +521,6 @@
                       "type": "PDF",
                       "bytes": 353128,
                       "path": "files/doc-054.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "055",
-                      "title": "Создание визуальных идей для веб-сайта",
-                      "type": "PDF",
-                      "bytes": 445574,
-                      "path": "files/doc-055.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "056",
-                      "title": "Внедрение стратегий повышения продаж",
-                      "type": "PDF",
-                      "bytes": 352097,
-                      "path": "files/doc-056.pdf"
                     }
                   ]
                 },
@@ -258,19 +546,19 @@
                     },
                     {
                       "kind": "file",
-                      "id": "059",
-                      "title": "Написание постов в Linkedin",
-                      "type": "PDF",
-                      "bytes": 425635,
-                      "path": "files/doc-059.pdf"
-                    },
-                    {
-                      "kind": "file",
                       "id": "060",
                       "title": "Генерирование идей для контента Linkedin",
                       "type": "PDF",
                       "bytes": 360677,
                       "path": "files/doc-060.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "059",
+                      "title": "Написание постов в Linkedin",
+                      "type": "PDF",
+                      "bytes": 425635,
+                      "path": "files/doc-059.pdf"
                     },
                     {
                       "kind": "file",
@@ -288,30 +576,6 @@
                   "children": [
                     {
                       "kind": "file",
-                      "id": "062",
-                      "title": "Написание питчей для гостевых постов",
-                      "type": "PDF",
-                      "bytes": 412015,
-                      "path": "files/doc-062.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "063",
-                      "title": "Написание гостевых постов",
-                      "type": "PDF",
-                      "bytes": 357327,
-                      "path": "files/doc-063.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "064",
-                      "title": "Разработка календарей содержания",
-                      "type": "PDF",
-                      "bytes": 534755,
-                      "path": "files/doc-064.pdf"
-                    },
-                    {
-                      "kind": "file",
                       "id": "065",
                       "title": "Генерация заголовков для записей блога",
                       "type": "PDF",
@@ -325,6 +589,30 @@
                       "type": "PDF",
                       "bytes": 340864,
                       "path": "files/doc-066.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "063",
+                      "title": "Написание гостевых постов",
+                      "type": "PDF",
+                      "bytes": 357327,
+                      "path": "files/doc-063.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "062",
+                      "title": "Написание питчей для гостевых постов",
+                      "type": "PDF",
+                      "bytes": 412015,
+                      "path": "files/doc-062.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "064",
+                      "title": "Разработка календарей содержания",
+                      "type": "PDF",
+                      "bytes": 534755,
+                      "path": "files/doc-064.pdf"
                     },
                     {
                       "kind": "file",
@@ -366,11 +654,27 @@
                     },
                     {
                       "kind": "file",
-                      "id": "071",
-                      "title": "Оптимизация чатботов для генерации лидов",
+                      "id": "081",
+                      "title": "Внедрение чат-ботов для поддержки веб-сайтов",
                       "type": "PDF",
-                      "bytes": 342574,
-                      "path": "files/doc-071.pdf"
+                      "bytes": 540844,
+                      "path": "files/doc-081.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "082",
+                      "title": "Внедрение чатботов на различных каналах",
+                      "type": "PDF",
+                      "bytes": 584214,
+                      "path": "files/doc-082.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "083",
+                      "title": "Интеграция чатбота с маркетинговыми кампаниями",
+                      "type": "PDF",
+                      "bytes": 545964,
+                      "path": "files/doc-083.pdf"
                     },
                     {
                       "kind": "file",
@@ -379,6 +683,14 @@
                       "type": "PDF",
                       "bytes": 542475,
                       "path": "files/doc-072.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "071",
+                      "title": "Оптимизация чатботов для генерации лидов",
+                      "type": "PDF",
+                      "bytes": 342574,
+                      "path": "files/doc-071.pdf"
                     },
                     {
                       "kind": "file",
@@ -443,320 +755,1383 @@
                       "type": "PDF",
                       "bytes": 577655,
                       "path": "files/doc-080.pdf"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "10. Владельцы агенств",
+              "children": []
+            },
+            {
+              "kind": "folder",
+              "name": "11. Стартапинг",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "084",
+                  "title": "Анализ конкурентов",
+                  "type": "PDF",
+                  "bytes": 367684,
+                  "path": "files/doc-084.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "090",
+                  "title": "Видение компании",
+                  "type": "PDF",
+                  "bytes": 358169,
+                  "path": "files/doc-090.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "087",
+                  "title": "Генерация бизнес-идей",
+                  "type": "PDF",
+                  "bytes": 290542,
+                  "path": "files/doc-087.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "091",
+                  "title": "Итоги встречи",
+                  "type": "PDF",
+                  "bytes": 350716,
+                  "path": "files/doc-091.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "085",
+                  "title": "Найм и лидерство",
+                  "type": "PDF",
+                  "bytes": 373819,
+                  "path": "files/doc-085.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "086",
+                  "title": "Презентация для инвесторов",
+                  "type": "PDF",
+                  "bytes": 210522,
+                  "path": "files/doc-086.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "089",
+                  "title": "Создание УТП",
+                  "type": "PDF",
+                  "bytes": 356322,
+                  "path": "files/doc-089.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "088",
+                  "title": "Создание бизнес-плана",
+                  "type": "PDF",
+                  "bytes": 359975,
+                  "path": "files/doc-088.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "12. Email маркетинг",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "092",
+                  "title": "Onboard письмо",
+                  "type": "PDF",
+                  "bytes": 205826,
+                  "path": "files/doc-092.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "100",
+                  "title": "Заголовки для писем",
+                  "type": "PDF",
+                  "bytes": 205973,
+                  "path": "files/doc-100.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "093",
+                  "title": "Написание информационных рассылок по электронной почте",
+                  "type": "PDF",
+                  "bytes": 217234,
+                  "path": "files/doc-093.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "094",
+                  "title": "Написание продающего электронного письма",
+                  "type": "PDF",
+                  "bytes": 320939,
+                  "path": "files/doc-094.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "095",
+                  "title": "Написание темы электронного письма",
+                  "type": "PDF",
+                  "bytes": 304775,
+                  "path": "files/doc-095.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "096",
+                  "title": "Новостная рассылка",
+                  "type": "PDF",
+                  "bytes": 207812,
+                  "path": "files/doc-096.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "097",
+                  "title": "Письмо об оставленной корзине",
+                  "type": "PDF",
+                  "bytes": 210325,
+                  "path": "files/doc-097.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "099",
+                  "title": "Приветственное письмо",
+                  "type": "PDF",
+                  "bytes": 206091,
+                  "path": "files/doc-099.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "098",
+                  "title": "Продажное письмо",
+                  "type": "PDF",
+                  "bytes": 210806,
+                  "path": "files/doc-098.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "101",
+                  "title": "Холодное письмо",
+                  "type": "PDF",
+                  "bytes": 207177,
+                  "path": "files/doc-101.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "13. Воронки продаж",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "107",
+                  "title": "Выбор ниши",
+                  "type": "PDF",
+                  "bytes": 203207,
+                  "path": "files/doc-107.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "109",
+                  "title": "Идеи продуктов",
+                  "type": "PDF",
+                  "bytes": 199836,
+                  "path": "files/doc-109.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "108",
+                  "title": "Лендинг для вебинара и подписок",
+                  "type": "PDF",
+                  "bytes": 209203,
+                  "path": "files/doc-108.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "102",
+                  "title": "Онлайн-воронки продаж",
+                  "type": "PDF",
+                  "bytes": 203981,
+                  "path": "files/doc-102.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "103",
+                  "title": "Создание лендинга",
+                  "type": "PDF",
+                  "bytes": 267888,
+                  "path": "files/doc-103.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "104",
+                  "title": "Текст для мафия-офера",
+                  "type": "PDF",
+                  "bytes": 211976,
+                  "path": "files/doc-104.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "105",
+                  "title": "Текст для страницы благодарности",
+                  "type": "PDF",
+                  "bytes": 207994,
+                  "path": "files/doc-105.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "106",
+                  "title": "Текста для upsell страницы",
+                  "type": "PDF",
+                  "bytes": 214248,
+                  "path": "files/doc-106.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "14. Сайты и онлайн продажи",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "115",
+                  "title": "Генерация идей продукта",
+                  "type": "PDF",
+                  "bytes": 305081,
+                  "path": "files/doc-115.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "113",
+                  "title": "Написание обзоров и отзывов",
+                  "type": "PDF",
+                  "bytes": 201050,
+                  "path": "files/doc-113.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "112",
+                  "title": "Написание описаний продуктов",
+                  "type": "PDF",
+                  "bytes": 307474,
+                  "path": "files/doc-112.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "110",
+                  "title": "Описания к продуктам",
+                  "type": "PDF",
+                  "bytes": 206764,
+                  "path": "files/doc-110.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "111",
+                  "title": "Отзывы клиентов",
+                  "type": "PDF",
+                  "bytes": 196903,
+                  "path": "files/doc-111.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "114",
+                  "title": "Рекламный пост (advertorial)",
+                  "type": "PDF",
+                  "bytes": 207115,
+                  "path": "files/doc-114.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "116",
+                  "title": "Создание CTA",
+                  "type": "PDF",
+                  "bytes": 205631,
+                  "path": "files/doc-116.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "17. SEO оптимизация",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "117",
+                  "title": "SEO оптимизация",
+                  "type": "PDF",
+                  "bytes": 218562,
+                  "path": "files/doc-117.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "118",
+                  "title": "SEO-исследование ключевых слов",
+                  "type": "PDF",
+                  "bytes": 309440,
+                  "path": "files/doc-118.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "120",
+                  "title": "Создание блог-постов",
+                  "type": "PDF",
+                  "bytes": 210735,
+                  "path": "files/doc-120.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "119",
+                  "title": "Создание контент-плана",
+                  "type": "PDF",
+                  "bytes": 206055,
+                  "path": "files/doc-119.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "121",
+                  "title": "Создание списка ключевых слов",
+                  "type": "PDF",
+                  "bytes": 200543,
+                  "path": "files/doc-121.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "18. Youtube и TikTok",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "132",
+                  "title": "Вовлекающий TikTok контент",
+                  "type": "PDF",
+                  "bytes": 199140,
+                  "path": "files/doc-132.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "130",
+                  "title": "Генерация идей для видео на YouTube",
+                  "type": "PDF",
+                  "bytes": 223591,
+                  "path": "files/doc-130.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "133",
+                  "title": "Заголовок для Youtube",
+                  "type": "PDF",
+                  "bytes": 215467,
+                  "path": "files/doc-133.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "134",
+                  "title": "Изучение аудитории TikTok",
+                  "type": "PDF",
+                  "bytes": 197067,
+                  "path": "files/doc-134.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "124",
+                  "title": "Написание рекламных скриптов TikTok",
+                  "type": "PDF",
+                  "bytes": 314129,
+                  "path": "files/doc-124.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "125",
+                  "title": "Написание скриптов для рекламы на YouTube",
+                  "type": "PDF",
+                  "bytes": 212244,
+                  "path": "files/doc-125.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "126",
+                  "title": "Настройка пикселей TikTok",
+                  "type": "PDF",
+                  "bytes": 309518,
+                  "path": "files/doc-126.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "122",
+                  "title": "Описание к Youtube",
+                  "type": "PDF",
+                  "bytes": 208250,
+                  "path": "files/doc-122.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "123",
+                  "title": "Органический рост TikTok",
+                  "type": "PDF",
+                  "bytes": 211353,
+                  "path": "files/doc-123.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "127",
+                  "title": "Разработка обложки для видео",
+                  "type": "PDF",
+                  "bytes": 205350,
+                  "path": "files/doc-127.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "128",
+                  "title": "Рекламная стратегия TikTok",
+                  "type": "PDF",
+                  "bytes": 212135,
+                  "path": "files/doc-128.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "129",
+                  "title": "Рекламный сценарий для TikTok",
+                  "type": "PDF",
+                  "bytes": 201022,
+                  "path": "files/doc-129.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "131",
+                  "title": "Создание видео на YouTube",
+                  "type": "PDF",
+                  "bytes": 217207,
+                  "path": "files/doc-131.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "19. SMS маркетинг",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "135",
+                  "title": "SMS для событий и напоминания",
+                  "type": "PDF",
+                  "bytes": 206061,
+                  "path": "files/doc-135.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "136",
+                  "title": "SMS компании для продаж и промо акций",
+                  "type": "PDF",
+                  "bytes": 197005,
+                  "path": "files/doc-136.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "137",
+                  "title": "SMS приветствие для лидов",
+                  "type": "PDF",
+                  "bytes": 196550,
+                  "path": "files/doc-137.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "2. Веб-разработка",
+              "children": [
+                {
+                  "kind": "folder",
+                  "name": "2. Копирайтинг",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "461",
+                      "title": "Напишите заявление о видении компании",
+                      "type": "PDF",
+                      "bytes": 346484,
+                      "path": "files/doc-461.pdf"
                     },
                     {
                       "kind": "file",
-                      "id": "081",
-                      "title": "Внедрение чат-ботов для поддержки веб-сайтов",
+                      "id": "462",
+                      "title": "Напишите заявление о миссии компании",
                       "type": "PDF",
-                      "bytes": 540844,
-                      "path": "files/doc-081.pdf"
+                      "bytes": 345564,
+                      "path": "files/doc-462.pdf"
                     },
                     {
                       "kind": "file",
-                      "id": "082",
-                      "title": "Внедрение чатботов на различных каналах",
+                      "id": "463",
+                      "title": "Писать описания товаров",
                       "type": "PDF",
-                      "bytes": 584214,
-                      "path": "files/doc-082.pdf"
+                      "bytes": 358886,
+                      "path": "files/doc-463.pdf"
                     },
                     {
                       "kind": "file",
-                      "id": "083",
-                      "title": "Интеграция чатбота с маркетинговыми кампаниями",
+                      "id": "464",
+                      "title": "Писать отзывы о товарах",
                       "type": "PDF",
-                      "bytes": 545964,
-                      "path": "files/doc-083.pdf"
+                      "bytes": 346812,
+                      "path": "files/doc-464.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "465",
+                      "title": "Писать посты в социальных сетях",
+                      "type": "PDF",
+                      "bytes": 347089,
+                      "path": "files/doc-465.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "466",
+                      "title": "Пишите заголовки для веб-сайтов",
+                      "type": "PDF",
+                      "bytes": 583101,
+                      "path": "files/doc-466.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "467",
+                      "title": "Разработать копию веб-сайта",
+                      "type": "PDF",
+                      "bytes": 549601,
+                      "path": "files/doc-467.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "468",
+                      "title": "Разработать пресс-релиз",
+                      "type": "PDF",
+                      "bytes": 432368,
+                      "path": "files/doc-468.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "469",
+                      "title": "Разработать раздел часто задаваемых вопросов",
+                      "type": "PDF",
+                      "bytes": 438109,
+                      "path": "files/doc-469.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "470",
+                      "title": "Разработка копий электронных писем для кампаний",
+                      "type": "PDF",
+                      "bytes": 549543,
+                      "path": "files/doc-470.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "471",
+                      "title": "Разработка подписи для электронной почты",
+                      "type": "PDF",
+                      "bytes": 353987,
+                      "path": "files/doc-471.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "472",
+                      "title": "Создайте страницу О нас",
+                      "type": "PDF",
+                      "bytes": 548911,
+                      "path": "files/doc-472.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "473",
+                      "title": "Создание контента для блога",
+                      "type": "PDF",
+                      "bytes": 538734,
+                      "path": "files/doc-473.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "474",
+                      "title": "Создание копий целевых страниц",
+                      "type": "PDF",
+                      "bytes": 584009,
+                      "path": "files/doc-474.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "475",
+                      "title": "Создание теглайна веб-сайта",
+                      "type": "PDF",
+                      "bytes": 366435,
+                      "path": "files/doc-475.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "476",
+                      "title": "Создание тематических исследований",
+                      "type": "PDF",
+                      "bytes": 551298,
+                      "path": "files/doc-476.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "477",
+                      "title": "Составление отзыва о клиенте",
+                      "type": "PDF",
+                      "bytes": 346663,
+                      "path": "files/doc-477.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "478",
+                      "title": "Составление содержания информационного бюллетеня",
+                      "type": "PDF",
+                      "bytes": 366941,
+                      "path": "files/doc-478.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "479",
+                      "title": "Составьте текст призыва к действию",
+                      "type": "PDF",
+                      "bytes": 370180,
+                      "path": "files/doc-479.pdf"
                     }
                   ]
                 },
                 {
                   "kind": "folder",
-                  "name": "10. Маркетинг TikTok",
+                  "name": "4. UX, UI",
                   "children": [
                     {
                       "kind": "file",
-                      "id": "008",
-                      "title": "ChatGPT преобразует вашу карьеру в TikTok",
+                      "id": "480",
+                      "title": "Дизайн иконок веб-сайтов",
                       "type": "PDF",
-                      "bytes": 559873,
-                      "path": "files/doc-008.pdf"
+                      "bytes": 540493,
+                      "path": "files/doc-480.pdf"
                     },
                     {
                       "kind": "file",
-                      "id": "009",
-                      "title": "Написание вирусных сценариев тиктока",
+                      "id": "481",
+                      "title": "Разработка дизайна, ориентированного на пользователя",
                       "type": "PDF",
-                      "bytes": 339210,
-                      "path": "files/doc-009.pdf"
+                      "bytes": 352145,
+                      "path": "files/doc-481.pdf"
                     },
                     {
                       "kind": "file",
-                      "id": "010",
-                      "title": "Генерирование креативных идей для трендов TikTok",
+                      "id": "482",
+                      "title": "Разработка информационной архитектуры",
                       "type": "PDF",
-                      "bytes": 361339,
-                      "path": "files/doc-010.pdf"
+                      "bytes": 582989,
+                      "path": "files/doc-482.pdf"
                     },
                     {
                       "kind": "file",
-                      "id": "011",
-                      "title": "Создание идей для контента TikTok",
+                      "id": "483",
+                      "title": "Разработка карт путешествий пользователей",
                       "type": "PDF",
-                      "bytes": 343118,
-                      "path": "files/doc-011.pdf"
+                      "bytes": 365580,
+                      "path": "files/doc-483.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "484",
+                      "title": "Разработка контрольного списка юзабилити сайта",
+                      "type": "PDF",
+                      "bytes": 350987,
+                      "path": "files/doc-484.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "485",
+                      "title": "Разработка макета целевой страницы",
+                      "type": "PDF",
+                      "bytes": 359742,
+                      "path": "files/doc-485.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "486",
+                      "title": "Разработка навигации веб-сайта",
+                      "type": "PDF",
+                      "bytes": 349389,
+                      "path": "files/doc-486.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "487",
+                      "title": "Разработка отзывчивого дизайна",
+                      "type": "PDF",
+                      "bytes": 543437,
+                      "path": "files/doc-487.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "488",
+                      "title": "Разработка плана тестирования пользователей",
+                      "type": "PDF",
+                      "bytes": 540831,
+                      "path": "files/doc-488.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "489",
+                      "title": "Разработка плана тестирования юзабилити",
+                      "type": "PDF",
+                      "bytes": 433499,
+                      "path": "files/doc-489.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "490",
+                      "title": "Разработка пользовательского опыта веб-сайта",
+                      "type": "PDF",
+                      "bytes": 348511,
+                      "path": "files/doc-490.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "491",
+                      "title": "Разработка прототипов веб-сайтов",
+                      "type": "PDF",
+                      "bytes": 359006,
+                      "path": "files/doc-491.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "492",
+                      "title": "Разработка слайдеров для веб-сайтов",
+                      "type": "PDF",
+                      "bytes": 580028,
+                      "path": "files/doc-492.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "493",
+                      "title": "Разработка эскизов веб-сайта",
+                      "type": "PDF",
+                      "bytes": 583877,
+                      "path": "files/doc-493.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "494",
+                      "title": "Создание анимации веб-сайта",
+                      "type": "PDF",
+                      "bytes": 548498,
+                      "path": "files/doc-494.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "495",
+                      "title": "Создание макетов веб-сайтов",
+                      "type": "PDF",
+                      "bytes": 354361,
+                      "path": "files/doc-495.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "496",
+                      "title": "Создание персоналий пользователей",
+                      "type": "PDF",
+                      "bytes": 358596,
+                      "path": "files/doc-496.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "497",
+                      "title": "Создание пользовательского интерфейса веб-сайта",
+                      "type": "PDF",
+                      "bytes": 369588,
+                      "path": "files/doc-497.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "498",
+                      "title": "Создание потоков пользователей",
+                      "type": "PDF",
+                      "bytes": 353359,
+                      "path": "files/doc-498.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "499",
+                      "title": "Создание руководства по стилю веб-сайта",
+                      "type": "PDF",
+                      "bytes": 370030,
+                      "path": "files/doc-499.pdf"
                     }
                   ]
                 },
                 {
                   "kind": "folder",
-                  "name": "13. Маркетинг влияния",
+                  "name": "7. Аналитика",
                   "children": [
                     {
                       "kind": "file",
-                      "id": "012",
-                      "title": "Автоматизация работы с влиятельными лицами",
+                      "id": "500",
+                      "title": "Create website event tracking",
                       "type": "PDF",
-                      "bytes": 336630,
-                      "path": "files/doc-012.pdf"
+                      "bytes": 350674,
+                      "path": "files/doc-500.pdf"
                     },
                     {
                       "kind": "file",
-                      "id": "013",
-                      "title": "Определение трендовых тем",
+                      "id": "501",
+                      "title": "Анализ визуализации воронки веб-сайта",
                       "type": "PDF",
-                      "bytes": 572737,
-                      "path": "files/doc-013.pdf"
+                      "bytes": 348649,
+                      "path": "files/doc-501.pdf"
                     },
                     {
                       "kind": "file",
-                      "id": "014",
-                      "title": "Написание отчетов о работе",
+                      "id": "502",
+                      "title": "Анализ демографических данных пользователей сайта",
                       "type": "PDF",
-                      "bytes": 360179,
-                      "path": "files/doc-014.pdf"
+                      "bytes": 584749,
+                      "path": "files/doc-502.pdf"
                     },
                     {
                       "kind": "file",
-                      "id": "015",
-                      "title": "Написание креативных брифов для Influencer",
+                      "id": "503",
+                      "title": "Анализируйте данные о посещаемости веб-сайта",
                       "type": "PDF",
-                      "bytes": 552343,
-                      "path": "files/doc-015.pdf"
+                      "bytes": 377508,
+                      "path": "files/doc-503.pdf"
                     },
                     {
                       "kind": "file",
-                      "id": "016",
-                      "title": "Написание питча для инфлюенсера",
+                      "id": "504",
+                      "title": "Анализируйте показатели выхода с сайта",
                       "type": "PDF",
-                      "bytes": 570749,
-                      "path": "files/doc-016.pdf"
+                      "bytes": 437965,
+                      "path": "files/doc-504.pdf"
                     },
                     {
                       "kind": "file",
-                      "id": "017",
-                      "title": "Персонализация сообщений для влиятельных лиц",
+                      "id": "505",
+                      "title": "Анализируйте показатели отказов на сайте",
                       "type": "PDF",
-                      "bytes": 426940,
-                      "path": "files/doc-017.pdf"
+                      "bytes": 594240,
+                      "path": "files/doc-505.pdf"
                     },
                     {
                       "kind": "file",
-                      "id": "018",
-                      "title": "Заключение соглашений с влиятельными лицами",
+                      "id": "506",
+                      "title": "Настройка отслеживания электронной коммерции",
                       "type": "PDF",
-                      "bytes": 342597,
-                      "path": "files/doc-018.pdf"
+                      "bytes": 364887,
+                      "path": "files/doc-506.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "507",
+                      "title": "Настройте Google Analytics",
+                      "type": "PDF",
+                      "bytes": 378114,
+                      "path": "files/doc-507.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "508",
+                      "title": "Отслеживайте цели веб-сайта",
+                      "type": "PDF",
+                      "bytes": 350070,
+                      "path": "files/doc-508.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "509",
+                      "title": "Отслеживать поведение пользователей сайта",
+                      "type": "PDF",
+                      "bytes": 358609,
+                      "path": "files/doc-509.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "510",
+                      "title": "Проанализируйте количество кликов на сайте",
+                      "type": "PDF",
+                      "bytes": 537979,
+                      "path": "files/doc-510.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "511",
+                      "title": "Разработать план A_B тестирования",
+                      "type": "PDF",
+                      "bytes": 366595,
+                      "path": "files/doc-511.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "512",
+                      "title": "Разработать сегментацию веб-сайта",
+                      "type": "PDF",
+                      "bytes": 368334,
+                      "path": "files/doc-512.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "513",
+                      "title": "Разработка оптимизации воронки веб-сайта",
+                      "type": "PDF",
+                      "bytes": 351558,
+                      "path": "files/doc-513.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "514",
+                      "title": "Разработка показателей эффективности веб-сайта",
+                      "type": "PDF",
+                      "bytes": 347806,
+                      "path": "files/doc-514.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "515",
+                      "title": "Разработка системы отслеживания конверсии веб-сайта",
+                      "type": "PDF",
+                      "bytes": 557924,
+                      "path": "files/doc-515.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "516",
+                      "title": "Создание моделирования атрибуции веб-сайта",
+                      "type": "PDF",
+                      "bytes": 346170,
+                      "path": "files/doc-516.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "517",
+                      "title": "Создание пожизненной ценности клиента веб-сайта",
+                      "type": "PDF",
+                      "bytes": 347027,
+                      "path": "files/doc-517.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "518",
+                      "title": "Создание пользовательских отчетов",
+                      "type": "PDF",
+                      "bytes": 345716,
+                      "path": "files/doc-518.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "519",
+                      "title": "Создание тепловых карт",
+                      "type": "PDF",
+                      "bytes": 368049,
+                      "path": "files/doc-519.pdf"
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "20. Клиент сервис",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "138",
+                  "title": "Коммуникация с клиентами",
+                  "type": "PDF",
+                  "bytes": 208643,
+                  "path": "files/doc-138.pdf"
                 },
                 {
-                  "kind": "folder",
-                  "name": "15. PR-маркетинг",
-                  "children": [
-                    {
-                      "kind": "file",
-                      "id": "019",
-                      "title": "Анализ эффективности рекламы",
-                      "type": "PDF",
-                      "bytes": 529982,
-                      "path": "files/doc-019.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "020",
-                      "title": "Проведение исследования ключевых слов",
-                      "type": "PDF",
-                      "bytes": 431073,
-                      "path": "files/doc-020.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "021",
-                      "title": "Генерация ключевых слов Google Ads",
-                      "type": "PDF",
-                      "bytes": 367254,
-                      "path": "files/doc-021.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "022",
-                      "title": "Генерирование идей рекламных копий",
-                      "type": "PDF",
-                      "bytes": 353196,
-                      "path": "files/doc-022.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "023",
-                      "title": "Генерирование идей таргетинга Instagram Ads",
-                      "type": "PDF",
-                      "bytes": 364571,
-                      "path": "files/doc-023.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "024",
-                      "title": "Генерирование идей таргетинга LinkedIn Ads",
-                      "type": "PDF",
-                      "bytes": 347019,
-                      "path": "files/doc-024.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "025",
-                      "title": "Генерирование идей таргетинга Pinterest Ads",
-                      "type": "PDF",
-                      "bytes": 364275,
-                      "path": "files/doc-025.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "026",
-                      "title": "Генерирование идей таргетинга для Twitter Ads",
-                      "type": "PDF",
-                      "bytes": 345088,
-                      "path": "files/doc-026.pdf"
-                    }
-                  ]
+                  "kind": "file",
+                  "id": "139",
+                  "title": "Опросы клиентов",
+                  "type": "PDF",
+                  "bytes": 195018,
+                  "path": "files/doc-139.pdf"
                 },
                 {
-                  "kind": "folder",
-                  "name": "16. Партнерский маркетинг",
-                  "children": [
-                    {
-                      "kind": "file",
-                      "id": "027",
-                      "title": "Анализ показателей производительности",
-                      "type": "PDF",
-                      "bytes": 385153,
-                      "path": "files/doc-027.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "028",
-                      "title": "Мониторинг соответствия",
-                      "type": "PDF",
-                      "bytes": 529525,
-                      "path": "files/doc-028.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "029",
-                      "title": "Оптимизация для конверсии",
-                      "type": "PDF",
-                      "bytes": 531458,
-                      "path": "files/doc-029.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "030",
-                      "title": "Общение с филиалами",
-                      "type": "PDF",
-                      "bytes": 573692,
-                      "path": "files/doc-030.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "031",
-                      "title": "Поиск новых партнеров",
-                      "type": "PDF",
-                      "bytes": 544716,
-                      "path": "files/doc-031.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "032",
-                      "title": "Проведение вебинаров для аффилированных лиц",
-                      "type": "PDF",
-                      "bytes": 542315,
-                      "path": "files/doc-032.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "033",
-                      "title": "Предоставление отчетов о работе",
-                      "type": "PDF",
-                      "bytes": 358804,
-                      "path": "files/doc-033.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "034",
-                      "title": "Разработка новых предложений",
-                      "type": "PDF",
-                      "bytes": 336282,
-                      "path": "files/doc-034.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "035",
-                      "title": "Создание программ стимулирования",
-                      "type": "PDF",
-                      "bytes": 363620,
-                      "path": "files/doc-035.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "036",
-                      "title": "Создание рекламных стратегий",
-                      "type": "PDF",
-                      "bytes": 339257,
-                      "path": "files/doc-036.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "037",
-                      "title": "Выявление высокоэффективных партнеров",
-                      "type": "PDF",
-                      "bytes": 360772,
-                      "path": "files/doc-037.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "038",
-                      "title": "Ведение переговоров о ставках комиссионных",
-                      "type": "PDF",
-                      "bytes": 337151,
-                      "path": "files/doc-038.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "039",
-                      "title": "Управление партнерскими отношениями",
-                      "type": "PDF",
-                      "bytes": 354578,
-                      "path": "files/doc-039.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "040",
-                      "title": "Запуск конкурсов для рефералов",
-                      "type": "PDF",
-                      "bytes": 530373,
-                      "path": "files/doc-040.pdf"
-                    }
-                  ]
+                  "kind": "file",
+                  "id": "140",
+                  "title": "Ответы на гневные или положительные комментарии",
+                  "type": "PDF",
+                  "bytes": 207373,
+                  "path": "files/doc-140.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "141",
+                  "title": "Повышение  возврата клиентов",
+                  "type": "PDF",
+                  "bytes": 213451,
+                  "path": "files/doc-141.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "142",
+                  "title": "Повышение % возврата клиентов",
+                  "type": "PDF",
+                  "bytes": 34468,
+                  "path": "files/doc-142.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "143",
+                  "title": "Разработка блока ЧАВО",
+                  "type": "PDF",
+                  "bytes": 207368,
+                  "path": "files/doc-143.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "21. Копирайтинг",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "144",
+                  "title": "Cоздание уникального стиля письма",
+                  "type": "PDF",
+                  "bytes": 207714,
+                  "path": "files/doc-144.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "150",
+                  "title": "Вычитка текста",
+                  "type": "PDF",
+                  "bytes": 193801,
+                  "path": "files/doc-150.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "145",
+                  "title": "Написание постов",
+                  "type": "PDF",
+                  "bytes": 309017,
+                  "path": "files/doc-145.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "146",
+                  "title": "Написание электронной книги",
+                  "type": "PDF",
+                  "bytes": 304823,
+                  "path": "files/doc-146.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "147",
+                  "title": "Сложные шаблоны",
+                  "type": "PDF",
+                  "bytes": 278204,
+                  "path": "files/doc-147.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "148",
+                  "title": "Создание целевой страницы",
+                  "type": "PDF",
+                  "bytes": 315001,
+                  "path": "files/doc-148.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "149",
+                  "title": "Творческое письмо",
+                  "type": "PDF",
+                  "bytes": 303237,
+                  "path": "files/doc-149.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "151",
+                  "title": "Улучшение текущего текста",
+                  "type": "PDF",
+                  "bytes": 267251,
+                  "path": "files/doc-151.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "22. Подкасты",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "154",
+                  "title": "Вопросы для подкаст-интервью",
+                  "type": "PDF",
+                  "bytes": 199143,
+                  "path": "files/doc-154.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "152",
+                  "title": "Призыв к действию для слушателей",
+                  "type": "PDF",
+                  "bytes": 207308,
+                  "path": "files/doc-152.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "153",
+                  "title": "Сценарий для подкаста",
+                  "type": "PDF",
+                  "bytes": 207306,
+                  "path": "files/doc-153.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "23. Сетевой маркетинг",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "155",
+                  "title": "Email-цепочки для продвижения продуктов",
+                  "type": "PDF",
+                  "bytes": 212756,
+                  "path": "files/doc-155.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "157",
+                  "title": "Обзор продукта",
+                  "type": "PDF",
+                  "bytes": 198022,
+                  "path": "files/doc-157.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "156",
+                  "title": "Описание к продуктам",
+                  "type": "PDF",
+                  "bytes": 205755,
+                  "path": "files/doc-156.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "158",
+                  "title": "Рекомендательные посты",
+                  "type": "PDF",
+                  "bytes": 194904,
+                  "path": "files/doc-158.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "159",
+                  "title": "Сравнительная таблица продуктов",
+                  "type": "PDF",
+                  "bytes": 197736,
+                  "path": "files/doc-159.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "24. Реклама продукта, услуг",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "166",
+                  "title": "Заголовки для креативов",
+                  "type": "PDF",
+                  "bytes": 210640,
+                  "path": "files/doc-166.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "167",
+                  "title": "Идеи для креативов",
+                  "type": "PDF",
+                  "bytes": 204546,
+                  "path": "files/doc-167.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "160",
+                  "title": "Мозговой штурм для улучшения креативов",
+                  "type": "PDF",
+                  "bytes": 198537,
+                  "path": "files/doc-160.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "161",
+                  "title": "Поиск болей идеального клиента",
+                  "type": "PDF",
+                  "bytes": 208264,
+                  "path": "files/doc-161.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "162",
+                  "title": "Разработка вариантов для а_б тестирования",
+                  "type": "PDF",
+                  "bytes": 203095,
+                  "path": "files/doc-162.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "163",
+                  "title": "Создание изображений для креативов",
+                  "type": "PDF",
+                  "bytes": 264914,
+                  "path": "files/doc-163.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "164",
+                  "title": "Сценарии для видео-креативов",
+                  "type": "PDF",
+                  "bytes": 208365,
+                  "path": "files/doc-164.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "165",
+                  "title": "Тексты для креативов",
+                  "type": "PDF",
+                  "bytes": 204124,
+                  "path": "files/doc-165.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "25. Методы работы с ChatGPT",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "173",
+                  "title": "Генератор промтов",
+                  "type": "PDF",
+                  "bytes": 360017,
+                  "path": "files/doc-173.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "520",
+                  "title": "Метод «Действуй как»",
+                  "type": "PDF",
+                  "bytes": 379976,
+                  "path": "files/doc-520.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "521",
+                  "title": "Метод «Спроси меня»",
+                  "type": "PDF",
+                  "bytes": 306231,
+                  "path": "files/doc-521.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "171",
+                  "title": "Метод разбивки",
+                  "type": "PDF",
+                  "bytes": 371095,
+                  "path": "files/doc-171.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "172",
+                  "title": "Метод цепочки мыслей",
+                  "type": "PDF",
+                  "bytes": 304322,
+                  "path": "files/doc-172.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "522",
+                  "title": "Метод “Начало”",
+                  "type": "PDF",
+                  "bytes": 369819,
+                  "path": "files/doc-522.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "26. Бизнес",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "174",
+                  "title": "Анализ конкурентов",
+                  "type": "PDF",
+                  "bytes": 314306,
+                  "path": "files/doc-174.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "177",
+                  "title": "Генерация бизнес-идей",
+                  "type": "PDF",
+                  "bytes": 308907,
+                  "path": "files/doc-177.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "175",
+                  "title": "Написание резюме",
+                  "type": "PDF",
+                  "bytes": 306029,
+                  "path": "files/doc-175.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "176",
+                  "title": "Написание сопроводительного письма",
+                  "type": "PDF",
+                  "bytes": 310981,
+                  "path": "files/doc-176.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "178",
+                  "title": "Создание бизнес-плана",
+                  "type": "PDF",
+                  "bytes": 310628,
+                  "path": "files/doc-178.pdf"
+                }
+              ]
+            },
+            {
+              "kind": "folder",
+              "name": "27. Google Реклама",
+              "children": [
+                {
+                  "kind": "file",
+                  "id": "523",
+                  "title": "Гугл Аналитика",
+                  "type": "PDF",
+                  "bytes": 306004,
+                  "path": "files/doc-523.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "524",
+                  "title": "Исследование рекламных конкурентов Google",
+                  "type": "PDF",
+                  "bytes": 211079,
+                  "path": "files/doc-524.pdf"
+                },
+                {
+                  "kind": "file",
+                  "id": "525",
+                  "title": "Ключевые слова объявления Google",
+                  "type": "PDF",
+                  "bytes": 313168,
+                  "path": "files/doc-525.pdf"
                 }
               ]
             },
@@ -786,11 +2161,11 @@
                     },
                     {
                       "kind": "file",
-                      "id": "181",
-                      "title": "Оказывать академическую поддержку",
+                      "id": "193",
+                      "title": "Дать советы по прохождению теста",
                       "type": "PDF",
-                      "bytes": 436527,
-                      "path": "files/doc-181.pdf"
+                      "bytes": 347625,
+                      "path": "files/doc-193.pdf"
                     },
                     {
                       "kind": "file",
@@ -799,6 +2174,14 @@
                       "type": "PDF",
                       "bytes": 345827,
                       "path": "files/doc-182.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "181",
+                      "title": "Оказывать академическую поддержку",
+                      "type": "PDF",
+                      "bytes": 436527,
+                      "path": "files/doc-181.pdf"
                     },
                     {
                       "kind": "file",
@@ -815,14 +2198,6 @@
                       "type": "PDF",
                       "bytes": 347158,
                       "path": "files/doc-184.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "185",
-                      "title": "Проанализируйте цели образования",
-                      "type": "PDF",
-                      "bytes": 549986,
-                      "path": "files/doc-185.pdf"
                     },
                     {
                       "kind": "file",
@@ -858,6 +2233,22 @@
                     },
                     {
                       "kind": "file",
+                      "id": "185",
+                      "title": "Проанализируйте цели образования",
+                      "type": "PDF",
+                      "bytes": 549986,
+                      "path": "files/doc-185.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "192",
+                      "title": "Рекомендовать внеклассные мероприятия",
+                      "type": "PDF",
+                      "bytes": 421523,
+                      "path": "files/doc-192.pdf"
+                    },
+                    {
+                      "kind": "file",
                       "id": "190",
                       "title": "Рекомендовать образовательные программы",
                       "type": "PDF",
@@ -871,22 +2262,6 @@
                       "type": "PDF",
                       "bytes": 581778,
                       "path": "files/doc-191.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "192",
-                      "title": "Рекомендовать внеклассные мероприятия",
-                      "type": "PDF",
-                      "bytes": 421523,
-                      "path": "files/doc-192.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "193",
-                      "title": "Дать советы по прохождению теста",
-                      "type": "PDF",
-                      "bytes": 347625,
-                      "path": "files/doc-193.pdf"
                     }
                   ]
                 },
@@ -936,22 +2311,6 @@
                     },
                     {
                       "kind": "file",
-                      "id": "199",
-                      "title": "Проанализируйте структуру расходов",
-                      "type": "PDF",
-                      "bytes": 357899,
-                      "path": "files/doc-199.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "200",
-                      "title": "Проанализируйте финансовые цели",
-                      "type": "PDF",
-                      "bytes": 364137,
-                      "path": "files/doc-200.pdf"
-                    },
-                    {
-                      "kind": "file",
                       "id": "201",
                       "title": "Предложите инвестиции",
                       "type": "PDF",
@@ -965,6 +2324,22 @@
                       "type": "PDF",
                       "bytes": 347137,
                       "path": "files/doc-202.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "199",
+                      "title": "Проанализируйте структуру расходов",
+                      "type": "PDF",
+                      "bytes": 357899,
+                      "path": "files/doc-199.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "200",
+                      "title": "Проанализируйте финансовые цели",
+                      "type": "PDF",
+                      "bytes": 364137,
+                      "path": "files/doc-200.pdf"
                     },
                     {
                       "kind": "file",
@@ -984,14 +2359,6 @@
                     },
                     {
                       "kind": "file",
-                      "id": "205",
-                      "title": "Создайте финансовый план",
-                      "type": "PDF",
-                      "bytes": 595873,
-                      "path": "files/doc-205.pdf"
-                    },
-                    {
-                      "kind": "file",
                       "id": "206",
                       "title": "Советы по кредитной истории",
                       "type": "PDF",
@@ -1005,10 +2372,28 @@
                       "type": "PDF",
                       "bytes": 365092,
                       "path": "files/doc-207.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "205",
+                      "title": "Создайте финансовый план",
+                      "type": "PDF",
+                      "bytes": 595873,
+                      "path": "files/doc-205.pdf"
                     }
                   ]
                 }
               ]
+            },
+            {
+              "kind": "folder",
+              "name": "4. Недвижимость",
+              "children": []
+            },
+            {
+              "kind": "folder",
+              "name": "5. Поддержка клиентов",
+              "children": []
             },
             {
               "kind": "folder",
@@ -1020,11 +2405,19 @@
                   "children": [
                     {
                       "kind": "file",
-                      "id": "208",
-                      "title": "Определение целевого рынка",
+                      "id": "211",
+                      "title": "Генерация элеваторного питча",
                       "type": "PDF",
-                      "bytes": 545905,
-                      "path": "files/doc-208.pdf"
+                      "bytes": 550828,
+                      "path": "files/doc-211.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "217",
+                      "title": "Изучение конкурентов",
+                      "type": "PDF",
+                      "bytes": 547036,
+                      "path": "files/doc-217.pdf"
                     },
                     {
                       "kind": "file",
@@ -1036,19 +2429,19 @@
                     },
                     {
                       "kind": "file",
+                      "id": "208",
+                      "title": "Определение целевого рынка",
+                      "type": "PDF",
+                      "bytes": 545905,
+                      "path": "files/doc-208.pdf"
+                    },
+                    {
+                      "kind": "file",
                       "id": "210",
                       "title": "Проведение маркетинговых исследований",
                       "type": "PDF",
                       "bytes": 553484,
                       "path": "files/doc-210.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "211",
-                      "title": "Генерация элеваторного питча",
-                      "type": "PDF",
-                      "bytes": 550828,
-                      "path": "files/doc-211.pdf"
                     },
                     {
                       "kind": "file",
@@ -1089,408 +2482,6 @@
                       "type": "PDF",
                       "bytes": 547779,
                       "path": "files/doc-216.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "217",
-                      "title": "Изучение конкурентов",
-                      "type": "PDF",
-                      "bytes": 547036,
-                      "path": "files/doc-217.pdf"
-                    }
-                  ]
-                },
-                {
-                  "kind": "folder",
-                  "name": "2. Брендинг",
-                  "children": [
-                    {
-                      "kind": "file",
-                      "id": "274",
-                      "title": "Название продукции или компании",
-                      "type": "PDF",
-                      "bytes": 546662,
-                      "path": "files/doc-274.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "275",
-                      "title": "Проектирование упаковки",
-                      "type": "PDF",
-                      "bytes": 545145,
-                      "path": "files/doc-275.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "276",
-                      "title": "Разработка фирменного стиля",
-                      "type": "PDF",
-                      "bytes": 548831,
-                      "path": "files/doc-276.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "277",
-                      "title": "Создание логотипов",
-                      "type": "PDF",
-                      "bytes": 545914,
-                      "path": "files/doc-277.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "278",
-                      "title": "Составление тезисов",
-                      "type": "PDF",
-                      "bytes": 544750,
-                      "path": "files/doc-278.pdf"
-                    }
-                  ]
-                },
-                {
-                  "kind": "folder",
-                  "name": "3. Маркетинг",
-                  "children": [
-                    {
-                      "kind": "file",
-                      "id": "297",
-                      "title": "Анализ маркетинговых показателей",
-                      "type": "PDF",
-                      "bytes": 545208,
-                      "path": "files/doc-297.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "298",
-                      "title": "Определение партнерских отношений с влиятельными лицами",
-                      "type": "PDF",
-                      "bytes": 547935,
-                      "path": "files/doc-298.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "299",
-                      "title": "Написание кампаний по электронной почте",
-                      "type": "PDF",
-                      "bytes": 554293,
-                      "path": "files/doc-299.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "300",
-                      "title": "Проведение PR-пропаганды",
-                      "type": "PDF",
-                      "bytes": 551780,
-                      "path": "files/doc-300.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "301",
-                      "title": "Разработка цифровых объявлений",
-                      "type": "PDF",
-                      "bytes": 549781,
-                      "path": "files/doc-301.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "302",
-                      "title": "Создание контента для социальных сетей",
-                      "type": "PDF",
-                      "bytes": 548636,
-                      "path": "files/doc-302.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "303",
-                      "title": "Создание стратегии генерации лидов",
-                      "type": "PDF",
-                      "bytes": 545697,
-                      "path": "files/doc-303.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "304",
-                      "title": "Составление копий продаж",
-                      "type": "PDF",
-                      "bytes": 550835,
-                      "path": "files/doc-304.pdf"
-                    }
-                  ]
-                },
-                {
-                  "kind": "folder",
-                  "name": "4. Продажи",
-                  "children": [
-                    {
-                      "kind": "file",
-                      "id": "327",
-                      "title": "Проведение разъяснительной работы по продажам",
-                      "type": "PDF",
-                      "bytes": 546240,
-                      "path": "files/doc-327.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "328",
-                      "title": "Развитие отношений с клиентами",
-                      "type": "PDF",
-                      "bytes": 544921,
-                      "path": "files/doc-328.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "329",
-                      "title": "Создание коммерческих предложений",
-                      "type": "PDF",
-                      "bytes": 549395,
-                      "path": "files/doc-329.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "330",
-                      "title": "Создание презентаций по продажам",
-                      "type": "PDF",
-                      "bytes": 546360,
-                      "path": "files/doc-330.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "331",
-                      "title": "Создание скриптов продаж",
-                      "type": "PDF",
-                      "bytes": 551325,
-                      "path": "files/doc-331.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "332",
-                      "title": "Выявление потенциальных покупателей",
-                      "type": "PDF",
-                      "bytes": 548118,
-                      "path": "files/doc-332.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "333",
-                      "title": "Ведение переговоров по контрактам",
-                      "type": "PDF",
-                      "bytes": 543250,
-                      "path": "files/doc-333.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "334",
-                      "title": "Управление конвейером продаж",
-                      "type": "PDF",
-                      "bytes": 550648,
-                      "path": "files/doc-334.pdf"
-                    }
-                  ]
-                },
-                {
-                  "kind": "folder",
-                  "name": "5. Поддержка клиентов",
-                  "children": [
-                    {
-                      "kind": "file",
-                      "id": "335",
-                      "title": "Оказание помощи в устранении неисправностей",
-                      "type": "PDF",
-                      "bytes": 544676,
-                      "path": "files/doc-335.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "336",
-                      "title": "Ответы на запросы клиентов",
-                      "type": "PDF",
-                      "bytes": 547121,
-                      "path": "files/doc-336.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "337",
-                      "title": "Написание статей для базы знаний",
-                      "type": "PDF",
-                      "bytes": 550806,
-                      "path": "files/doc-337.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "338",
-                      "title": "Работа с жалобами клиентов",
-                      "type": "PDF",
-                      "bytes": 545159,
-                      "path": "files/doc-338.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "339",
-                      "title": "Управление тикетами поддержки",
-                      "type": "PDF",
-                      "bytes": 544104,
-                      "path": "files/doc-339.pdf"
-                    }
-                  ]
-                },
-                {
-                  "kind": "folder",
-                  "name": "7. Финансы",
-                  "children": [
-                    {
-                      "kind": "file",
-                      "id": "340",
-                      "title": "Анализ финансовых показателей",
-                      "type": "PDF",
-                      "bytes": 547617,
-                      "path": "files/doc-340.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "341",
-                      "title": "Подготовка налоговых документов",
-                      "type": "PDF",
-                      "bytes": 547200,
-                      "path": "files/doc-341.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "342",
-                      "title": "Проведение финансового анализа",
-                      "type": "PDF",
-                      "bytes": 545682,
-                      "path": "files/doc-342.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "343",
-                      "title": "Создание бюджетных планов",
-                      "type": "PDF",
-                      "bytes": 549009,
-                      "path": "files/doc-343.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "344",
-                      "title": "Управление денежными потоками",
-                      "type": "PDF",
-                      "bytes": 547763,
-                      "path": "files/doc-344.pdf"
-                    }
-                  ]
-                },
-                {
-                  "kind": "folder",
-                  "name": "8. Legal",
-                  "children": [
-                    {
-                      "kind": "file",
-                      "id": "345",
-                      "title": "Проведение поиска по товарным знакам",
-                      "type": "PDF",
-                      "bytes": 546738,
-                      "path": "files/doc-345.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "346",
-                      "title": "Создание политики конфиденциальности",
-                      "type": "PDF",
-                      "bytes": 547520,
-                      "path": "files/doc-346.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "347",
-                      "title": "Составление договоров",
-                      "type": "PDF",
-                      "bytes": 546080,
-                      "path": "files/doc-347.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "348",
-                      "title": "Управление интеллектуальной собственностью",
-                      "type": "PDF",
-                      "bytes": 551815,
-                      "path": "files/doc-348.pdf"
-                    }
-                  ]
-                },
-                {
-                  "kind": "folder",
-                  "name": "9. Человеческие ресурсы",
-                  "children": [
-                    {
-                      "kind": "file",
-                      "id": "349",
-                      "title": "Определение каналов набора персонала",
-                      "type": "PDF",
-                      "bytes": 545988,
-                      "path": "files/doc-349.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "350",
-                      "title": "Обработка предложений о работе",
-                      "type": "PDF",
-                      "bytes": 544848,
-                      "path": "files/doc-350.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "351",
-                      "title": "Проведение оценки кандидатов",
-                      "type": "PDF",
-                      "bytes": 547216,
-                      "path": "files/doc-351.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "352",
-                      "title": "Проведение интервью",
-                      "type": "PDF",
-                      "bytes": 546528,
-                      "path": "files/doc-352.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "353",
-                      "title": "Проведение проверок биографических данных",
-                      "type": "PDF",
-                      "bytes": 552128,
-                      "path": "files/doc-353.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "354",
-                      "title": "Разработка тренингов для сотрудников",
-                      "type": "PDF",
-                      "bytes": 549715,
-                      "path": "files/doc-354.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "355",
-                      "title": "Работа с отказами кандидатов",
-                      "type": "PDF",
-                      "bytes": 549510,
-                      "path": "files/doc-355.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "356",
-                      "title": "Создание должностных инструкций",
-                      "type": "PDF",
-                      "bytes": 547067,
-                      "path": "files/doc-356.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "357",
-                      "title": "Управление учетными записями сотрудников",
-                      "type": "PDF",
-                      "bytes": 549723,
-                      "path": "files/doc-357.pdf"
                     }
                   ]
                 },
@@ -1562,14 +2553,6 @@
                     },
                     {
                       "kind": "file",
-                      "id": "225",
-                      "title": "Прогнозирование продаж",
-                      "type": "PDF",
-                      "bytes": 543564,
-                      "path": "files/doc-225.pdf"
-                    },
-                    {
-                      "kind": "file",
                       "id": "226",
                       "title": "Проведение анализа данных",
                       "type": "PDF",
@@ -1578,11 +2561,11 @@
                     },
                     {
                       "kind": "file",
-                      "id": "227",
-                      "title": "Создание отчетов",
+                      "id": "225",
+                      "title": "Прогнозирование продаж",
                       "type": "PDF",
-                      "bytes": 545768,
-                      "path": "files/doc-227.pdf"
+                      "bytes": 543564,
+                      "path": "files/doc-225.pdf"
                     },
                     {
                       "kind": "file",
@@ -1591,6 +2574,14 @@
                       "type": "PDF",
                       "bytes": 548489,
                       "path": "files/doc-228.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "227",
+                      "title": "Создание отчетов",
+                      "type": "PDF",
+                      "bytes": 545768,
+                      "path": "files/doc-227.pdf"
                     }
                   ]
                 },
@@ -1678,6 +2669,14 @@
                     },
                     {
                       "kind": "file",
+                      "id": "240",
+                      "title": "Предоставление коучинга для руководителей",
+                      "type": "PDF",
+                      "bytes": 548448,
+                      "path": "files/doc-240.pdf"
+                    },
+                    {
+                      "kind": "file",
                       "id": "238",
                       "title": "Проведение оценки эффективности работы",
                       "type": "PDF",
@@ -1691,14 +2690,6 @@
                       "type": "PDF",
                       "bytes": 546738,
                       "path": "files/doc-239.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "240",
-                      "title": "Предоставление коучинга для руководителей",
-                      "type": "PDF",
-                      "bytes": 548448,
-                      "path": "files/doc-240.pdf"
                     },
                     {
                       "kind": "file",
@@ -1778,22 +2769,6 @@
                   "children": [
                     {
                       "kind": "file",
-                      "id": "249",
-                      "title": "Проведение имитационных собеседований",
-                      "type": "PDF",
-                      "bytes": 539213,
-                      "path": "files/doc-249.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "250",
-                      "title": "Проведение стажировки на рабочем месте",
-                      "type": "PDF",
-                      "bytes": 547560,
-                      "path": "files/doc-250.pdf"
-                    },
-                    {
-                      "kind": "file",
                       "id": "251",
                       "title": "Предоставление наставничества",
                       "type": "PDF",
@@ -1807,6 +2782,22 @@
                       "type": "PDF",
                       "bytes": 547978,
                       "path": "files/doc-252.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "249",
+                      "title": "Проведение имитационных собеседований",
+                      "type": "PDF",
+                      "bytes": 539213,
+                      "path": "files/doc-249.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "250",
+                      "title": "Проведение стажировки на рабочем месте",
+                      "type": "PDF",
+                      "bytes": 547560,
+                      "path": "files/doc-250.pdf"
                     },
                     {
                       "kind": "file",
@@ -1828,6 +2819,44 @@
                 },
                 {
                   "kind": "folder",
+                  "name": "16. Развитие лидерства",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "526",
+                      "title": "Предоставление коучинга для руководителей",
+                      "type": "PDF",
+                      "bytes": 548691,
+                      "path": "files/doc-526.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "527",
+                      "title": "Проведение оценки лидерства",
+                      "type": "PDF",
+                      "bytes": 547799,
+                      "path": "files/doc-527.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "528",
+                      "title": "Разработка планов преемственности",
+                      "type": "PDF",
+                      "bytes": 548039,
+                      "path": "files/doc-528.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "529",
+                      "title": "Создание планов развития лидерских качеств",
+                      "type": "PDF",
+                      "bytes": 550177,
+                      "path": "files/doc-529.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
                   "name": "17. Управление проектами",
                   "children": [
                     {
@@ -1840,11 +2869,11 @@
                     },
                     {
                       "kind": "file",
-                      "id": "256",
-                      "title": "Определение зависимостей проекта",
+                      "id": "259",
+                      "title": "Назначение задач членам команды",
                       "type": "PDF",
-                      "bytes": 543753,
-                      "path": "files/doc-256.pdf"
+                      "bytes": 547400,
+                      "path": "files/doc-259.pdf"
                     },
                     {
                       "kind": "file",
@@ -1856,19 +2885,19 @@
                     },
                     {
                       "kind": "file",
+                      "id": "256",
+                      "title": "Определение зависимостей проекта",
+                      "type": "PDF",
+                      "bytes": 543753,
+                      "path": "files/doc-256.pdf"
+                    },
+                    {
+                      "kind": "file",
                       "id": "258",
                       "title": "Отслеживание хода реализации проекта",
                       "type": "PDF",
                       "bytes": 545923,
                       "path": "files/doc-258.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "259",
-                      "title": "Назначение задач членам команды",
-                      "type": "PDF",
-                      "bytes": 547400,
-                      "path": "files/doc-259.pdf"
                     },
                     {
                       "kind": "file",
@@ -1998,16 +3027,54 @@
                 },
                 {
                   "kind": "folder",
-                  "name": "23. Культура компании",
+                  "name": "2. Брендинг",
                   "children": [
                     {
                       "kind": "file",
-                      "id": "279",
-                      "title": "Определение культурных инициатив",
+                      "id": "274",
+                      "title": "Название продукции или компании",
                       "type": "PDF",
-                      "bytes": 542496,
-                      "path": "files/doc-279.pdf"
+                      "bytes": 546662,
+                      "path": "files/doc-274.pdf"
                     },
+                    {
+                      "kind": "file",
+                      "id": "275",
+                      "title": "Проектирование упаковки",
+                      "type": "PDF",
+                      "bytes": 545145,
+                      "path": "files/doc-275.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "276",
+                      "title": "Разработка фирменного стиля",
+                      "type": "PDF",
+                      "bytes": 548831,
+                      "path": "files/doc-276.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "277",
+                      "title": "Создание логотипов",
+                      "type": "PDF",
+                      "bytes": 545914,
+                      "path": "files/doc-277.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "278",
+                      "title": "Составление тезисов",
+                      "type": "PDF",
+                      "bytes": 544750,
+                      "path": "files/doc-278.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "23. Культура компании",
+                  "children": [
                     {
                       "kind": "file",
                       "id": "280",
@@ -2023,6 +3090,14 @@
                       "type": "PDF",
                       "bytes": 545983,
                       "path": "files/doc-281.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "279",
+                      "title": "Определение культурных инициатив",
+                      "type": "PDF",
+                      "bytes": 542496,
+                      "path": "files/doc-279.pdf"
                     },
                     {
                       "kind": "file",
@@ -2106,6 +3181,60 @@
                 },
                 {
                   "kind": "folder",
+                  "name": "26. Бизнес-аналитика",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "530",
+                      "title": "Анализ тенденций рынка",
+                      "type": "PDF",
+                      "bytes": 549626,
+                      "path": "files/doc-530.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "531",
+                      "title": "Определение возможностей роста",
+                      "type": "PDF",
+                      "bytes": 559992,
+                      "path": "files/doc-531.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "532",
+                      "title": "Проведение конкурентного анализа",
+                      "type": "PDF",
+                      "bytes": 546591,
+                      "path": "files/doc-532.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "533",
+                      "title": "Проведение отраслевых исследований",
+                      "type": "PDF",
+                      "bytes": 550937,
+                      "path": "files/doc-533.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "534",
+                      "title": "Проведение оценки бизнес-аналитики",
+                      "type": "PDF",
+                      "bytes": 547521,
+                      "path": "files/doc-534.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "535",
+                      "title": "Создание приборных панелей бизнес-аналитики",
+                      "type": "PDF",
+                      "bytes": 544441,
+                      "path": "files/doc-535.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
                   "name": "29. UX, UI дизайн",
                   "children": [
                     {
@@ -2155,6 +3284,76 @@
                       "type": "PDF",
                       "bytes": 552203,
                       "path": "files/doc-296.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "3. Маркетинг",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "297",
+                      "title": "Анализ маркетинговых показателей",
+                      "type": "PDF",
+                      "bytes": 545208,
+                      "path": "files/doc-297.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "299",
+                      "title": "Написание кампаний по электронной почте",
+                      "type": "PDF",
+                      "bytes": 554293,
+                      "path": "files/doc-299.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "298",
+                      "title": "Определение партнерских отношений с влиятельными лицами",
+                      "type": "PDF",
+                      "bytes": 547935,
+                      "path": "files/doc-298.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "300",
+                      "title": "Проведение PR-пропаганды",
+                      "type": "PDF",
+                      "bytes": 551780,
+                      "path": "files/doc-300.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "301",
+                      "title": "Разработка цифровых объявлений",
+                      "type": "PDF",
+                      "bytes": 549781,
+                      "path": "files/doc-301.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "302",
+                      "title": "Создание контента для социальных сетей",
+                      "type": "PDF",
+                      "bytes": 548636,
+                      "path": "files/doc-302.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "303",
+                      "title": "Создание стратегии генерации лидов",
+                      "type": "PDF",
+                      "bytes": 545697,
+                      "path": "files/doc-303.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "304",
+                      "title": "Составление копий продаж",
+                      "type": "PDF",
+                      "bytes": 550835,
+                      "path": "files/doc-304.pdf"
                     }
                   ]
                 },
@@ -2256,19 +3455,19 @@
                   "children": [
                     {
                       "kind": "file",
-                      "id": "315",
-                      "title": "Определение мест проведения мероприятий",
-                      "type": "PDF",
-                      "bytes": 544697,
-                      "path": "files/doc-315.pdf"
-                    },
-                    {
-                      "kind": "file",
                       "id": "316",
                       "title": "Обработка регистраций на мероприятия",
                       "type": "PDF",
                       "bytes": 552276,
                       "path": "files/doc-316.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "315",
+                      "title": "Определение мест проведения мероприятий",
+                      "type": "PDF",
+                      "bytes": 544697,
+                      "path": "files/doc-315.pdf"
                     },
                     {
                       "kind": "file",
@@ -2318,19 +3517,19 @@
                   "children": [
                     {
                       "kind": "file",
-                      "id": "322",
-                      "title": "Определение возможностей локализации",
-                      "type": "PDF",
-                      "bytes": 567789,
-                      "path": "files/doc-322.pdf"
-                    },
-                    {
-                      "kind": "file",
                       "id": "323",
                       "title": "Обеспечение соблюдения правил локализации",
                       "type": "PDF",
                       "bytes": 579198,
                       "path": "files/doc-323.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "322",
+                      "title": "Определение возможностей локализации",
+                      "type": "PDF",
+                      "bytes": 567789,
+                      "path": "files/doc-322.pdf"
                     },
                     {
                       "kind": "file",
@@ -2357,6 +3556,284 @@
                       "path": "files/doc-326.pdf"
                     }
                   ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "4. Продажи",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "333",
+                      "title": "Ведение переговоров по контрактам",
+                      "type": "PDF",
+                      "bytes": 543250,
+                      "path": "files/doc-333.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "332",
+                      "title": "Выявление потенциальных покупателей",
+                      "type": "PDF",
+                      "bytes": 548118,
+                      "path": "files/doc-332.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "327",
+                      "title": "Проведение разъяснительной работы по продажам",
+                      "type": "PDF",
+                      "bytes": 546240,
+                      "path": "files/doc-327.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "328",
+                      "title": "Развитие отношений с клиентами",
+                      "type": "PDF",
+                      "bytes": 544921,
+                      "path": "files/doc-328.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "329",
+                      "title": "Создание коммерческих предложений",
+                      "type": "PDF",
+                      "bytes": 549395,
+                      "path": "files/doc-329.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "330",
+                      "title": "Создание презентаций по продажам",
+                      "type": "PDF",
+                      "bytes": 546360,
+                      "path": "files/doc-330.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "331",
+                      "title": "Создание скриптов продаж",
+                      "type": "PDF",
+                      "bytes": 551325,
+                      "path": "files/doc-331.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "334",
+                      "title": "Управление конвейером продаж",
+                      "type": "PDF",
+                      "bytes": 550648,
+                      "path": "files/doc-334.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "5. Поддержка клиентов",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "337",
+                      "title": "Написание статей для базы знаний",
+                      "type": "PDF",
+                      "bytes": 550806,
+                      "path": "files/doc-337.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "335",
+                      "title": "Оказание помощи в устранении неисправностей",
+                      "type": "PDF",
+                      "bytes": 544676,
+                      "path": "files/doc-335.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "336",
+                      "title": "Ответы на запросы клиентов",
+                      "type": "PDF",
+                      "bytes": 547121,
+                      "path": "files/doc-336.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "338",
+                      "title": "Работа с жалобами клиентов",
+                      "type": "PDF",
+                      "bytes": 545159,
+                      "path": "files/doc-338.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "339",
+                      "title": "Управление тикетами поддержки",
+                      "type": "PDF",
+                      "bytes": 544104,
+                      "path": "files/doc-339.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "7. Финансы",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "340",
+                      "title": "Анализ финансовых показателей",
+                      "type": "PDF",
+                      "bytes": 547617,
+                      "path": "files/doc-340.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "341",
+                      "title": "Подготовка налоговых документов",
+                      "type": "PDF",
+                      "bytes": 547200,
+                      "path": "files/doc-341.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "342",
+                      "title": "Проведение финансового анализа",
+                      "type": "PDF",
+                      "bytes": 545682,
+                      "path": "files/doc-342.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "343",
+                      "title": "Создание бюджетных планов",
+                      "type": "PDF",
+                      "bytes": 549009,
+                      "path": "files/doc-343.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "344",
+                      "title": "Управление денежными потоками",
+                      "type": "PDF",
+                      "bytes": 547763,
+                      "path": "files/doc-344.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "8. Legal",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "345",
+                      "title": "Проведение поиска по товарным знакам",
+                      "type": "PDF",
+                      "bytes": 546738,
+                      "path": "files/doc-345.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "346",
+                      "title": "Создание политики конфиденциальности",
+                      "type": "PDF",
+                      "bytes": 547520,
+                      "path": "files/doc-346.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "347",
+                      "title": "Составление договоров",
+                      "type": "PDF",
+                      "bytes": 546080,
+                      "path": "files/doc-347.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "348",
+                      "title": "Управление интеллектуальной собственностью",
+                      "type": "PDF",
+                      "bytes": 551815,
+                      "path": "files/doc-348.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "9. Человеческие ресурсы",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "350",
+                      "title": "Обработка предложений о работе",
+                      "type": "PDF",
+                      "bytes": 544848,
+                      "path": "files/doc-350.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "349",
+                      "title": "Определение каналов набора персонала",
+                      "type": "PDF",
+                      "bytes": 545988,
+                      "path": "files/doc-349.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "352",
+                      "title": "Проведение интервью",
+                      "type": "PDF",
+                      "bytes": 546528,
+                      "path": "files/doc-352.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "351",
+                      "title": "Проведение оценки кандидатов",
+                      "type": "PDF",
+                      "bytes": 547216,
+                      "path": "files/doc-351.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "353",
+                      "title": "Проведение проверок биографических данных",
+                      "type": "PDF",
+                      "bytes": 552128,
+                      "path": "files/doc-353.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "355",
+                      "title": "Работа с отказами кандидатов",
+                      "type": "PDF",
+                      "bytes": 549510,
+                      "path": "files/doc-355.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "354",
+                      "title": "Разработка тренингов для сотрудников",
+                      "type": "PDF",
+                      "bytes": 549715,
+                      "path": "files/doc-354.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "356",
+                      "title": "Создание должностных инструкций",
+                      "type": "PDF",
+                      "bytes": 547067,
+                      "path": "files/doc-356.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "357",
+                      "title": "Управление учетными записями сотрудников",
+                      "type": "PDF",
+                      "bytes": 549723,
+                      "path": "files/doc-357.pdf"
+                    }
+                  ]
                 }
               ]
             },
@@ -2366,8 +3843,252 @@
               "children": [
                 {
                   "kind": "folder",
+                  "name": "11. Исследование",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "358",
+                      "title": "Анализ отзывов клиентов",
+                      "type": "PDF",
+                      "bytes": 347698,
+                      "path": "files/doc-358.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "363",
+                      "title": "Генерация вопросов для опроса",
+                      "type": "PDF",
+                      "bytes": 367561,
+                      "path": "files/doc-363.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "364",
+                      "title": "Генерирование идей по темам для статей",
+                      "type": "PDF",
+                      "bytes": 582812,
+                      "path": "files/doc-364.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "361",
+                      "title": "Написание исследовательских отчетов",
+                      "type": "PDF",
+                      "bytes": 351477,
+                      "path": "files/doc-361.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "360",
+                      "title": "Написание обзоров литературы",
+                      "type": "PDF",
+                      "bytes": 540732,
+                      "path": "files/doc-360.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "359",
+                      "title": "Определение тенденций развития отрасли",
+                      "type": "PDF",
+                      "bytes": 579467,
+                      "path": "files/doc-359.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "362",
+                      "title": "Проведение маркетинговых исследований",
+                      "type": "PDF",
+                      "bytes": 367473,
+                      "path": "files/doc-362.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "370",
+                      "title": "Сбор и организация данных",
+                      "type": "PDF",
+                      "bytes": 355808,
+                      "path": "files/doc-370.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "365",
+                      "title": "Создание аннотированных библиографий",
+                      "type": "PDF",
+                      "bytes": 371358,
+                      "path": "files/doc-365.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "369",
+                      "title": "Создание визуализаций данных",
+                      "type": "PDF",
+                      "bytes": 353686,
+                      "path": "files/doc-369.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "367",
+                      "title": "Создание исследовательских отчетов",
+                      "type": "PDF",
+                      "bytes": 349546,
+                      "path": "files/doc-367.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "366",
+                      "title": "Создание материалов для проверки фактов",
+                      "type": "PDF",
+                      "bytes": 344507,
+                      "path": "files/doc-366.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "368",
+                      "title": "Создание персоналий клиентов",
+                      "type": "PDF",
+                      "bytes": 549190,
+                      "path": "files/doc-368.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
+                  "name": "15. IT",
+                  "children": [
+                    {
+                      "kind": "file",
+                      "id": "376",
+                      "title": "Генерация отчетов журнала ошибок",
+                      "type": "PDF",
+                      "bytes": 366234,
+                      "path": "files/doc-376.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "377",
+                      "title": "Генерация отчетов по модульным тестам",
+                      "type": "PDF",
+                      "bytes": 542754,
+                      "path": "files/doc-377.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "378",
+                      "title": "Генерация фрагментов кода для документации",
+                      "type": "PDF",
+                      "bytes": 539983,
+                      "path": "files/doc-378.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "371",
+                      "title": "Написание документации по программному обеспечению",
+                      "type": "PDF",
+                      "bytes": 547367,
+                      "path": "files/doc-371.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "372",
+                      "title": "Написание комментариев к коду",
+                      "type": "PDF",
+                      "bytes": 585549,
+                      "path": "files/doc-372.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "373",
+                      "title": "Написание примечаний к выпуску",
+                      "type": "PDF",
+                      "bytes": 357198,
+                      "path": "files/doc-373.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "374",
+                      "title": "Написание руководств пользователя",
+                      "type": "PDF",
+                      "bytes": 349639,
+                      "path": "files/doc-374.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "375",
+                      "title": "Написание сообщений о фиксации в Git",
+                      "type": "PDF",
+                      "bytes": 553839,
+                      "path": "files/doc-375.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "380",
+                      "title": "Создание билетов Jira",
+                      "type": "PDF",
+                      "bytes": 581192,
+                      "path": "files/doc-380.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "379",
+                      "title": "Создание документации по API",
+                      "type": "PDF",
+                      "bytes": 367198,
+                      "path": "files/doc-379.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "381",
+                      "title": "Создание руководств по устранению неисправностей",
+                      "type": "PDF",
+                      "bytes": 350085,
+                      "path": "files/doc-381.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "382",
+                      "title": "Создание шаблонов AWS CloudFormation",
+                      "type": "PDF",
+                      "bytes": 363115,
+                      "path": "files/doc-382.pdf"
+                    }
+                  ]
+                },
+                {
+                  "kind": "folder",
                   "name": "6. Продажи",
                   "children": [
+                    {
+                      "kind": "file",
+                      "id": "399",
+                      "title": "Выявление возможностей для повышения продаж",
+                      "type": "PDF",
+                      "bytes": 344370,
+                      "path": "files/doc-399.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "393",
+                      "title": "Генерирование предложений для отдела продаж",
+                      "type": "PDF",
+                      "bytes": 343648,
+                      "path": "files/doc-393.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "387",
+                      "title": "Написание материалов для сравнения товаров",
+                      "type": "PDF",
+                      "bytes": 349200,
+                      "path": "files/doc-387.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "388",
+                      "title": "Написание последующих электронных писем",
+                      "type": "PDF",
+                      "bytes": 437675,
+                      "path": "files/doc-388.pdf"
+                    },
                     {
                       "kind": "file",
                       "id": "383",
@@ -2386,14 +4107,6 @@
                     },
                     {
                       "kind": "file",
-                      "id": "385",
-                      "title": "Отслеживание хода выполнения плана продаж",
-                      "type": "PDF",
-                      "bytes": 366919,
-                      "path": "files/doc-385.pdf"
-                    },
-                    {
-                      "kind": "file",
                       "id": "386",
                       "title": "Ответы на запросы по продажам",
                       "type": "PDF",
@@ -2402,19 +4115,11 @@
                     },
                     {
                       "kind": "file",
-                      "id": "387",
-                      "title": "Написание материалов для сравнения товаров",
+                      "id": "385",
+                      "title": "Отслеживание хода выполнения плана продаж",
                       "type": "PDF",
-                      "bytes": 349200,
-                      "path": "files/doc-387.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "388",
-                      "title": "Написание последующих электронных писем",
-                      "type": "PDF",
-                      "bytes": 437675,
-                      "path": "files/doc-388.pdf"
+                      "bytes": 366919,
+                      "path": "files/doc-385.pdf"
                     },
                     {
                       "kind": "file",
@@ -2447,14 +4152,6 @@
                       "type": "PDF",
                       "bytes": 349604,
                       "path": "files/doc-392.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "393",
-                      "title": "Генерирование предложений для отдела продаж",
-                      "type": "PDF",
-                      "bytes": 343648,
-                      "path": "files/doc-393.pdf"
                     },
                     {
                       "kind": "file",
@@ -2495,14 +4192,6 @@
                       "type": "PDF",
                       "bytes": 370741,
                       "path": "files/doc-398.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "399",
-                      "title": "Выявление возможностей для повышения продаж",
-                      "type": "PDF",
-                      "bytes": 344370,
-                      "path": "files/doc-399.pdf"
                     }
                   ]
                 },
@@ -2510,14 +4199,6 @@
                   "kind": "folder",
                   "name": "9. Образование",
                   "children": [
-                    {
-                      "kind": "file",
-                      "id": "400",
-                      "title": "Оценка экзаменов и заданий",
-                      "type": "PDF",
-                      "bytes": 432894,
-                      "path": "files/doc-400.pdf"
-                    },
                     {
                       "kind": "file",
                       "id": "401",
@@ -2528,11 +4209,19 @@
                     },
                     {
                       "kind": "file",
-                      "id": "402",
-                      "title": "Проведение классного руководства",
+                      "id": "400",
+                      "title": "Оценка экзаменов и заданий",
                       "type": "PDF",
-                      "bytes": 551324,
-                      "path": "files/doc-402.pdf"
+                      "bytes": 432894,
+                      "path": "files/doc-400.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "404",
+                      "title": "Предоставление советов по обучению",
+                      "type": "PDF",
+                      "bytes": 542408,
+                      "path": "files/doc-404.pdf"
                     },
                     {
                       "kind": "file",
@@ -2544,11 +4233,11 @@
                     },
                     {
                       "kind": "file",
-                      "id": "404",
-                      "title": "Предоставление советов по обучению",
+                      "id": "402",
+                      "title": "Проведение классного руководства",
                       "type": "PDF",
-                      "bytes": 542408,
-                      "path": "files/doc-404.pdf"
+                      "bytes": 551324,
+                      "path": "files/doc-402.pdf"
                     },
                     {
                       "kind": "file",
@@ -2597,218 +4286,6 @@
                       "type": "PDF",
                       "bytes": 538056,
                       "path": "files/doc-410.pdf"
-                    }
-                  ]
-                },
-                {
-                  "kind": "folder",
-                  "name": "11. Исследование",
-                  "children": [
-                    {
-                      "kind": "file",
-                      "id": "358",
-                      "title": "Анализ отзывов клиентов",
-                      "type": "PDF",
-                      "bytes": 347698,
-                      "path": "files/doc-358.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "359",
-                      "title": "Определение тенденций развития отрасли",
-                      "type": "PDF",
-                      "bytes": 579467,
-                      "path": "files/doc-359.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "360",
-                      "title": "Написание обзоров литературы",
-                      "type": "PDF",
-                      "bytes": 540732,
-                      "path": "files/doc-360.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "361",
-                      "title": "Написание исследовательских отчетов",
-                      "type": "PDF",
-                      "bytes": 351477,
-                      "path": "files/doc-361.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "362",
-                      "title": "Проведение маркетинговых исследований",
-                      "type": "PDF",
-                      "bytes": 367473,
-                      "path": "files/doc-362.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "363",
-                      "title": "Генерация вопросов для опроса",
-                      "type": "PDF",
-                      "bytes": 367561,
-                      "path": "files/doc-363.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "364",
-                      "title": "Генерирование идей по темам для статей",
-                      "type": "PDF",
-                      "bytes": 582812,
-                      "path": "files/doc-364.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "365",
-                      "title": "Создание аннотированных библиографий",
-                      "type": "PDF",
-                      "bytes": 371358,
-                      "path": "files/doc-365.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "366",
-                      "title": "Создание материалов для проверки фактов",
-                      "type": "PDF",
-                      "bytes": 344507,
-                      "path": "files/doc-366.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "367",
-                      "title": "Создание исследовательских отчетов",
-                      "type": "PDF",
-                      "bytes": 349546,
-                      "path": "files/doc-367.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "368",
-                      "title": "Создание персоналий клиентов",
-                      "type": "PDF",
-                      "bytes": 549190,
-                      "path": "files/doc-368.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "369",
-                      "title": "Создание визуализаций данных",
-                      "type": "PDF",
-                      "bytes": 353686,
-                      "path": "files/doc-369.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "370",
-                      "title": "Сбор и организация данных",
-                      "type": "PDF",
-                      "bytes": 355808,
-                      "path": "files/doc-370.pdf"
-                    }
-                  ]
-                },
-                {
-                  "kind": "folder",
-                  "name": "15. IT",
-                  "children": [
-                    {
-                      "kind": "file",
-                      "id": "371",
-                      "title": "Написание документации по программному обеспечению",
-                      "type": "PDF",
-                      "bytes": 547367,
-                      "path": "files/doc-371.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "372",
-                      "title": "Написание комментариев к коду",
-                      "type": "PDF",
-                      "bytes": 585549,
-                      "path": "files/doc-372.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "373",
-                      "title": "Написание примечаний к выпуску",
-                      "type": "PDF",
-                      "bytes": 357198,
-                      "path": "files/doc-373.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "374",
-                      "title": "Написание руководств пользователя",
-                      "type": "PDF",
-                      "bytes": 349639,
-                      "path": "files/doc-374.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "375",
-                      "title": "Написание сообщений о фиксации в Git",
-                      "type": "PDF",
-                      "bytes": 553839,
-                      "path": "files/doc-375.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "376",
-                      "title": "Генерация отчетов журнала ошибок",
-                      "type": "PDF",
-                      "bytes": 366234,
-                      "path": "files/doc-376.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "377",
-                      "title": "Генерация отчетов по модульным тестам",
-                      "type": "PDF",
-                      "bytes": 542754,
-                      "path": "files/doc-377.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "378",
-                      "title": "Генерация фрагментов кода для документации",
-                      "type": "PDF",
-                      "bytes": 539983,
-                      "path": "files/doc-378.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "379",
-                      "title": "Создание документации по API",
-                      "type": "PDF",
-                      "bytes": 367198,
-                      "path": "files/doc-379.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "380",
-                      "title": "Создание билетов Jira",
-                      "type": "PDF",
-                      "bytes": 581192,
-                      "path": "files/doc-380.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "381",
-                      "title": "Создание руководств по устранению неисправностей",
-                      "type": "PDF",
-                      "bytes": 350085,
-                      "path": "files/doc-381.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "382",
-                      "title": "Создание шаблонов AWS CloudFormation",
-                      "type": "PDF",
-                      "bytes": 363115,
-                      "path": "files/doc-382.pdf"
                     }
                   ]
                 }
@@ -2880,11 +4357,11 @@
                     },
                     {
                       "kind": "file",
-                      "id": "418",
-                      "title": "Разработка модулей микрообучения",
+                      "id": "421",
+                      "title": "Разработка курсов электронного обучения",
                       "type": "PDF",
-                      "bytes": 539275,
-                      "path": "files/doc-418.pdf"
+                      "bytes": 342669,
+                      "path": "files/doc-421.pdf"
                     },
                     {
                       "kind": "file",
@@ -2896,19 +4373,19 @@
                     },
                     {
                       "kind": "file",
+                      "id": "418",
+                      "title": "Разработка модулей микрообучения",
+                      "type": "PDF",
+                      "bytes": 539275,
+                      "path": "files/doc-418.pdf"
+                    },
+                    {
+                      "kind": "file",
                       "id": "420",
                       "title": "Разработка опыта обучения на рабочем месте",
                       "type": "PDF",
                       "bytes": 435040,
                       "path": "files/doc-420.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "421",
-                      "title": "Разработка курсов электронного обучения",
-                      "type": "PDF",
-                      "bytes": 342669,
-                      "path": "files/doc-421.pdf"
                     },
                     {
                       "kind": "file",
@@ -2944,14 +4421,6 @@
                     },
                     {
                       "kind": "file",
-                      "id": "426",
-                      "title": "Разработка цифровых значков и удостоверений",
-                      "type": "PDF",
-                      "bytes": 536329,
-                      "path": "files/doc-426.pdf"
-                    },
-                    {
-                      "kind": "file",
                       "id": "427",
                       "title": "Разработка целей обучения",
                       "type": "PDF",
@@ -2960,11 +4429,11 @@
                     },
                     {
                       "kind": "file",
-                      "id": "428",
-                      "title": "Создание планов по улучшению производительности",
+                      "id": "426",
+                      "title": "Разработка цифровых значков и удостоверений",
                       "type": "PDF",
-                      "bytes": 547457,
-                      "path": "files/doc-428.pdf"
+                      "bytes": 536329,
+                      "path": "files/doc-426.pdf"
                     },
                     {
                       "kind": "file",
@@ -2973,6 +4442,14 @@
                       "type": "PDF",
                       "bytes": 345623,
                       "path": "files/doc-429.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "428",
+                      "title": "Создание планов по улучшению производительности",
+                      "type": "PDF",
+                      "bytes": 547457,
+                      "path": "files/doc-428.pdf"
                     },
                     {
                       "kind": "file",
@@ -3118,14 +4595,6 @@
                     },
                     {
                       "kind": "file",
-                      "id": "447",
-                      "title": "Разработка программ признания и поощрения",
-                      "type": "PDF",
-                      "bytes": 547226,
-                      "path": "files/doc-447.pdf"
-                    },
-                    {
-                      "kind": "file",
                       "id": "448",
                       "title": "Разработка программ пенсионного обеспечения",
                       "type": "PDF",
@@ -3139,6 +4608,14 @@
                       "type": "PDF",
                       "bytes": 347056,
                       "path": "files/doc-449.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "447",
+                      "title": "Разработка программ признания и поощрения",
+                      "type": "PDF",
+                      "bytes": 547226,
+                      "path": "files/doc-447.pdf"
                     },
                     {
                       "kind": "file",
@@ -3158,6 +4635,14 @@
                     },
                     {
                       "kind": "file",
+                      "id": "456",
+                      "title": "Создание глобальной политики мобильности",
+                      "type": "PDF",
+                      "bytes": 342423,
+                      "path": "files/doc-456.pdf"
+                    },
+                    {
+                      "kind": "file",
                       "id": "452",
                       "title": "Создание деклараций о совокупном вознаграждении",
                       "type": "PDF",
@@ -3174,14 +4659,6 @@
                     },
                     {
                       "kind": "file",
-                      "id": "454",
-                      "title": "Создание программ здоровья и оздоровления",
-                      "type": "PDF",
-                      "bytes": 345073,
-                      "path": "files/doc-454.pdf"
-                    },
-                    {
-                      "kind": "file",
                       "id": "455",
                       "title": "Создание программ вознаграждения акциями",
                       "type": "PDF",
@@ -3190,11 +4667,11 @@
                     },
                     {
                       "kind": "file",
-                      "id": "456",
-                      "title": "Создание глобальной политики мобильности",
+                      "id": "454",
+                      "title": "Создание программ здоровья и оздоровления",
                       "type": "PDF",
-                      "bytes": 342423,
-                      "path": "files/doc-456.pdf"
+                      "bytes": 345073,
+                      "path": "files/doc-454.pdf"
                     },
                     {
                       "kind": "file",
@@ -3203,6 +4680,14 @@
                       "type": "PDF",
                       "bytes": 586358,
                       "path": "files/doc-457.pdf"
+                    },
+                    {
+                      "kind": "file",
+                      "id": "460",
+                      "title": "Управление гибкими расходными счетами",
+                      "type": "PDF",
+                      "bytes": 369960,
+                      "path": "files/doc-460.pdf"
                     },
                     {
                       "kind": "file",
@@ -3219,860 +4704,8 @@
                       "type": "PDF",
                       "bytes": 367660,
                       "path": "files/doc-459.pdf"
-                    },
-                    {
-                      "kind": "file",
-                      "id": "460",
-                      "title": "Управление гибкими расходными счетами",
-                      "type": "PDF",
-                      "bytes": 369960,
-                      "path": "files/doc-460.pdf"
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "11. Стартапинг",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "084",
-                  "title": "Анализ конкурентов",
-                  "type": "PDF",
-                  "bytes": 367684,
-                  "path": "files/doc-084.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "085",
-                  "title": "Найм и лидерство",
-                  "type": "PDF",
-                  "bytes": 373819,
-                  "path": "files/doc-085.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "086",
-                  "title": "Презентация для инвесторов",
-                  "type": "PDF",
-                  "bytes": 210522,
-                  "path": "files/doc-086.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "087",
-                  "title": "Генерация бизнес-идей",
-                  "type": "PDF",
-                  "bytes": 290542,
-                  "path": "files/doc-087.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "088",
-                  "title": "Создание бизнес-плана",
-                  "type": "PDF",
-                  "bytes": 359975,
-                  "path": "files/doc-088.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "089",
-                  "title": "Создание УТП",
-                  "type": "PDF",
-                  "bytes": 356322,
-                  "path": "files/doc-089.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "090",
-                  "title": "Видение компании",
-                  "type": "PDF",
-                  "bytes": 358169,
-                  "path": "files/doc-090.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "091",
-                  "title": "Итоги встречи",
-                  "type": "PDF",
-                  "bytes": 350716,
-                  "path": "files/doc-091.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "12. Email-маркетинг",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "092",
-                  "title": "Onboard письмо",
-                  "type": "PDF",
-                  "bytes": 205826,
-                  "path": "files/doc-092.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "093",
-                  "title": "Написание информационных рассылок по электронной почте",
-                  "type": "PDF",
-                  "bytes": 217234,
-                  "path": "files/doc-093.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "094",
-                  "title": "Написание продающего электронного письма",
-                  "type": "PDF",
-                  "bytes": 320939,
-                  "path": "files/doc-094.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "095",
-                  "title": "Написание темы электронного письма",
-                  "type": "PDF",
-                  "bytes": 304775,
-                  "path": "files/doc-095.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "096",
-                  "title": "Новостная рассылка",
-                  "type": "PDF",
-                  "bytes": 207812,
-                  "path": "files/doc-096.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "097",
-                  "title": "Письмо об оставленной корзине",
-                  "type": "PDF",
-                  "bytes": 210325,
-                  "path": "files/doc-097.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "098",
-                  "title": "Продажное письмо",
-                  "type": "PDF",
-                  "bytes": 210806,
-                  "path": "files/doc-098.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "099",
-                  "title": "Приветственное письмо",
-                  "type": "PDF",
-                  "bytes": 206091,
-                  "path": "files/doc-099.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "100",
-                  "title": "Заголовки для писем",
-                  "type": "PDF",
-                  "bytes": 205973,
-                  "path": "files/doc-100.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "101",
-                  "title": "Холодное письмо",
-                  "type": "PDF",
-                  "bytes": 207177,
-                  "path": "files/doc-101.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "13. Воронки продаж",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "102",
-                  "title": "Онлайн-воронки продаж",
-                  "type": "PDF",
-                  "bytes": 203981,
-                  "path": "files/doc-102.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "103",
-                  "title": "Создание лендинга",
-                  "type": "PDF",
-                  "bytes": 267888,
-                  "path": "files/doc-103.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "104",
-                  "title": "Текст для мафия-офера",
-                  "type": "PDF",
-                  "bytes": 211976,
-                  "path": "files/doc-104.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "105",
-                  "title": "Текст для страницы благодарности",
-                  "type": "PDF",
-                  "bytes": 207994,
-                  "path": "files/doc-105.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "106",
-                  "title": "Текста для upsell страницы",
-                  "type": "PDF",
-                  "bytes": 214248,
-                  "path": "files/doc-106.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "107",
-                  "title": "Выбор ниши",
-                  "type": "PDF",
-                  "bytes": 203207,
-                  "path": "files/doc-107.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "108",
-                  "title": "Лендинг для вебинара и подписок",
-                  "type": "PDF",
-                  "bytes": 209203,
-                  "path": "files/doc-108.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "109",
-                  "title": "Идеи продуктов",
-                  "type": "PDF",
-                  "bytes": 199836,
-                  "path": "files/doc-109.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "14. Сайты и онлайн-продажи",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "110",
-                  "title": "Описания к продуктам",
-                  "type": "PDF",
-                  "bytes": 206764,
-                  "path": "files/doc-110.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "111",
-                  "title": "Отзывы клиентов",
-                  "type": "PDF",
-                  "bytes": 196903,
-                  "path": "files/doc-111.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "112",
-                  "title": "Написание описаний продуктов",
-                  "type": "PDF",
-                  "bytes": 307474,
-                  "path": "files/doc-112.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "113",
-                  "title": "Написание обзоров и отзывов",
-                  "type": "PDF",
-                  "bytes": 201050,
-                  "path": "files/doc-113.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "114",
-                  "title": "Рекламный пост (advertorial)",
-                  "type": "PDF",
-                  "bytes": 207115,
-                  "path": "files/doc-114.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "115",
-                  "title": "Генерация идей продукта",
-                  "type": "PDF",
-                  "bytes": 305081,
-                  "path": "files/doc-115.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "116",
-                  "title": "Создание CTA",
-                  "type": "PDF",
-                  "bytes": 205631,
-                  "path": "files/doc-116.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "17. SEO",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "117",
-                  "title": "SEO оптимизация",
-                  "type": "PDF",
-                  "bytes": 218562,
-                  "path": "files/doc-117.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "118",
-                  "title": "SEO-исследование ключевых слов",
-                  "type": "PDF",
-                  "bytes": 309440,
-                  "path": "files/doc-118.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "119",
-                  "title": "Создание контент-плана",
-                  "type": "PDF",
-                  "bytes": 206055,
-                  "path": "files/doc-119.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "120",
-                  "title": "Создание блог-постов",
-                  "type": "PDF",
-                  "bytes": 210735,
-                  "path": "files/doc-120.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "121",
-                  "title": "Создание списка ключевых слов",
-                  "type": "PDF",
-                  "bytes": 200543,
-                  "path": "files/doc-121.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "18. YouTube и TikTok",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "122",
-                  "title": "Описание к Youtube",
-                  "type": "PDF",
-                  "bytes": 208250,
-                  "path": "files/doc-122.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "123",
-                  "title": "Органический рост TikTok",
-                  "type": "PDF",
-                  "bytes": 211353,
-                  "path": "files/doc-123.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "124",
-                  "title": "Написание рекламных скриптов TikTok",
-                  "type": "PDF",
-                  "bytes": 314129,
-                  "path": "files/doc-124.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "125",
-                  "title": "Написание скриптов для рекламы на YouTube",
-                  "type": "PDF",
-                  "bytes": 212244,
-                  "path": "files/doc-125.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "126",
-                  "title": "Настройка пикселей TikTok",
-                  "type": "PDF",
-                  "bytes": 309518,
-                  "path": "files/doc-126.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "127",
-                  "title": "Разработка обложки для видео",
-                  "type": "PDF",
-                  "bytes": 205350,
-                  "path": "files/doc-127.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "128",
-                  "title": "Рекламная стратегия TikTok",
-                  "type": "PDF",
-                  "bytes": 212135,
-                  "path": "files/doc-128.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "129",
-                  "title": "Рекламный сценарий для TikTok",
-                  "type": "PDF",
-                  "bytes": 201022,
-                  "path": "files/doc-129.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "130",
-                  "title": "Генерация идей для видео на YouTube",
-                  "type": "PDF",
-                  "bytes": 223591,
-                  "path": "files/doc-130.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "131",
-                  "title": "Создание видео на YouTube",
-                  "type": "PDF",
-                  "bytes": 217207,
-                  "path": "files/doc-131.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "132",
-                  "title": "Вовлекающий TikTok контент",
-                  "type": "PDF",
-                  "bytes": 199140,
-                  "path": "files/doc-132.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "133",
-                  "title": "Заголовок для Youtube",
-                  "type": "PDF",
-                  "bytes": 215467,
-                  "path": "files/doc-133.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "134",
-                  "title": "Изучение аудитории TikTok",
-                  "type": "PDF",
-                  "bytes": 197067,
-                  "path": "files/doc-134.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "19. SMS-маркетинг",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "135",
-                  "title": "SMS для событий и напоминания",
-                  "type": "PDF",
-                  "bytes": 206061,
-                  "path": "files/doc-135.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "136",
-                  "title": "SMS компании для продаж и промо акций",
-                  "type": "PDF",
-                  "bytes": 197005,
-                  "path": "files/doc-136.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "137",
-                  "title": "SMS приветствие для лидов",
-                  "type": "PDF",
-                  "bytes": 196550,
-                  "path": "files/doc-137.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "20. Клиентский сервис",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "138",
-                  "title": "Коммуникация с клиентами",
-                  "type": "PDF",
-                  "bytes": 208643,
-                  "path": "files/doc-138.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "139",
-                  "title": "Опросы клиентов",
-                  "type": "PDF",
-                  "bytes": 195018,
-                  "path": "files/doc-139.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "140",
-                  "title": "Ответы на гневные или положительные комментарии",
-                  "type": "PDF",
-                  "bytes": 207373,
-                  "path": "files/doc-140.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "141",
-                  "title": "Повышение  возврата клиентов",
-                  "type": "PDF",
-                  "bytes": 213451,
-                  "path": "files/doc-141.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "142",
-                  "title": "Повышение % возврата клиентов",
-                  "type": "PDF",
-                  "bytes": 34468,
-                  "path": "files/doc-142.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "143",
-                  "title": "Разработка блока ЧАВО",
-                  "type": "PDF",
-                  "bytes": 207368,
-                  "path": "files/doc-143.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "21. Копирайтинг",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "144",
-                  "title": "Cоздание уникального стиля письма",
-                  "type": "PDF",
-                  "bytes": 207714,
-                  "path": "files/doc-144.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "145",
-                  "title": "Написание постов",
-                  "type": "PDF",
-                  "bytes": 309017,
-                  "path": "files/doc-145.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "146",
-                  "title": "Написание электронной книги",
-                  "type": "PDF",
-                  "bytes": 304823,
-                  "path": "files/doc-146.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "147",
-                  "title": "Сложные шаблоны",
-                  "type": "PDF",
-                  "bytes": 278204,
-                  "path": "files/doc-147.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "148",
-                  "title": "Создание целевой страницы",
-                  "type": "PDF",
-                  "bytes": 315001,
-                  "path": "files/doc-148.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "149",
-                  "title": "Творческое письмо",
-                  "type": "PDF",
-                  "bytes": 303237,
-                  "path": "files/doc-149.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "150",
-                  "title": "Вычитка текста",
-                  "type": "PDF",
-                  "bytes": 193801,
-                  "path": "files/doc-150.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "151",
-                  "title": "Улучшение текущего текста",
-                  "type": "PDF",
-                  "bytes": 267251,
-                  "path": "files/doc-151.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "22. Подкасты",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "152",
-                  "title": "Призыв к действию для слушателей",
-                  "type": "PDF",
-                  "bytes": 207308,
-                  "path": "files/doc-152.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "153",
-                  "title": "Сценарий для подкаста",
-                  "type": "PDF",
-                  "bytes": 207306,
-                  "path": "files/doc-153.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "154",
-                  "title": "Вопросы для подкаст-интервью",
-                  "type": "PDF",
-                  "bytes": 199143,
-                  "path": "files/doc-154.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "23. Сетевой маркетинг",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "155",
-                  "title": "Email-цепочки для продвижения продуктов",
-                  "type": "PDF",
-                  "bytes": 212756,
-                  "path": "files/doc-155.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "156",
-                  "title": "Описание к продуктам",
-                  "type": "PDF",
-                  "bytes": 205755,
-                  "path": "files/doc-156.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "157",
-                  "title": "Обзор продукта",
-                  "type": "PDF",
-                  "bytes": 198022,
-                  "path": "files/doc-157.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "158",
-                  "title": "Рекомендательные посты",
-                  "type": "PDF",
-                  "bytes": 194904,
-                  "path": "files/doc-158.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "159",
-                  "title": "Сравнительная таблица продуктов",
-                  "type": "PDF",
-                  "bytes": 197736,
-                  "path": "files/doc-159.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "24. Реклама продуктов и услуг",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "160",
-                  "title": "Мозговой штурм для улучшения креативов",
-                  "type": "PDF",
-                  "bytes": 198537,
-                  "path": "files/doc-160.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "161",
-                  "title": "Поиск болей идеального клиента",
-                  "type": "PDF",
-                  "bytes": 208264,
-                  "path": "files/doc-161.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "162",
-                  "title": "Разработка вариантов для а_б тестирования",
-                  "type": "PDF",
-                  "bytes": 203095,
-                  "path": "files/doc-162.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "163",
-                  "title": "Создание изображений для креативов",
-                  "type": "PDF",
-                  "bytes": 264914,
-                  "path": "files/doc-163.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "164",
-                  "title": "Сценарии для видео-креативов",
-                  "type": "PDF",
-                  "bytes": 208365,
-                  "path": "files/doc-164.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "165",
-                  "title": "Тексты для креативов",
-                  "type": "PDF",
-                  "bytes": 204124,
-                  "path": "files/doc-165.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "166",
-                  "title": "Заголовки для креативов",
-                  "type": "PDF",
-                  "bytes": 210640,
-                  "path": "files/doc-166.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "167",
-                  "title": "Идеи для креативов",
-                  "type": "PDF",
-                  "bytes": 204546,
-                  "path": "files/doc-167.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "25. Работа с ChatGPT",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "168",
-                  "title": "Метод %U00ABСпроси меня%U00BB",
-                  "type": "PDF",
-                  "bytes": 306231,
-                  "path": "files/doc-168.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "169",
-                  "title": "Метод %U00ABДействуй как%U00BB",
-                  "type": "PDF",
-                  "bytes": 379976,
-                  "path": "files/doc-169.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "170",
-                  "title": "Метод %U201CНачало%U201D",
-                  "type": "PDF",
-                  "bytes": 369819,
-                  "path": "files/doc-170.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "171",
-                  "title": "Метод разбивки",
-                  "type": "PDF",
-                  "bytes": 371095,
-                  "path": "files/doc-171.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "172",
-                  "title": "Метод цепочки мыслей",
-                  "type": "PDF",
-                  "bytes": 304322,
-                  "path": "files/doc-172.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "173",
-                  "title": "Генератор промтов",
-                  "type": "PDF",
-                  "bytes": 360017,
-                  "path": "files/doc-173.pdf"
-                }
-              ]
-            },
-            {
-              "kind": "folder",
-              "name": "26. Бизнес",
-              "children": [
-                {
-                  "kind": "file",
-                  "id": "174",
-                  "title": "Анализ конкурентов",
-                  "type": "PDF",
-                  "bytes": 314306,
-                  "path": "files/doc-174.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "175",
-                  "title": "Написание резюме",
-                  "type": "PDF",
-                  "bytes": 306029,
-                  "path": "files/doc-175.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "176",
-                  "title": "Написание сопроводительного письма",
-                  "type": "PDF",
-                  "bytes": 310981,
-                  "path": "files/doc-176.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "177",
-                  "title": "Генерация бизнес-идей",
-                  "type": "PDF",
-                  "bytes": 308907,
-                  "path": "files/doc-177.pdf"
-                },
-                {
-                  "kind": "file",
-                  "id": "178",
-                  "title": "Создание бизнес-плана",
-                  "type": "PDF",
-                  "bytes": 310628,
-                  "path": "files/doc-178.pdf"
                 }
               ]
             }
