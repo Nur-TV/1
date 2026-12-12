@@ -36,8 +36,11 @@ def main():
     rows=[]
     for i,line in enumerate(lines):
         if not line.startswith("#EXTINF:"): continue
-        url=lines[i+1].strip() if i+1<len(lines) else ""
-        if not url or url.startswith("#"): continue
+        j=i+1
+        while j<len(lines) and (not lines[j].strip() or lines[j].lstrip().startswith("#")) and not lines[j].startswith("#EXTINF:"):
+            j+=1
+        url=lines[j].strip() if j<len(lines) and not lines[j].startswith("#") else ""
+        if not url: continue
         a=attrs(line); name=line.rsplit(",",1)[-1].strip()
         base,region,shift,quality=parse_name(name)
         rows.append({"name":name,"base_name":base,"region":region,"time_shift":shift,"quality":quality,
