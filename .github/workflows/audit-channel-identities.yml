@@ -1,0 +1,32 @@
+name: Audit channel identities
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: nurtv-channel-identity-audit
+  queue: max
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout current published playlist
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build read-only identity report
+        run: python tools/channel_identity_audit.py
+      - name: Upload reports
+        uses: actions/upload-artifact@v6
+        with:
+          name: nurtv-channel-identity-audit
+          path: channel-identity-audit/
+          if-no-files-found: error
+          retention-days: 30
