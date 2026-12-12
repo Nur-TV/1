@@ -1,6 +1,10 @@
 name: Audit channel identities
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'tools/channel_identity_audit.py'
+      - '.github/workflows/audit-channel-identities.yml'
 permissions:
   contents: read
   actions: write
