@@ -244,12 +244,15 @@ document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener
 
 </script>
 
+
+<script src="../shared/tv-remote.js?v=20261210-unified1"></script>
 <script id="tv-page-scroll-fix">
 /* Extra D-pad page scrolling for older Android TV browsers.
    Does not cancel key events: shared remote navigation and OK remain active. */
 (function(){
   var last=0;
   document.addEventListener("keydown",function(e){
+    if(e.defaultPrevented)return;
     var key=e.key;
     var code=e.keyCode||e.which||0;
     var down=(key==="ArrowDown"||key==="DPAD_DOWN"||code===20);
@@ -272,6 +275,5 @@ document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener
   },true);
 })();
 </script>
-<script src="../shared/tv-remote.js?v=20261210-unified1"></script>
 </body>
 </html>
