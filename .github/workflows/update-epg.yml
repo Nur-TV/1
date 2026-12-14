@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "0 6,18 * * *"
 
+permissions:
+  contents: write
+
 concurrency:
   group: nurtv-all-workflows
   queue: max
