@@ -56,7 +56,7 @@ $dbDir=Join-Path $Res1Work 'databases'
 Need $dbDir 'res1 databases'
 
 Write-Host 'Downloading current Nur-TV playlist...'
-Invoke-WebRequest -Uri 'https://nur-tv.github.io/1/live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u' -OutFile $M3U -UseBasicParsing -Headers @{ 'User-Agent'='Mozilla/5.0 Nur-TV Televizo Builder' }
+Invoke-WebRequest -Uri 'https://nur-tv.github.io/1/live.m3u' -OutFile $M3U -UseBasicParsing -Headers @{ 'User-Agent'='Mozilla/5.0 Nur-TV Televizo Builder' }
 Need $M3U 'downloaded Nur-TV playlist'
 
 if(!(Test-Path -LiteralPath "$env:WINDIR\System32\winsqlite3.dll")){Fail 'winsqlite3.dll was not found in Windows System32.'}
