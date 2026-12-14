@@ -33,7 +33,7 @@ ADULT = [
  ("Sexture18+TV","https://tinyurl.com/sexture18"),
  ("Adultip18+TV","https://tinyurl.com/adultip18"),
 ]
-BASE = Path("live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u")
+BASE = Path("live.m3u")
 LOGOS = Path("channel-logos.json")
 OUT = Path("playlist-preview.m3u")
 BASE_GROUPS = set()
