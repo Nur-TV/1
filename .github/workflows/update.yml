@@ -54,7 +54,7 @@ jobs:
           BASELINE="backups/playlist-monitoring-baseline-2026-11-24.m3u"
 
           if [ ! -s "$BASELINE" ]; then
-            COUNT=$(grep -c '^#EXTINF:' playlist.m3u || true)
+            COUNT=$(grep -c '^#EXTINF:' live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u || true)
             echo "Current main playlist entries: $COUNT"
             if [ "$COUNT" -lt 30000 ]; then
               echo "ABORT: current main playlist is unexpectedly small; baseline was not created."
@@ -62,7 +62,7 @@ jobs:
             fi
 
             mkdir -p backups
-            cp playlist.m3u "$BASELINE"
+            cp live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u "$BASELINE"
             BASE_COUNT=$(grep -c '^#EXTINF:' "$BASELINE" || true)
             if [ "$BASE_COUNT" -ne "$COUNT" ]; then
               echo "ABORT: baseline copy count mismatch."
@@ -105,8 +105,8 @@ jobs:
       - name: Restore immutable baseline as build input
         if: steps.baseline.outputs.initialized != 'true'
         run: |
-          cp backups/playlist-monitoring-baseline-2026-11-24.m3u playlist.m3u
-          test "$(grep -c '^#EXTINF:' playlist.m3u)" -ge 30000
+          cp backups/playlist-monitoring-baseline-2026-11-24.m3u live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u
+          test "$(grep -c '^#EXTINF:' live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u)" -ge 30000
 
       - name: Build candidate from the immutable baseline and current sources
         if: steps.baseline.outputs.initialized != 'true'
@@ -146,11 +146,11 @@ jobs:
             exit 1
           fi
 
-          cp playlist-review.m3u playlist.m3u
+          cp playlist-review.m3u live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u
 
           git config user.name "IPTV Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add playlist.m3u
+          git add live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u
 
           if git diff --cached --quiet; then
             echo "No playlist changes; current published playlist is already up to date."

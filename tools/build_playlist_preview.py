@@ -33,7 +33,7 @@ ADULT = [
  ("Sexture18+TV","https://tinyurl.com/sexture18"),
  ("Adultip18+TV","https://tinyurl.com/adultip18"),
 ]
-BASE = Path("playlist.m3u")
+BASE = Path("live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u")
 LOGOS = Path("channel-logos.json")
 OUT = Path("playlist-preview.m3u")
 BASE_GROUPS = set()
@@ -340,5 +340,5 @@ def main():
     print("\n".join(report_head+["","## Фильтрация по источникам",""]+report))
 
 if __name__=="__main__":
-    # Candidate only: this script never writes playlist.m3u or commits to main.
+    # Candidate only: this script never writes the published live M3U or commits to main.
     main()

@@ -49,7 +49,7 @@ async function valid(token, env) {
 const FILES = Object.freeze({
   "dTelevizo.apk": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/dTelevizo.apk",
   "zutelevizo.backup": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/zutelevizo.backup",
-  "playlist.m3u": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/playlist.m3u"
+  "playlist.m3u": "https://nur-tv.github.io/1/live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u"
 });
 
 export default {
