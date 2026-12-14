@@ -48,7 +48,7 @@ jobs:
           from datetime import datetime, timedelta, timezone
           from rapidfuzz import fuzz
 
-          PLAYLIST_URL = "https://raw.githubusercontent.com/Nur-TV/1/main/live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u"
+          PLAYLIST_URL = "https://raw.githubusercontent.com/Nur-TV/1/main/live.m3u"
 
           EPG_SOURCES = [
               ("IPTVX_LITE", "https://iptvx.one/EPG.LITE"),
