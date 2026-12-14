@@ -27,7 +27,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main candidate-26-review-2026-11-23
           git checkout -B main origin/main
-          git show origin/main:live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u > /tmp/old-main.m3u
+          git show origin/main:live.m3u > /tmp/old-main.m3u
           git show origin/candidate-26-review-2026-11-23:playlist-test.m3u > /tmp/old-candidate.m3u
           python - <<'PY'
           from pathlib import Path
@@ -65,8 +65,8 @@ jobs:
           Path('/tmp/new-candidate.m3u').write_text(old_main,encoding='utf-8')
           print('Verified: new main=31174, new candidate=2540, shared missing records=88')
           PY
-          cp /tmp/new-main.m3u live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u
-          git add live/nurtv-7c4a91d3e8b62f50a7c1d9e4.m3u
+          cp /tmp/new-main.m3u live.m3u
+          git add live.m3u
           git commit -m "Promote reviewed candidate playlist to main"
           MAIN_COMMIT=$(git rev-parse HEAD)
           git checkout -B candidate-26-review-2026-11-23 origin/candidate-26-review-2026-11-23
