@@ -3,129 +3,212 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f">
-<meta name="description" content="Полная инструкция по установке приложений Nur-TV Premium на Яндекс ТВ, SberBox, Samsung и LG. Кинотеатры, YouTube, IPTV, игры и полезные приложения.">
-<title>Установка приложений Nur-TV Premium на Smart TV — Nur-TV</title>
-<link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
+<meta name="description" content="Практическая установка приложений из комплекта Nur-TV Premium на Яндекс ТВ, SberBox, Samsung и LG: Zona, кинотеатры, IPTV, YouTube, ByeByeDPI, игры и инструменты.">
+<title>Как установить приложения Nur-TV Premium на Яндекс ТВ, SberBox, Samsung и LG</title>
+<link rel="stylesheet" href="../shared/tv-remote.css?v=20261216-appguide2">
 <style>
 :root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;background:#07111f;color:#f4f7fc}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}
 body{margin:0;background:radial-gradient(ellipse at 50% -15%,#17345a 0,#07111f 55%);line-height:1.58}
 a{color:#8fc5ff;text-decoration:none}a:hover{text-decoration:underline}
-.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
-header{padding:18px 0;border-bottom:1px solid #263850;background:#081525}
-.head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+header{padding:16px 0;border-bottom:1px solid #263850;background:#081525}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .logo{font-size:21px;font-weight:900;letter-spacing:1px;color:#fff}.logo span{color:#45d483}
-nav{display:flex;gap:8px;flex-wrap:wrap}nav a,.pill{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #314761;border-radius:999px;color:#e8f1ff;font-size:13px;font-weight:700}
-main{padding:28px 0 56px}.hero{padding:30px;border:1px solid #2b4562;border-radius:22px;background:linear-gradient(135deg,#102640,#0c1929 65%,#102b31);box-shadow:0 18px 55px #0005}
-.eyebrow{font-size:12px;letter-spacing:2px;color:#6ce3a0;font-weight:800}
-h1{font-size:clamp(29px,5vw,48px);line-height:1.08;margin:12px 0}
-.lead{max-width:880px;color:#c1d0e2;font-size:17px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 17px;border-radius:12px;background:#1e75bd;color:white;font-weight:800;border:1px solid #418ed0}
-.btn.green{background:#087e4d;border-color:#1bb875}.btn.gold{background:#9c5c13;border-color:#d58b32}
-.section{margin-top:30px}.section h2{font-size:27px;margin:0 0 10px}.section-intro{color:#aebfd2;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{padding:22px;border:1px solid #2b4058;border-radius:17px;background:#0d1b2b;min-width:0}
-.card h3{font-size:21px;margin:0 0 8px;color:#fff}.card p,.card li{color:#c1cddd}.card ul,.card ol{padding-left:22px}.card li{margin:7px 0}
-.note{padding:13px 15px;border-left:3px solid #3cbd82;background:#102b2a;border-radius:0 10px 10px 0;color:#d4eee2;margin:14px 0}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav a{display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;border:1px solid #314761;border-radius:999px;color:#e8f1ff;font-size:12px;font-weight:700}
+main{padding:25px 0 56px}.hero{padding:29px;border:1px solid #2b4562;border-radius:22px;background:linear-gradient(135deg,#102640,#0c1929 65%,#102b31);box-shadow:0 18px 55px #0005}
+.eyebrow{font-size:11px;letter-spacing:1.8px;color:#6ce3a0;font-weight:900}
+h1{font-size:clamp(28px,4.8vw,46px);line-height:1.1;margin:10px 0}
+.lead{max-width:950px;color:#c1d0e2;font-size:16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 15px;border-radius:11px;background:#1e75bd;color:white;font-weight:800;border:1px solid #418ed0;font-size:13px;text-align:center}
+.btn.green{background:#087e4d;border-color:#1bb875}.btn.gold{background:#9c5c13;border-color:#d58b32}.btn.muted{background:#172a40;border-color:#405a76}
+.section{margin-top:30px}.section h2{font-size:clamp(23px,3vw,30px);margin:0 0 9px}.section h3{font-size:19px;margin:0 0 8px;color:#fff}
+.section-intro{color:#aebfd2;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{padding:20px;border:1px solid #2b4058;border-radius:16px;background:#0d1b2b;min-width:0}
+.card p,.card li{color:#c1cddd}.card ul,.card ol{padding-left:22px}.card li{margin:7px 0}
+.note{padding:13px 15px;border-left:3px solid #3cbd82;background:#102b2a;border-radius:0 10px 10px 0;color:#d4eee2;margin:13px 0}
 .warn{border-left-color:#e4a449;background:#302415;color:#f4dfc2}
-.small{font-size:13px;color:#9eb0c4}
-.steps{counter-reset:step;list-style:none;padding:0!important}.steps li{counter-increment:step;position:relative;padding-left:42px;margin:13px 0}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:9px;background:#1d6e4a;color:#fff;display:grid;place-items:center;font-weight:900}
-.app-row{padding:15px 17px;border:1px solid #2d455e;border-radius:13px;background:#102238;margin:10px 0}.app-row b{color:#fff}.app-row p{margin:5px 0 0;font-size:14px}
-.table-wrap{overflow-x:auto}.compat{width:100%;border-collapse:collapse;font-size:14px}.compat th,.compat td{padding:12px;text-align:left;border-bottom:1px solid #2a4057;vertical-align:top}.compat th{color:#8ee4b3}
-footer{padding:24px 0;border-top:1px solid #263850;color:#9aacc0;font-size:13px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding:22px}.lead{font-size:15px}nav{width:100%}nav a{font-size:12px;padding:8px 10px}}
+.bad{border-left-color:#e06a6a;background:#301c24;color:#f5d6d9}
+.small{font-size:12px;color:#9eb0c4}
+.steps{counter-reset:step;list-style:none;padding:0!important}.steps li{counter-increment:step;position:relative;padding-left:40px;margin:12px 0}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:8px;background:#1d6e4a;color:#fff;display:grid;place-items:center;font-weight:900}
+.pill{display:inline-flex;align-items:center;border:1px solid #3b5874;border-radius:999px;padding:4px 8px;font-size:10px;font-weight:800;color:#d6e7f8;margin:2px 3px 2px 0}
+.pill.yes{background:#123a2c;border-color:#287e57;color:#a8f0c9}.pill.no{background:#3a2026;border-color:#84404b;color:#ffc4c9}.pill.maybe{background:#3a301b;border-color:#82652e;color:#ffe0a2}
+.table-wrap{overflow-x:auto;border:1px solid #2b4058;border-radius:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #2a4057;vertical-align:top}
+th{color:#8ee4b3;background:#102238}td{color:#c1cddd}tr:last-child td{border-bottom:0}
+.app-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.app{padding:10px 12px;background:#102238;border:1px solid #2a4057;border-radius:10px}
+.app b{display:block;color:#fff;font-size:13px}.app span{font-size:11px;color:#aebfd2}
+.media-links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.media-links a{font-size:12px;font-weight:800}
+.zona-shot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+.zona-shot img{display:block;width:100%;max-height:290px;object-fit:contain;background:#07111f;border:1px solid #344d68;border-radius:12px}
+.device-label{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.device-label .num{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#1a714c;color:white;font-weight:900}
+.kicker{font-size:11px;color:#8fb4d8;font-weight:800;letter-spacing:1px}
+footer{padding:24px 0;border-top:1px solid #263850;color:#9aacc0;font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.app-list{grid-template-columns:1fr}.zona-shot{grid-template-columns:1fr}.hero{padding:21px}.lead{font-size:14px}nav{width:100%}nav a{font-size:11px;padding:7px 9px}}
 </style>
 </head>
 <body>
-<header><div class="wrap head"><a class="logo" href="../6/">NUR<span>-TV</span> PREMIUM</a><nav><a href="#start">С чего начать</a><a href="#yandex">Яндекс ТВ</a><a href="#sber">SberBox</a><a href="#samsung">Samsung</a><a href="#lg">LG</a><a href="#apps">Приложения</a></nav></div></header>
+<header><div class="wrap head"><a class="logo" href="../6/">NUR<span>-TV</span> PREMIUM</a><nav><a href="#yandex">Яндекс ТВ</a><a href="#sber">SberBox</a><a href="#samsung">Samsung</a><a href="#lg">LG</a><a href="#apps">Все приложения</a><a href="#vpn">VPN / ByeByeDPI</a></nav></div></header>
 <main class="wrap">
 <section class="hero" id="start">
-<div class="eyebrow">БОЛЬШАЯ ИНСТРУКЦИЯ · ПОЛНЫЙ КОМПЛЕКТ NUR-TV</div>
-<h1>Как установить приложения Nur-TV Premium на ваш телевизор</h1>
-<p class="lead">Здесь собраны инструкции не только для IPTV. Разберём установку приложений для кино и сериалов, YouTube, полезных инструментов и игр на Яндекс ТВ, SberBox, Samsung и LG. Выберите свою систему, затем переходите к нужному типу приложения.</p>
-<div class="actions"><a class="btn green" href="../6/">← Вернуться к каталогу полного комплекта</a><a class="btn" href="../11/">Отдельная инструкция по IPTV →</a></div>
+<div class="eyebrow">ИНСТРУКЦИЯ ИМЕННО К ВАШЕМУ КОМПЛЕКТУ · NUR-TV PREMIUM</div>
+<h1>Как установить приложения из комплекта на ваш телевизор</h1>
+<p class="lead">Ниже разобраны конкретные приложения, которые находятся в каталоге Nur-TV Premium: кинотеатры, IPTV, YouTube, ByeByeDPI, полезные программы и игры. Для каждого телевизора указано, что действительно можно поставить, каким способом и что на этой системе не поддерживается.</p>
+<div class="actions"><a class="btn green" href="../6/">← Открыть каталог приложений</a><a class="btn" href="../11/">Отдельная инструкция по IPTV</a></div>
+<div class="note warn"><b>Сначала определите систему телевизора.</b> Яндекс ТВ (YaOS) и SberBox поддерживают совместимые Android-приложения. Samsung Tizen и LG webOS не устанавливают APK-файлы Android. Для них в комплекте есть отдельный способ запуска Zona через Media Station X, а некоторые видеосервисы устанавливаются из родного магазина телевизора.</div>
 </section>
 
-<section class="section">
-<h2>Сначала определите систему телевизора</h2>
-<p class="section-intro">Одинаковый APK нельзя установить на любой Smart TV. Способ зависит от операционной системы, а поддержка конкретного приложения — от модели и версии системы.</p>
-<div class="table-wrap"><table class="compat"><thead><tr><th>Устройство</th><th>Система</th><th>Как устанавливать приложения</th></tr></thead><tbody>
-<tr><td>Яндекс ТВ</td><td>YaOS / Android-основа</td><td>Каталог приложений, APK через USB или передачу файлов — если это разрешено моделью.</td></tr>
-<tr><td>SberBox / Салют ТВ</td><td>Салют ТВ</td><td>Каталог Сбера; совместимые APK можно загрузить через <b>apps.sber.ru/my</b>.</td></tr>
-<tr><td>Samsung Smart TV</td><td>Tizen</td><td>Только приложения, совместимые с Tizen, из Samsung Apps. Android APK не устанавливаются.</td></tr>
-<tr><td>LG Smart TV</td><td>webOS / старые NetCast</td><td>Приложения из LG Content Store или магазина вашей версии webOS. Android APK не устанавливаются.</td></tr>
+<section class="section" id="map">
+<h2>Краткая карта совместимости</h2>
+<p class="section-intro">Это относится именно к файлам, которые лежат в вашем комплекте. «Можно попробовать» не означает гарантию: APK должен подходить версии системы, процессору и телевизионному управлению.</p>
+<div class="table-wrap"><table><thead><tr><th>Приложение / группа</th><th>Яндекс ТВ</th><th>SberBox / Салют ТВ</th><th>Samsung Tizen</th><th>LG webOS</th></tr></thead><tbody>
+<tr><td>Zona</td><td><span class="pill yes">ZonaFree.apk</span></td><td><span class="pill maybe">через APK, если совместим</span></td><td><span class="pill yes">Media Station X</span></td><td><span class="pill yes">Media Station X</span></td></tr>
+<tr><td>KinoHD, KinoTrend, Lampishe, LazyMedia, MovieLab, NUM, PRISMA</td><td><span class="pill maybe">Android APK</span></td><td><span class="pill maybe">проверка Sber</span></td><td><span class="pill no">APK не ставится</span></td><td><span class="pill no">APK не ставится</span></td></tr>
+<tr><td>Lampa и TorrServe / Vimu</td><td><span class="pill maybe">APK + настройки из видео</span></td><td><span class="pill maybe">APK + отдельная инструкция</span></td><td><span class="pill no">APK не ставится</span></td><td><span class="pill no">APK не ставится</span></td></tr>
+<tr><td>IPTV-плееры и APK каналов</td><td><span class="pill maybe">Android APK</span></td><td><span class="pill maybe">если APK проходит проверку</span></td><td><span class="pill no">эти APK не ставятся</span></td><td><span class="pill no">эти APK не ставятся</span></td></tr>
+<tr><td>SmartTube, YouTube APK, ByeByeDPI</td><td><span class="pill maybe">Android APK</span></td><td><span class="pill maybe">проверка совместимости</span></td><td><span class="pill no">APK не ставится</span></td><td><span class="pill no">APK не ставится</span></td></tr>
+<tr><td>RuTube и VK Видео</td><td><span class="pill yes">YaOS Store / APK</span></td><td><span class="pill yes">магазин Сбера</span></td><td><span class="pill yes">родной магазин</span></td><td><span class="pill yes">LG Content Store</span></td></tr>
+<tr><td>Инструменты, эмуляторы и игры из APK</td><td><span class="pill maybe">Android APK</span></td><td><span class="pill maybe">проверка Sber</span></td><td><span class="pill no">APK не ставится</span></td><td><span class="pill no">APK не ставится</span></td></tr>
 </tbody></table></div>
-<div class="note warn"><b>Важно:</b> Samsung Tizen и LG webOS — не Android. Нельзя просто скопировать APK на флешку и установить его на эти телевизоры. Если нужного приложения нет в магазине, используйте совместимую внешнюю Android-приставку.</div>
+<div class="small">В каталоге есть повторные копии некоторых APK в разделе 18+. Это те же приложения для другой категории каталога, а не отдельные версии под Samsung или LG.</div>
 </section>
 
 <section class="section" id="yandex">
-<h2>1. Яндекс ТВ (YaOS)</h2>
-<p class="section-intro">Для приложений из комплекта, у которых есть Android TV-версия или совместимый APK.</p>
+<div class="device-label"><span class="num">1</span><div><div class="kicker">ANDROID-ПЛАТФОРМА</div><h2>Яндекс ТВ / YaOS</h2></div></div>
+<p class="section-intro">Для этого устройства в комплекте предусмотрены Android APK. Сначала ищите приложение в YaOS Store; если его там нет, используйте APK из каталога.</p>
 <div class="grid">
-<div class="card"><h3>Способ A — через каталог приложений</h3><ol class="steps"><li>Нажмите Home на пульте и откройте «Приложения» или каталог YaOS.</li><li>Найдите приложение через поиск.</li><li>Откройте карточку и нажмите «Установить».</li><li>После установки запустите приложение из списка программ.</li></ol></div>
-<div class="card"><h3>Способ B — через USB-флешку</h3><ol class="steps"><li>На компьютере скачайте APK именно для Android TV, если такая версия существует.</li><li>Скопируйте APK на флешку и подключите её к телевизору.</li><li>Откройте файловый менеджер телевизора, найдите APK и нажмите OK.</li><li>Если система попросит разрешение на установку из этого источника, разрешите его для файлового менеджера и повторите установку.</li></ol></div>
+<div class="card"><h3>Установка приложения из YaOS Store</h3><ol class="steps"><li>На главном экране откройте раздел «Приложения».</li><li>Перейдите в YaOS Store.</li><li>Найдите приложение по названию: например, RuTube или VK Видео.</li><li>Откройте карточку и нажмите «Установить».</li><li>Запустите приложение из списка установленных.</li></ol><p class="small">Если сервис есть в YaOS Store, выбирайте эту версию вместо APK из комплекта.</p></div>
+<div class="card"><h3>Установка APK из комплекта через USB</h3><ol class="steps"><li>В каталоге Nur-TV скачайте нужный APK на компьютер и скопируйте его на USB-флешку.</li><li>Подключите флешку к телевизору.</li><li>На главном экране откройте «Приложения» → «Файловый менеджер».</li><li>Откройте USB-накопитель и выберите нужный APK.</li><li>Подтвердите установку. Если система попросит разрешение для файлового менеджера, откройте настройки разрешений и разрешите установку из этого источника.</li><li>Вернитесь к файлу и завершите установку.</li></ol></div>
 </div>
-<div class="card" style="margin-top:14px"><h3>Способ C — передача APK через X-plore File Manager по Wi-Fi</h3><p>X-plore — это файловый менеджер, а не магазин приложений. Его функция Wi-Fi File Sharing позволяет передать файл с телефона или компьютера на телевизор через домашнюю сеть.</p><ol class="steps"><li>Установите X-plore из каталога телевизора, если он там доступен. Если нет — сначала используйте USB или другой разрешённый способ, чтобы установить файловый менеджер.</li><li>Откройте X-plore на телевизоре, найдите раздел Wi-Fi File Sharing и включите общий доступ.</li><li>На экране появится локальный адрес. Откройте его в браузере телефона или компьютера, подключённого к той же Wi-Fi сети.</li><li>Передайте APK-файл в папку Download на телевизоре.</li><li>Вернитесь в X-plore, откройте Download, выберите APK и запустите установку.</li><li>Подтвердите системные запросы. Если установка заблокирована, проверьте разрешение на установку неизвестных приложений для X-plore.</li></ol><div class="note">Если X-plore отсутствует в магазине и на телевизоре ещё нет файлового менеджера, сначала установите его доступным для вашей модели способом — сам по себе Wi-Fi-перенос не заменяет первоначальную установку.</div></div>
+<div class="card" style="margin-top:13px"><h3>Установка APK через облачную платформу YaOS</h3><ol class="steps"><li>На телевизоре откройте «Приложения» → YaOS Store и найдите пункт загрузки собственного приложения / QR-код.</li><li>Откройте показанную Яндексом страницу загрузки на телефоне или компьютере либо отсканируйте QR-код.</li><li>Войдите в тот же аккаунт Яндекса, который используется на телевизоре.</li><li>Загрузите APK и дождитесь завершения загрузки.</li><li>На телевизоре снова откройте YaOS Store и установите загруженное приложение.</li></ol><div class="note warn">На устройствах, приобретённых по подписке, установка APK может быть недоступна до полного погашения устройства. Это ограничение платформы, а не ошибка файла.</div><p><a href="https://alice.yandex.ru/support/ru/tv/apps/tv-station.html" target="_blank" rel="noopener">Официальная инструкция Яндекса по установке приложений на ТВ Станции ↗</a></p></div>
+
+<div class="card" style="margin-top:13px"><h3>Что из комплекта устанавливать на Яндекс ТВ</h3>
+<p><b>Кино:</b> ZonaFree, KinoHD, KinoTrend, Lampa, Lampishe, LazyMedia, MovieLab, NUM, PRISMA. Устанавливайте нужный APK по инструкции выше. Для Lampa после установки откройте видео настройки и пользования; для NUM — видео NUM.</p>
+<p><b>Торренты и внешний плеер:</b> VimuMedia и TorrServe MatriX — отдельные приложения, их нельзя путать. В вашем комплекте есть отдельные видео по установке Vimu, TorrServe и добавлению ссылки. Важно: в инструкции комплекта сказано, что TorrServer можно настроить на ПК или Android-телефоне; для Яндекс ТВ есть отдельные материалы из папки «Просмотр Торрентов для Яндекс, Сбер и Ноу Нейм Китайцев».</p>
+<p><b>IPTV:</b> Televizo, OTT Navigator, IPTV-Pro, IPTV Sharp, DRM-Play, FreeTV, LinkTV, ЛайтHD и ЭфирТВ — устанавливаются как Android APK, если конкретная сборка совместима с вашей версией YaOS. После этого следуйте IPTV-инструкции и добавляйте свой источник только там, где он требуется.</p>
+<p><b>YouTube:</b> SmartTube, YouTube и дополнительный APK-компонент из папки «Ютуб и другое» — Android APK. ByeByeDPI — отдельный сетевой инструмент; его настройка показана в приложенном видео. RuTube и VK Видео сначала ищите в YaOS Store.</p>
+<p><b>Игры и инструменты:</b> PAC-MAN 256, ePSXe, GenPlus, NesEmu, Aptoide TV, RuStore TV, Total Commander, SendFiles, Analiti, AirReceiver, Button Mapper, tvQuickActions, Aerial Views и Twilight — Android APK. Для игр дополнительно скачайте игру нужной системы и открывайте её внутри соответствующего эмулятора.</p>
+</div>
+<div class="media-links">
+<a href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_002__.%2B__1.__.2.mp4" target="_blank" rel="noopener">Видео комплекта: способ установки №2 ↗</a>
+<a href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_002__.%2B__1.__.3.mp4" target="_blank" rel="noopener">Видео комплекта: способ установки №3 ↗</a>
+<a href="https://alice.yandex.ru/support/ru/tv/apps/tv-station.html" target="_blank" rel="noopener">Справка YaOS ↗</a>
+</div>
 </section>
 
 <section class="section" id="sber">
-<h2>2. SberBox и телевизоры с Салют ТВ</h2>
-<p class="section-intro">Для SberBox используйте официальный кабинет загрузки приложений. Наличие APK ещё не гарантирует совместимость с конкретной моделью.</p>
-<div class="card"><ol class="steps"><li>На телефоне или компьютере откройте <a href="https://apps.sber.ru/my" target="_blank" rel="noopener">apps.sber.ru/my</a>.</li><li>Войдите под тем же Сбер ID, который используется на приставке или телевизоре.</li><li>Загрузите совместимый APK-файл. Учитывайте ограничения кабинета по размеру и совместимости.</li><li>На телевизоре откройте каталог приложений → «Мои приложения» → «Загруженное».</li><li>Выберите загруженное приложение и подтвердите установку.</li><li>После завершения откройте его из списка приложений.</li></ol><div class="note warn">Не каждый APK для смартфона или Android TV подходит Салют ТВ. Если кабинет сообщает о несовместимости, не пытайтесь обходить проверку случайными сборками — найдите версию, предназначенную для вашего устройства.</div><p>В комплекте есть отдельные материалы по SberBox. Откройте в каталоге Nur-TV Premium документы «Сбербокс» и видеоинструкцию для вашей модели.</p></div>
+<div class="device-label"><span class="num">2</span><div><div class="kicker">САЛЮТ ТВ</div><h2>SberBox / SberBox Top / SberBox Time / Салют ТВ</h2></div></div>
+<p class="section-intro">Для SberBox не используйте обычную инструкцию «откройте APK на флешке» как универсальный способ. В вашем комплекте есть отдельная инструкция и видео, а официальный способ загрузки APK — через кабинет Сбера.</p>
+<div class="card"><h3>Как установить конкретный APK из Nur-TV на SberBox</h3><ol class="steps"><li>Откройте каталог Nur-TV Premium на компьютере или телефоне и скачайте нужный APK.</li><li>Откройте <a href="https://apps.sber.ru/my" target="_blank" rel="noopener">apps.sber.ru/my</a>.</li><li>Войдите по тому же Сбер ID, который привязан к вашему SberBox или телевизору с Салют ТВ.</li><li>Загрузите APK в личный кабинет и нажмите «Сохранить».</li><li>На приставке откройте «Приложения» → «Мои приложения» / «Установленные».</li><li>Найдите загруженный файл и нажмите на его карточку, чтобы установить.</li><li>После установки запустите приложение из списка приложений.</li></ol>
+<div class="note warn"><b>Ограничения Сбера:</b> один APK — не более 300 МБ; общий объём загруженных APK — до 2 ГБ. Для SberBox требуется совместимая архитектура armeabi-v7a и приложение, адаптированное для Android TV. Факт, что APK устанавливается на обычный Android TV, не гарантирует его работу на SberBox. Если кабинет не принимает файл или приложение не запускается, не пытайтесь обходить проверку.</div>
+<p><a class="btn green" href="https://apps.sber.ru/my" target="_blank" rel="noopener">ОТКРЫТЬ КАБИНЕТ СБЕРА ↗</a> <a href="https://sberdevices.ru/help/sberbox/sberbox-apps/sberbox-apps-use/" target="_blank" rel="noopener">Официальные требования к APK ↗</a></p>
+</div>
+<div class="card" style="margin-top:13px"><h3>Какие приложения из комплекта пробовать на SberBox</h3>
+<p>Устанавливайте через кабинет только те APK, которые проходят требования Сбера. В первую очередь это относится к телевизионным версиям кинотеатров, IPTV-плееров и видеосервисов. В каталоге есть файл IPTV Sharp с пометкой arm7 в имени, но одна эта пометка не подтверждает полную совместимость с прошивкой SberBox.</p>
+<p>Для ZonaFree, Lampa, NUM, KinoHD, KinoTrend, Televizo, OTT Navigator, SmartTube, ByeByeDPI, эмуляторов и остальных приложений проверяйте результат загрузки в кабинете и запуска на самой приставке. Мы не обещаем, что каждый APK из набора поддерживается Салют ТВ.</p>
+<p>Для TorrServe используйте именно отдельные материалы комплекта для Яндекс ТВ и Сбера: часть схемы требует TorrServer на компьютере или Android-устройстве, а не только APK-клиент на телевизоре.</p></div>
+<div class="media-links">
+<a href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_002__.%2B__1.__.MP4" target="_blank" rel="noopener">Смотреть видео «Сбербокс» из комплекта ↗</a>
+<a href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/1.2.TorrServe.Android.mp4" target="_blank" rel="noopener">TorrServe на Android ↗</a>
+<a href="https://sberdevices.ru/help/sberbox/sberbox-apps/sberbox-apps-use/" target="_blank" rel="noopener">Справка SberDevices ↗</a>
+</div>
 </section>
 
 <section class="section" id="samsung">
-<h2>3. Samsung Smart TV (Tizen)</h2>
-<div class="card"><ol class="steps"><li>Нажмите Home на пульте.</li><li>Откройте раздел Apps / Приложения.</li><li>Войдите в Samsung Account, если телевизор попросит.</li><li>Найдите нужное приложение через поиск.</li><li>Откройте его страницу и нажмите «Установить».</li><li>Запустите приложение из списка установленных.</li></ol><div class="note warn">APK-файлы из комплекта Nur-TV предназначены для Android и на Samsung Tizen не устанавливаются. Ищите отдельную версию приложения в Samsung Apps. Если её нет, используйте Android TV-приставку.</div><p>Для IPTV выбирайте плеер, который официально доступен для вашей модели и региона. После установки добавьте полученную при покупке M3U-ссылку — подробности на <a href="../11/#playlist">странице IPTV-инструкции</a>.</p><p><a class="btn" href="https://www.samsung.com/ru/support/tv-audio-video/how-to-install-an-app-on-samsung-tv/" target="_blank" rel="noopener">Официальная инструкция Samsung ↗</a></p></div>
+<div class="device-label"><span class="num">3</span><div><div class="kicker">TIZEN</div><h2>Samsung Smart TV</h2></div></div>
+<div class="note bad"><b>Важно:</b> Samsung Tizen не устанавливает Android APK. Не скачивайте на телевизор файлы ZonaFree.apk, Lampa.apk, Televizo.apk, ByeByeDPI.apk и другие APK из комплекта — телевизор не сможет установить их как обычные приложения.</div>
+<div class="card"><h3>1. Установка Zona через Media Station X — специальный способ из вашего комплекта</h3>
+<p>Для Samsung используется не APK ZonaFree, а версия Zona, открывающаяся через приложение Media Station X. По инструкции Zona способ рассчитан на телевизоры с Tizen 4.0 и новее (ориентир — модели 2018 года и новее); на старых моделях работа не гарантируется.</p>
+<ol class="steps"><li>Нажмите Home на пульте Samsung.</li><li>Откройте Apps / Приложения и найдите <b>Media Station X</b>.</li><li>Установите Media Station X из Samsung Apps и запустите.</li><li>В приложении откройте Settings → Start Parameter → Setup → Continue.</li><li>Введите адрес <b>m.zona.ms</b>.</li><li>Нажмите значок галочки и подтвердите Yes / Continue, если появится запрос.</li><li>Дождитесь сообщения об успешной загрузке. Нажмите Назад, чтобы вернуться к плитке Zona.</li></ol>
+<div class="zona-shot"><div><p><b>В комплекте уже есть отдельные материалы по установке Zona на Samsung и LG.</b> Открой изображение или посмотри видео — они показывают именно этот способ через Media Station X.</p><div class="media-links"><a href="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/Screenshot_20260716_132511.jpg" target="_blank" rel="noopener">Открыть изображение из комплекта ↗</a><a href="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/default.mp4" target="_blank" rel="noopener">Видео установки Zona на Smart TV ↗</a></div></div><a href="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/Screenshot_20260716_132511.jpg" target="_blank" rel="noopener"><img src="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/Screenshot_20260716_132511.jpg" alt="Изображение инструкции Zona через Media Station X"></a></div>
+<p><a href="https://az1.zona.pub/faq/general-questions/zona-app-samsung-tv-tizenos" target="_blank" rel="noopener">Официальная инструкция Zona для Samsung ↗</a></p>
+</div>
+<div class="card" style="margin-top:13px"><h3>2. Какие остальные приложения доступны на Samsung</h3>
+<ul><li><b>RuTube:</b> откройте Apps → поиск → найдите RuTube → Установить. Используйте версию из магазина Samsung, а не RuTube.apk из комплекта.</li><li><b>VK Видео:</b> откройте Apps → поиск → VK Видео → Установить. Используйте родную версию Tizen из Samsung Apps.</li><li><b>YouTube:</b> если приложение есть в Samsung Apps для вашей модели и региона, установите его оттуда. YouTube.apk и SmartTube.apk из комплекта для Tizen не подходят.</li><li><b>Zona:</b> только описанный выше способ через Media Station X.</li></ul>
+<div class="note bad">KinoHD, KinoTrend, Lampa APK, Lampishe, LazyMedia, MovieLab, NUM APK, PRISMA, TorrServe, Vimu, Televizo, OTT Navigator, IPTV-Pro, IPTV Sharp, ByeByeDPI, Aptoide TV, RuStore TV, Android-игры и Android-инструменты из вашего комплекта на Samsung Tizen не устанавливаются. Для этих файлов в комплекте нет Tizen-пакетов.</div>
+<p><a href="https://www.samsung.com/ru/support/tv-audio-video/how-to-install-an-app-on-samsung-tv/" target="_blank" rel="noopener">Официальная инструкция Samsung по установке приложений ↗</a> · <a href="https://vkvideo.ru/landings/tv_instructions/index.html" target="_blank" rel="noopener">Инструкция VK Видео для Samsung ↗</a></p>
+</div>
 </section>
 
 <section class="section" id="lg">
-<h2>4. LG Smart TV (webOS и старые NetCast)</h2>
-<div class="card"><ol class="steps"><li>Нажмите Home на пульте.</li><li>Откройте LG Content Store или раздел «Приложения» — название зависит от версии webOS.</li><li>Найдите нужное приложение через поиск.</li><li>Откройте карточку приложения и нажмите «Установить».</li><li>После установки запустите приложение из меню «Мои приложения».</li></ol><div class="note warn">Android APK из комплекта Nur-TV на LG webOS и NetCast не устанавливаются. Нужна версия приложения именно для webOS/NetCast и вашей модели телевизора. Если приложение отсутствует в магазине, используйте внешнюю Android TV-приставку.</div><p>Для IPTV используйте совместимый с вашей версией webOS плеер. Затем добавьте M3U-ссылку, полученную при покупке.</p><p><a class="btn" href="https://www.lg.com/ru/support/product-help/CT20206007-20155331408377" target="_blank" rel="noopener">Официальная инструкция LG ↗</a></p></div>
+<div class="device-label"><span class="num">4</span><div><div class="kicker">WEBOS</div><h2>LG Smart TV</h2></div></div>
+<div class="note bad"><b>Важно:</b> LG webOS не устанавливает Android APK. Не пытайтесь запускать ZonaFree.apk, Lampa.apk, ByeByeDPI.apk или IPTV-плееры из комплекта как обычные приложения webOS.</div>
+<div class="card"><h3>1. Установка Zona через Media Station X</h3>
+<p>Для LG используется специальная версия Zona внутри Media Station X. По инструкции Zona поддерживаются модели примерно с 2018 года на webOS 4.0 и новее; на более ранних телевизорах работа не гарантируется.</p>
+<ol class="steps"><li>Нажмите Home на пульте LG.</li><li>Откройте LG Content Store / Apps.</li><li>Найдите и установите <b>Media Station X</b>.</li><li>Запустите Media Station X.</li><li>Откройте Settings → Start Parameter → Setup → Continue.</li><li>Введите адрес <b>m.zona.ms</b>.</li><li>Подтвердите ввод галочкой и нажмите Yes / Continue, если появится подтверждение.</li><li>Дождитесь завершения установки и вернитесь назад к плитке Zona.</li></ol>
+<div class="zona-shot"><div><p>Это тот самый способ, который показан в изображении и видео, приложенных к вашему комплекту. Файл ZonaFree.apk для этого метода не используется.</p><div class="media-links"><a href="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/Screenshot_20260716_132511.jpg" target="_blank" rel="noopener">Открыть изображение ↗</a><a href="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/default.mp4" target="_blank" rel="noopener">Посмотреть видео ↗</a></div></div><a href="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/Screenshot_20260716_132511.jpg" target="_blank" rel="noopener"><img src="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/Screenshot_20260716_132511.jpg" alt="Инструкция установки Zona на LG через Media Station X"></a></div>
+<p><a href="https://az1.zona.pub/faq/general-questions/zona-install-lg-webos" target="_blank" rel="noopener">Официальная инструкция Zona для LG webOS ↗</a></p>
+</div>
+<div class="card" style="margin-top:13px"><h3>2. Какие остальные приложения доступны на LG</h3>
+<ul><li><b>RuTube:</b> откройте LG Content Store, найдите RuTube и установите версию для webOS, если она доступна для вашей модели и региона.</li><li><b>VK Видео:</b> откройте LG Content Store → поиск → VK Видео → Установить.</li><li><b>YouTube:</b> установите официальное приложение из магазина LG, если оно доступно на вашей модели.</li><li><b>Zona:</b> используйте Media Station X и адрес m.zona.ms, как описано выше.</li></ul>
+<div class="note bad">Остальные кинотеатры из комплекта в виде APK, Lampa.apk, TorrServe, VimuMedia, все IPTV-плееры APK, SmartTube, ByeByeDPI, Aptoide TV, RuStore TV, Android-эмуляторы, игры и Android-инструменты на обычную webOS установить нельзя. В комплекте нет отдельных IPK-пакетов для этих программ.</div>
+<p><a href="https://www.lg.com/ru/support/product-help/CT20206007-20155331408377" target="_blank" rel="noopener">Официальная инструкция LG по установке приложений ↗</a> · <a href="https://vkvideo.ru/landings/tv_instructions/index.html" target="_blank" rel="noopener">Инструкция VK Видео для LG ↗</a></p>
+</div>
 </section>
 
 <section class="section" id="apps">
-<h2>5. Как устанавливать разные приложения из полного комплекта</h2>
-<p class="section-intro">Не все файлы из каталога являются приложениями. Откройте соответствующий раздел Nur-TV Premium и следуйте подсказке в карточке конкретного файла.</p>
+<h2>Что именно входит в комплект и как использовать</h2>
+<p class="section-intro">Список составлен по фактическому каталогу Nur-TV Premium. Для приложений на Android/YaOS/SberBox используйте соответствующий способ установки выше. Для Samsung и LG применяйте только отмеченные выше нативные версии и Media Station X.</p>
 <div class="grid">
-<div class="card"><h3>Кинотеатры: Lampa, NUM и другие</h3><p>На Яндекс ТВ используйте совместимый APK или доступную версию из каталога. Для SberBox загружайте APK через кабинет Сбера, если он проходит проверку. На Samsung и LG устанавливайте только версии из родных магазинов.</p><p>После установки откройте приложенное видео настройки. Для Lampa, NUM и TorrServe дополнительные шаги могут отличаться.</p></div>
-<div class="card"><h3>YouTube и видеосервисы</h3><p>Выберите приложение из раздела «YouTube и другое». Установите APK на совместимую Android/YaOS-платформу или найдите телевизионную версию в официальном магазине Samsung/LG. Материалы по ByeByeDPI и настройке YouTube открывайте отдельно — это не одно и то же приложение.</p></div>
-<div class="card"><h3>IPTV и телевидение</h3><p>Установите подходящий IPTV-плеер, например Televizo на совместимом Android TV. Затем добавьте M3U-ссылку, которую вы получили после покупки. Не используйте случайные адреса из старых инструкций.</p><p><a class="btn" href="../11/#playlist">Пошаговое добавление IPTV-плейлиста →</a></p></div>
-<div class="card"><h3>Игры и эмуляторы</h3><p>Сначала установите эмулятор нужной системы (например, NES или SEGA), затем скачайте игровой файл из соответствующего раздела и откройте его внутри эмулятора. Файлы игр не устанавливаются как APK.</p></div>
-<div class="card"><h3>Полезные приложения</h3><p>Инструменты для передачи файлов, управления или оптимизации устанавливайте тем же способом, что и другие совместимые APK. Проверяйте поддержку Android TV и управление с пульта.</p></div>
-<div class="card"><h3>Документы и видео</h3><p>PDF/TXT и видеоинструкции не нужно устанавливать как приложения. Откройте документ, прочитайте его и посмотрите видео до начала действий.</p></div>
+<div class="card"><h3>Кинотеатры</h3>
+<div class="app-list">
+<div class="app"><b>ZonaFree</b><span>Android APK на YaOS; на Samsung/LG — Media Station X, m.zona.ms.</span></div>
+<div class="app"><b>KinoHD / KinoTrend</b><span>Android APK; в комплекте нет отдельного Tizen/webOS пакета.</span></div>
+<div class="app"><b>Lampa / Lampishe</b><span>Android APK. Для Lampa откройте приложенные видео и Lampa.txt с адресом и плагинами.</span></div>
+<div class="app"><b>LazyMedia / MovieLab / PRISMA</b><span>Android APK; отдельной установки на Tizen/webOS в комплекте нет.</span></div>
+<div class="app"><b>NUM</b><span>Android APK; после установки используйте отдельное видео «NUM Настройка».</span></div>
+<div class="app"><b>TorrServe MatriX</b><span>Android-клиент. Для торрент-просмотра в комплекте предусмотрены отдельные инструкции для ПК, Android и ТВ.</span></div>
+<div class="app"><b>VimuMedia Player</b><span>Android TV-плеер; используйте отдельное видео настройки Vimu.</span></div>
+</div>
+<div class="media-links"><a href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/Lampa.mp4" target="_blank" rel="noopener">Lampa: инструкция по пользованию ↗</a><a href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_003__.%2B__3.__Lampa__Lampa.mp4" target="_blank" rel="noopener">Lampa: настройка ↗</a><a href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_004__.%2B__3.__NUM.mp4" target="_blank" rel="noopener">NUM: настройка ↗</a><a href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_004__.%2B__3.__TorrServe.Matrix__TorrServe.Matrix.mp4" target="_blank" rel="noopener">TorrServe: настройка ↗</a><a href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_004__.%2B__3.__VimuMedia.mp4" target="_blank" rel="noopener">VimuMedia: настройка ↗</a><a href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_004__.%2B__3.__TorrServe.Matrix__.MP4" target="_blank" rel="noopener">Просмотр торрентов: видео ↗</a></div>
+</div>
+
+<div class="card"><h3>IPTV и телевидение</h3>
+<p><b>Плееры:</b> Televizo, OTT Navigator, IPTV-Pro, IPTV Sharp.</p>
+<p><b>Приложения каналов:</b> DRM-Play, FreeTV, LinkTV, ЛайтHD, ЭфирТВ.</p>
+<p>Это Android APK из комплекта. На Яндекс ТВ устанавливайте через YaOS Store/файловый менеджер, на SberBox — через кабинет Сбера при совместимости. На Samsung Tizen и LG webOS эти APK не устанавливаются.</p>
+<p>После установки плеера добавьте M3U-источник, который вам предоставлен при покупке соответствующего плейлиста. Само наличие плеера не означает, что он уже содержит каналы.</p>
+<div class="media-links"><a href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/IPTV.mp4" target="_blank" rel="noopener">Видеоинструкция IPTV из комплекта ↗</a><a href="../11/">Подробная инструкция по IPTV на Smart TV ↗</a></div>
+</div>
+
+<div class="card"><h3>YouTube и видеосервисы</h3>
+<p><b>В комплекте:</b> YouTube.apk, SmartTube.apk, «Установи это, чтобы работал YouTube.apk», RuTube.apk, VKVideo.apk и ByeByeDPI.apk.</p>
+<p>На Android/YaOS используйте APK при совместимости. На SberBox — только если кабинет Сбера принимает файл и приложение подходит устройству. На Samsung и LG устанавливайте RuTube, VK Видео и YouTube из родного магазина; SmartTube и Android APK туда не ставятся.</p>
+<div class="media-links"><a href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_005__.%2B__4.__ByeByeDPI.mp4" target="_blank" rel="noopener">Видео ByeByeDPI из комплекта ↗</a><a href="https://rutube.ru/info/smarttv/" target="_blank" rel="noopener">Официальная справка RuTube ↗</a><a href="https://vkvideo.ru/landings/tv_instructions/index.html" target="_blank" rel="noopener">Официальная установка VK Видео ↗</a></div>
+</div>
+
+<div class="card" id="vpn"><h3>VPN и ByeByeDPI — не одно и то же</h3>
+<p><b>Отдельного VPN-приложения в вашем полном комплекте нет.</b> ByeByeDPI — это сетевой инструмент для Android, а не сервис VPN с удалённым сервером. Он использует локальную обработку трафика на устройстве; работа зависит от провайдера и сети.</p>
+<ul><li><b>Яндекс ТВ:</b> можно попробовать ByeByeDPI.apk как Android-приложение. После установки настройте строго по видео из комплекта; успех не гарантируется на каждой сети.</li><li><b>SberBox:</b> только если APK пройдёт проверку Сбера и будет совместим с архитектурой и системой. Если кабинет отклонит файл, установить его этим способом нельзя.</li><li><b>Samsung Tizen:</b> ByeByeDPI.apk не устанавливается.</li><li><b>LG webOS:</b> ByeByeDPI.apk не устанавливается. В комплекте нет webOS-пакета или официальной инструкции для такого способа.</li></ul>
+<div class="note bad">Поэтому на Samsung и LG честный ответ такой: VPN/ByeByeDPI из вашего комплекта для прямой установки на телевизор не предусмотрены. Не нужно скачивать APK и пытаться его запускать на этих системах.</div>
+</div>
+
+<div class="card"><h3>Полезные приложения</h3>
+<p><b>Aerial Views</b> — заставки; <b>AirReceiver</b> — приём трансляции; <b>Analiti</b> — тест сети; <b>Aptoide TV</b> и <b>RuStore TV</b> — каталоги Android-приложений; <b>Button Mapper</b> и <b>tvQuickActions</b> — настройка кнопок; <b>SendFiles</b> — передача файлов; <b>Total Commander</b> — файловый менеджер; <b>Twilight</b> — фильтр экрана.</p>
+<p>Это APK для Android/Android TV. На SberBox установка зависит от проверки Сбера; на Samsung и LG эти APK не устанавливаются. Для функций переназначения кнопок и фильтра экрана также могут потребоваться системные разрешения, которые не на каждой прошивке доступны.</p>
+</div>
+
+<div class="card"><h3>Игры и эмуляторы</h3>
+<p><b>Эмуляторы:</b> NesEmu (Денди/NES), GenPlus (SEGA), ePSXe (PlayStation 1) и PAC-MAN 256.</p>
+<p>Сначала установите сам эмулятор на совместимое Android-устройство. Затем скачайте игру из соответствующей папки комплекта: файлы .nes открывайте в NesEmu, файлы .gen — в GenPlus. Игры не устанавливаются как APK. Для управления может понадобиться геймпад.</p>
+<p>На Samsung Tizen и LG webOS Android-эмуляторы из комплекта не устанавливаются. На SberBox — только при совместимости APK и управления с устройством.</p>
+</div>
 </div>
 </section>
 
-<section class="section" id="catalog-apps">
-<h2>Какие приложения находятся в комплекте</h2>
-<p class="section-intro">Ниже — названия приложений из текущего каталога Nur-TV Premium. Устанавливать всё подряд не нужно: выбирайте только нужное и проверяйте совместимость с вашим телевизором.</p>
-<div class="grid">
-<div class="card"><h3>Телевидение и IPTV</h3><p>DRM-Play Каналы, FreeTV Каналы, IPTV-Pro, IPTV Sharp, OTT Navigator, Televizo, LinkTV, ЛайтHD Каналы и ЭфирТВ Каналы.</p><p class="small">Для просмотра нужен совместимый IPTV-плеер и плейлист/источник. На Samsung и LG APK-плееры не устанавливаются — ищите приложение для Tizen или webOS.</p></div>
-<div class="card"><h3>Кинотеатры и фильмы</h3><p>ZonaFree, KinoHD, KinoTrend, Lampa, Lampishe, LazyMedia, Movielab, NUM, PRISMA, TorrServe MatriX и VimuMedia Player.</p><p class="small">Для Lampa, NUM, TorrServe и Vimu в каталоге приложены отдельные материалы по настройке. Открывайте их карточки перед установкой.</p></div>
-<div class="card"><h3>YouTube и видеосервисы</h3><p>ByeByeDPI, RuTube, SmartTube, VKVideo, YouTube и дополнительный компонент для настройки работы YouTube.</p><p class="small">Совместимость и необходимость дополнительных настроек зависят от модели, сети и версии приложения.</p></div>
-<div class="card"><h3>Полезные инструменты</h3><p>Aerial Views, AirReceiver, Analiti, Aptoide TV, Button Mapper, RuStore TV, SendFiles, Total Commander, tvQuickActions и Twilight.</p><p class="small">Это разные типы программ: передача файлов, магазин, анализ сети, заставки, переназначение кнопок и другие функции.</p></div>
-<div class="card"><h3>Игры и эмуляторы</h3><p>PAC-MAN 256, ePSXe, GenPlus (SEGA) и NES Emulator (Денди), а также игровые файлы в соответствующих папках каталога.</p><p class="small">Эмулятор устанавливается как приложение, а файл игры открывается уже внутри него.</p></div>
-<div class="card"><h3>Раздел 18+</h3><p>Отдельные IPTV-плееры, Lampa и дополнительные подборки каналов для совершеннолетних пользователей.</p><p class="small">Откройте раздел 18+ в каталоге только если вам исполнилось 18 лет.</p></div>
+<section class="section">
+<div class="card"><div class="eyebrow">ВАЖНО ПЕРЕД УСТАНОВКОЙ</div><h2>Если приложения нет в этом списке совместимых способов</h2>
+<ul><li>Не пытайтесь ставить APK на Samsung Tizen или LG webOS — эти системы используют другие форматы приложений.</li><li>Не считайте, что любое Android-приложение автоматически подходит Яндекс ТВ или SberBox. Проверяйте версию ОС, архитектуру и управление пультом.</li><li>Для SberBox соблюдайте ограничения официального кабинета Сбера.</li><li>Если приложение из комплекта не запускается, откройте относящиеся к нему видео и текстовые материалы в каталоге Nur-TV Premium.</li><li>Не устанавливайте случайные сборки с неизвестных сайтов и не отключайте защиту телевизора.</li></ul>
+<div class="actions"><a class="btn green" href="../6/">ОТКРЫТЬ ПОЛНЫЙ КАТАЛОГ NUR-TV PREMIUM →</a><a class="btn" href="../11/">ИНСТРУКЦИЯ ПО IPTV →</a></div>
 </div>
-<div class="note warn">Важное ограничение каталога: комплект в первую очередь рассчитан на Android TV и совместимые Android-устройства. ЯндексМодуль (приставка) не поддерживается. На Samsung Tizen и LG webOS перечисленные APK не устанавливаются — там можно использовать только версии приложений из родных магазинов.</div>
-</section>
-
-<section class="section">
-<h2>Отдельно: как установить Ozon на телевизор</h2>
-<div class="card"><p>Если для вашей модели есть совместимая Android TV-версия Ozon или подходящий APK, его можно перенести на телевизор через X-plore. Важно: мобильная версия Ozon может не поддерживать телевизионный интерфейс и управление пультом — установка не гарантирует корректную работу.</p><ol class="steps"><li>Сначала проверьте, есть ли Ozon в каталоге приложений вашего телевизора.</li><li>Если используете APK, убедитесь, что он получен из надёжного источника и совместим с версией Android/YaOS и архитектурой устройства.</li><li>Передайте файл на телевизор через USB или X-plore Wi-Fi File Sharing по шагам выше.</li><li>Откройте APK через файловый менеджер и подтвердите установку, если система разрешает установку из этого источника.</li><li>Запустите Ozon. Если интерфейс не отображается, не реагирует на пульт или приложение закрывается, значит эта сборка не рассчитана на ваш телевизор. Используйте веб-версию Ozon в браузере телевизора либо трансляцию с телефона.</li></ol><div class="note warn">X-plore не превращает мобильное приложение в Android TV-приложение и не обходит ограничения совместимости. На Samsung Tizen и LG webOS APK Ozon не устанавливается.</div></div>
-</section>
-
-<section class="section">
-<h2>Если приложение не устанавливается</h2>
-<div class="card"><ul><li>Проверьте, что приложение предназначено именно для вашей операционной системы и модели.</li><li>Для Android/YaOS проверьте версию системы, архитектуру APK и разрешение на установку из выбранного файлового менеджера.</li><li>Для SberBox проверьте сообщение о совместимости в кабинете apps.sber.ru/my.</li><li>Для Samsung и LG используйте только магазин своей платформы.</li><li>Не устанавливайте APK с неизвестных сайтов и не отключайте системную защиту ради сомнительных файлов.</li><li>Если приложение установилось, но не управляется пультом, вероятно, это мобильная, а не TV-версия.</li></ul></div>
-</section>
-
-<section class="section">
-<div class="card"><div class="eyebrow">NUR-TV PREMIUM</div><h2>Откройте каталог полного комплекта</h2><p>В каталоге находятся сами приложения, видео и текстовые инструкции. Сначала откройте «ПРОЧТИ МЕНЯ», затем выбирайте нужную категорию и конкретный файл.</p><div class="actions"><a class="btn green" href="../6/">ОТКРЫТЬ КАТАЛОГ NUR-TV PREMIUM →</a><a class="btn" href="../11/">Инструкция по IPTV →</a></div></div>
 </section>
 </main>
-<footer><div class="wrap">Nur-TV · Полная инструкция по установке приложений из комплекта на Smart TV</div></footer>
-<script src="../shared/tv-remote.js?v=20261210-unified1"></script>
+<footer><div class="wrap">Nur-TV Premium · Инструкции составлены по фактическим файлам комплекта и официальным материалам платформ. Совместимость сторонних APK зависит от конкретной модели, версии системы и региона.</div></footer>
+<script src="../shared/tv-remote.js?v=20261216-appguide2"></script>
 </body></html>
