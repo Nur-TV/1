@@ -163,6 +163,24 @@ body{display:block;padding:28px}
 /* Legacy Android TV browser: keep the document itself scrollable. */
 html,body{height:auto!important;min-height:100%!important;overflow-y:auto!important}
 body{overscroll-behavior:auto}
+
+/* Fix layout: side cards end shortly after their text; never stretch to match the video column. */
+.page-layout{align-items:start!important}
+.side-column{height:auto!important;align-self:start!important;align-content:start!important;grid-template-rows:none!important;grid-auto-rows:max-content!important}
+.side-column .info-card{height:auto!important;min-height:0!important;display:block!important;align-self:start!important;padding:16px 16px 19px!important}
+.side-column .info-card h2{margin-bottom:8px!important}
+.side-column .info-card p+p{margin-top:8px!important}
+.right-column .device-note{height:auto!important;min-height:0!important;align-self:start!important}
+@media(max-width:1080px){.side-column,.right-column{height:auto!important;grid-template-rows:none!important;align-content:start!important}}
+@media(max-width:760px){.side-column,.right-column{height:auto!important;grid-template-rows:none!important}}
+/* Keep the portrait tutorial compact instead of stretching it across the whole content column. */
+.custom-video-player{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}
+.custom-video-player video{width:min(100%,300px)!important;height:auto!important;max-height:58vh!important;aspect-ratio:480/1038!important;object-fit:contain!important;margin:0 auto}
+.video-controls{width:100%;max-width:480px;flex-wrap:wrap}
+.video-mute{background:#263b57!important}
+.video-play:focus,.video-mute:focus,#videoSeek:focus{outline:3px solid #16c75a!important;outline-offset:2px!important}
+.video-status{width:100%;max-width:480px}
+
 </style>
 <link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
 </head>
@@ -188,12 +206,13 @@ body{overscroll-behavior:auto}
     <section class="video-instruction" id="site-video-instruction">
       <h2>Видеоинструкция по использованию сайта</h2>
       <div class="custom-video-player" id="instructionPlayer">
-        <video id="instructionVideo" playsinline preload="metadata">
+        <video id="instructionVideo" playsinline webkit-playsinline autoplay muted preload="auto">
           <source src="./channels-instruction.mp4" type="video/mp4">
           Ваш браузер не поддерживает воспроизведение видео.
         </video>
         <div class="video-controls">
           <button type="button" class="video-play" id="videoPlayPause" aria-label="Воспроизвести видео">▶ ВОСПРОИЗВЕСТИ</button>
+          <button type="button" class="video-play video-mute" id="videoMute" aria-label="Включить звук">🔇 ЗВУК</button>
           <span class="video-time" id="videoCurrentTime">0:00</span>
           <input type="range" id="videoSeek" min="0" max="1000" step="1" value="0" aria-label="Перемотка видео">
           <span class="video-time" id="videoDuration">--:--</span>
@@ -264,70 +283,26 @@ document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener
 }));
 
 
-/* Custom player controls. Prefer the new local video; fall back to the previous release asset until the new file is uploaded. */
+/* Stable player: muted autoplay is permitted by browsers; sound is enabled by explicit user action. */
 (function(){
-  var video=document.getElementById("instructionVideo");
-  var playButton=document.getElementById("videoPlayPause");
-  var seek=document.getElementById("videoSeek");
-  var current=document.getElementById("videoCurrentTime");
-  var duration=document.getElementById("videoDuration");
-  var status=document.getElementById("videoStatus");
-  if(!video||!playButton||!seek||!current||!duration)return;
-  var fallbackUsed=false;
-  var fallbackUrl="https://github.com/Nur-TV/1/releases/download/channel-instruction-video-v1/channels-instruction.mp4";
-  function timeLabel(value){
-    if(!isFinite(value)||value<0)return "--:--";
-    value=Math.floor(value);
-    var h=Math.floor(value/3600),m=Math.floor((value%3600)/60),s=value%60;
-    return h ? h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0") : m+":"+String(s).padStart(2,"0");
-  }
-  function updatePlay(){
-    var paused=video.paused||video.ended;
-    playButton.textContent=paused?"▶ ВОСПРОИЗВЕСТИ":"Ⅱ ПАУЗА";
-    playButton.setAttribute("aria-label",paused?"Воспроизвести видео":"Поставить видео на паузу");
-  }
-  function updateTime(){
-    current.textContent=timeLabel(video.currentTime);
-    if(isFinite(video.duration)&&video.duration>0){
-      duration.textContent=timeLabel(video.duration);
-      if(document.activeElement!==seek)seek.value=String(Math.round(video.currentTime/video.duration*1000));
-    }else{
-      duration.textContent="--:--";
-      if(document.activeElement!==seek)seek.value="0";
-    }
-  }
-  playButton.addEventListener("click",function(){
-    if(video.paused){
-      var result=video.play();
-      if(result&&typeof result.catch==="function")result.catch(function(){status.hidden=false;status.textContent="Не удалось запустить видео. Нажмите воспроизведение ещё раз.";});
-    }else video.pause();
-  });
-  video.addEventListener("play",updatePlay);
-  video.addEventListener("pause",updatePlay);
-  video.addEventListener("ended",updatePlay);
-  video.addEventListener("loadedmetadata",function(){status.hidden=true;updateTime();});
-  video.addEventListener("timeupdate",updateTime);
-  seek.addEventListener("input",function(){
-    if(isFinite(video.duration)&&video.duration>0){
-      var target=Number(seek.value)/1000*video.duration;
-      current.textContent=timeLabel(target);
-    }
-  });
-  seek.addEventListener("change",function(){
-    if(isFinite(video.duration)&&video.duration>0)video.currentTime=Number(seek.value)/1000*video.duration;
-  });
-  video.addEventListener("error",function(){
-    if(!fallbackUsed){
-      fallbackUsed=true;
-      var source=video.querySelector("source");
-      if(source){source.src=fallbackUrl;video.load();}
-    }else{
-      status.hidden=false;
-      status.textContent="Видео временно недоступно. Попробуйте обновить страницу позже.";
-    }
-  });
-  updatePlay();
-  updateTime();
+ var v=document.getElementById("instructionVideo"),p=document.getElementById("videoPlayPause"),m=document.getElementById("videoMute"),s=document.getElementById("videoSeek"),c=document.getElementById("videoCurrentTime"),d=document.getElementById("videoDuration"),st=document.getElementById("videoStatus");
+ if(!v||!p||!m||!s||!c||!d)return;
+ function fmt(n){if(!isFinite(n)||n<0)return "--:--";n=Math.floor(n);var mm=Math.floor(n/60),ss=n%60;return mm+":"+String(ss).padStart(2,"0");}
+ function playLabel(){p.textContent=(v.paused||v.ended)?"▶ ВОСПРОИЗВЕСТИ":"Ⅱ ПАУЗА";p.setAttribute("aria-label",v.paused?"Воспроизвести видео":"Пауза");}
+ function soundLabel(){m.textContent=v.muted?"🔇 ЗВУК":"🔊 ЗВУК";m.setAttribute("aria-label",v.muted?"Включить звук":"Выключить звук");}
+ function update(){c.textContent=fmt(v.currentTime);if(isFinite(v.duration)&&v.duration>0){d.textContent=fmt(v.duration);if(document.activeElement!==s)s.value=String(Math.round(v.currentTime/v.duration*1000));}}
+ p.addEventListener("click",function(){if(v.paused){var q=v.play();if(q&&q.catch)q.catch(function(){st.hidden=false;st.textContent="Нажмите ещё раз для запуска видео."});}else v.pause();});
+ m.addEventListener("click",function(){v.muted=!v.muted;if(!v.muted)v.volume=1;soundLabel();});
+ s.addEventListener("input",function(){if(isFinite(v.duration)&&v.duration>0)c.textContent=fmt(Number(s.value)/1000*v.duration);});
+ s.addEventListener("change",function(){if(isFinite(v.duration)&&v.duration>0)v.currentTime=Number(s.value)/1000*v.duration;});
+ ["play","pause","ended"].forEach(function(e){v.addEventListener(e,playLabel);});
+ ["loadedmetadata","durationchange","timeupdate","seeked"].forEach(function(e){v.addEventListener(e,update);});
+ v.addEventListener("playing",function(){st.hidden=true;});
+ v.addEventListener("waiting",function(){st.hidden=false;st.textContent="Загрузка видео…";});
+ v.addEventListener("error",function(){st.hidden=false;st.textContent="Видео не загружено. Файл должен находиться рядом со страницей: channels-instruction.mp4.";});
+ playLabel();soundLabel();update();
+ // Browsers allow autoplay when muted. If blocked, leave a clear manual play control.
+ var a=v.play();if(a&&a.catch)a.catch(function(){playLabel();});
 })();
 
 </script>
