@@ -54,13 +54,13 @@ footer{padding:24px 0;border-top:1px solid #263850;color:#9aacc0;font-size:12px}
 </style>
 </head>
 <body>
-<header><div class="wrap head"><a class="logo" href="#start">NUR<span>-TV</span> PREMIUM</a><nav><a href="#yandex">Яндекс ТВ</a><a href="#sber">SberBox</a><a href="#samsung">Samsung</a><a href="#lg">LG</a><a href="#apps">Все приложения</a><a href="#playlist">Настройка IPTV</a><a href="#vpn">VPN / ByeByeDPI</a></nav></div></header>
+<header><div class="wrap head"><a class="logo" href="#start">NUR<span>-TV</span> PREMIUM</a><nav><a href="#yandex">Яндекс ТВ</a><a href="#sber">SberBox</a><a href="#samsung">Samsung</a><a href="#lg">LG</a><a href="#apps">Все приложения</a>подробная настройка приведена в разделе вашего телевизора<a href="#vpn">VPN / ByeByeDPI</a></nav></div></header>
 <main class="wrap">
 <section class="hero" id="start">
 <div class="eyebrow">ИНСТРУКЦИЯ ИМЕННО К ВАШЕМУ КОМПЛЕКТУ · NUR-TV PREMIUM</div>
 <h1>Как установить приложения из комплекта на ваш телевизор</h1>
 <p class="lead">Ниже разобраны конкретные приложения, которые находятся в каталоге Nur-TV Premium: кинотеатры, IPTV, YouTube, ByeByeDPI, полезные программы и игры. Для каждого телевизора указано, что действительно можно поставить, каким способом и что на этой системе не поддерживается.</p>
-<div class="actions"><a class="btn green" href="#playlist">Перейти к настройке IPTV и плейлиста</a></div>
+<div class="actions"></div>
 <div class="note warn"><b>Сначала определите систему телевизора.</b> Яндекс ТВ (YaOS) и SberBox поддерживают совместимые Android-приложения. Samsung Tizen и LG webOS не устанавливают APK-файлы Android. Для них в комплекте есть отдельный способ запуска Zona через Media Station X, а некоторые видеосервисы устанавливаются из родного магазина телевизора.</div>
 </section>
 
@@ -100,7 +100,7 @@ footer{padding:24px 0;border-top:1px solid #263850;color:#9aacc0;font-size:12px}
 <button class="media-open" type="button" onclick="openVideo('https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_002__.%2B__1.__.3.mp4')">Видео комплекта: способ установки №3</button>
 <a href="https://alice.yandex.ru/support/ru/tv/apps/tv-station.html" target="_blank" rel="noopener">Справка YaOS ↗</a>
 </div>
-</section>
+<div class="card" style="margin-top:13px" id="yandex-iptv"><h3>IPTV на Яндекс ТВ / YaOS — подключаем плейлист Nur-TV</h3><p>На YaOS используйте Android TV-версию IPTV-плеера. В каталоге комплекта есть Televizo, OTT Navigator, IPTV-Pro и IPTV Sharp. Сначала проверьте, есть ли Televizo или OTT Navigator в YaOS Store; если нет — установите совместимую APK-сборку для Android TV.</p><ol class="steps"><li>Установите плеер через YaOS Store или USB по инструкции выше.</li><li>Откройте приложение и выберите добавление нового плейлиста / источника.</li><li>Для Televizo нажмите «+» → «Новый M3U плейлист»; для OTT Navigator откройте настройки источников и выберите M3U.</li><li>Введите название Nur-TV и вставьте M3U-ссылку, полученную после покупки.</li><li>Если приложение предлагает отдельное поле EPG / XMLTV, добавьте адрес телепрограммы из сообщения с данными плейлиста.</li><li>Сохраните источник и дождитесь загрузки каналов. Для обновления используйте Refresh / Update playlist.</li></ol><div class="note">Если плеер просит логин и пароль Xtream, а у вас на руках M3U-ссылка, выберите именно способ добавления по M3U URL.</div><div class="media-links"><a href="https://televizo.net/" target="_blank" rel="noopener">Televizo ↗</a><a href="https://faq.ott-nav.com/about/downloads" target="_blank" rel="noopener">OTT Navigator ↗</a><a href="https://tivimate.com/" target="_blank" rel="noopener">TiviMate ↗</a><button class="media-open" type="button" onclick="openVideo('https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/IPTV.mp4')">Видеоинструкция IPTV</button></div></div></section>
 
 <section class="section" id="sber">
 <div class="device-label"><span class="num">2</span><div><div class="kicker">САЛЮТ ТВ</div><h2>SberBox / SberBox Top / SberBox Time / Салют ТВ</h2></div></div>
@@ -118,112 +118,91 @@ footer{padding:24px 0;border-top:1px solid #263850;color:#9aacc0;font-size:12px}
 <button class="media-open" type="button" onclick="openVideo('https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/1.2.TorrServe.Android.mp4')">TorrServe на Android</button>
 <a href="https://sberdevices.ru/help/sberbox/sberbox-apps/sberbox-apps-use/" target="_blank" rel="noopener">Справка SberDevices ↗</a>
 </div>
-</section>
+<div class="card" style="margin-top:13px" id="sber-iptv"><h3>IPTV на SberBox / Салют ТВ — подключаем плейлист Nur-TV</h3><p>В комплекте есть Televizo, OTT Navigator, IPTV-Pro и IPTV Sharp. Для SberBox выбирайте только Android TV APK, совместимый с ARMv7 (armeabi-v7a), и загружайте его через кабинет Сбера. Если кабинет отклоняет файл, используйте IPTV-приложение из магазина устройства.</p><ol class="steps"><li>Установите совместимый плеер через apps.sber.ru/my по инструкции выше.</li><li>Откройте приложение на SberBox и найдите добавление M3U-плейлиста.</li><li>В Televizo: «+» → «Новый M3U плейлист». В OTT Navigator: Источники → Добавить → M3U.</li><li>Введите название Nur-TV и вставьте M3U-ссылку, полученную после покупки.</li><li>Если плеер предлагает поле EPG / XMLTV, вставьте адрес телепрограммы из сообщения с данными плейлиста.</li><li>Сохраните и дождитесь загрузки. Если список большой, первая загрузка может занять несколько минут.</li></ol><div class="note warn">Не каждый мобильный APK подходит SberBox. Не пытайтесь обходить отказ кабинета случайными установщиками.</div><div class="media-links"><button class="media-open" type="button" onclick="openVideo('https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/IPTV.mp4')">Видеоинструкция IPTV</button><a href="https://apps.sber.ru/my/" target="_blank" rel="noopener">Кабинет загрузки APK ↗</a></div></div></section>
 
 <section class="section" id="samsung">
-<div class="device-label"><span class="num">3</span><div><div class="kicker">TIZEN</div><h2>Samsung Smart TV</h2></div></div>
-<div class="note warn"><b>Хорошая новость для владельцев Samsung:</b> телевизор не поддерживает Android APK, но это не означает, что на нём нечего смотреть. Помимо Zona, можно запустить веб-версию Lampa через Media Station X, установить IPTV-плеер из Samsung Apps и пользоваться официальными видеосервисами из Smart Hub. Ниже — конкретные варианты.</div>
-<div class="card"><h3>1. Установка Zona через Media Station X — специальный способ из вашего комплекта</h3>
-<p>Для Samsung используется не APK ZonaFree, а версия Zona, открывающаяся через приложение Media Station X. По инструкции Zona способ рассчитан на телевизоры с Tizen 4.0 и новее (ориентир — модели 2018 года и новее); на старых моделях работа не гарантируется.</p>
-<ol class="steps"><li>Нажмите Home на пульте Samsung.</li><li>Откройте Apps / Приложения и найдите <b>Media Station X</b>.</li><li>Установите Media Station X из Samsung Apps и запустите.</li><li>В приложении откройте Settings → Start Parameter → Setup → Continue.</li><li>Введите адрес <b>m.zona.ms</b>.</li><li>Нажмите значок галочки и подтвердите Yes / Continue, если появится запрос.</li><li>Дождитесь сообщения об успешной загрузке. Нажмите Назад, чтобы вернуться к плитке Zona.</li></ol>
-<div class="zona-shot"><div><p><b>В комплекте уже есть отдельные материалы по установке Zona на Samsung и LG.</b> Открой изображение или посмотри видео — они показывают именно этот способ через Media Station X.</p><div class="media-links"><button class="media-open" type="button" onclick="openMedia('image')">Увеличить изображение инструкции</button></div><video class="inline-video" controls playsinline preload="metadata"><source src="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/default.mp4" type="video/mp4">Ваш браузер не поддерживает воспроизведение видео.</video></div><img src="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/Screenshot_20260716_132511.jpg" alt="Инструкция Zona через Media Station X" onclick="openMedia('image')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMedia('image')}"></div>
-<p><a href="https://az1.zona.pub/faq/general-questions/zona-app-samsung-tv-tizenos" target="_blank" rel="noopener">Официальная инструкция Zona для Samsung ↗</a></p>
+<div class="device-label"><span class="num">3</span><div><div class="kicker">SAMSUNG · TIZEN</div><h2>Samsung Smart TV — кино, бесплатные приложения и IPTV</h2></div></div>
+<p class="section-intro">Для Samsung есть не только Zona. Можно смотреть фильмы через веб-приложения, установить бесплатные независимые клиенты, пользоваться официальными видеосервисами и подключить Nur-TV. Ниже — два пути: простой через магазин и расширенный через сообщество Tizen.</p>
+<div class="card">
+<h3>Кино и сериалы без Android APK</h3>
+<div class="app-list">
+<div class="app"><b>Zona через Media Station X</b><span>Способ из вашего комплекта. В MSX откройте Settings → Start Parameter → Setup → Continue и введите m.zona.ms. Ориентир — Tizen 4.0+; поддержка зависит от модели.</span></div>
+<div class="app"><b>Lampa через Media Station X</b><span>Откройте MSX и задайте адрес lampa.mx. Это веб-клиент, а не Android-приложение. Для торрент-источников нужен отдельный совместимый сервер; сам MSX фильмов не содержит.</span></div>
+<div class="app"><b>StremioK</b><span>Бесплатный проект для Samsung Tizen 3.0+. Клиент каталогов и дополнений, поддерживает IPTV M3U и источники, которые пользователь подключает сам. Не содержит фильмов и каналов.</span></div>
+<div class="app"><b>Nuvio</b><span>Клиент для Tizen из сообщества Apps2Samsung. Работает с подключаемыми источниками/плагинами; доступность контента зависит от настроенных источников.</span></div>
+<div class="app"><b>reel</b><span>Экспериментальный клиент для Tizen с каталогом и источниками, которые пользователь подключает самостоятельно. Требует ручной установки и настройки.</span></div>
+<div class="app"><b>RuTube, VK Видео, YouTube</b><span>Ищите официальные версии в Samsung Apps. Наличие и бесплатный контент зависят от страны и модели.</span></div>
 </div>
-<div class="card" style="margin-top:13px"><h3>2. Какие остальные приложения доступны на Samsung</h3>
-<ul><li><b>RuTube:</b> откройте Apps → поиск → найдите RuTube → Установить. Используйте версию из магазина Samsung, а не RuTube.apk из комплекта.</li><li><b>VK Видео:</b> откройте Apps → поиск → VK Видео → Установить. Используйте родную версию Tizen из Samsung Apps.</li><li><b>YouTube:</b> если приложение есть в Samsung Apps для вашей модели и региона, установите его оттуда. YouTube.apk и SmartTube.apk из комплекта для Tizen не подходят.</li><li><b>Zona:</b> только описанный выше способ через Media Station X.</li></ul>
-<div class="note warn">KinoHD, KinoTrend, Lampa APK, Lampishe, LazyMedia, MovieLab, NUM APK, PRISMA, TorrServe, Vimu, Televizo, OTT Navigator, IPTV-Pro, IPTV Sharp, ByeByeDPI, Aptoide TV, RuStore TV, Android-игры и Android-инструменты из вашего комплекта на Samsung Tizen не устанавливаются. Для этих файлов в комплекте нет Tizen-пакетов.</div>
-<p><a href="https://www.samsung.com/ru/support/tv-audio-video/how-to-install-an-app-on-samsung-tv/" target="_blank" rel="noopener">Официальная инструкция Samsung по установке приложений ↗</a> · <a href="https://vkvideo.ru/landings/tv_instructions/index.html" target="_blank" rel="noopener">Инструкция VK Видео для Samsung ↗</a></p>
-<div class="card" style="margin-top:13px"><h3>3. Ещё один кинотеатр: Lampa через Media Station X</h3>
-<p>Media Station X — не только способ открыть Zona. Это оболочка, через которую на Tizen можно запускать веб-приложения. Один из вариантов — Lampa. Она работает как веб-интерфейс; отдельный Android APK на Samsung не нужен.</p>
-<ol class="steps"><li>Установите Media Station X из Samsung Apps, если приложение доступно для вашей модели и региона.</li><li>Откройте MSX → Settings → Start Parameter → Setup.</li><li>Введите стартовый адрес <b>lampa.mx</b> и подтвердите ввод. Если адрес не открывается, доступность веб-сервиса нужно проверить позже; сторонние порталы могут меняться.</li><li>После загрузки интерфейса откройте настройки Lampa и выберите режим плеера Tizen, если такой пункт предлагается текущей версией.</li><li>Для торрентов потребуется отдельный TorrServer на другом устройстве в домашней сети; APK TorrServe из комплекта на Tizen не устанавливается.</li></ol>
-<div class="note warn">Lampa через MSX — веб-вариант, а не полноценная Android-версия. Совместимость воспроизведения зависит от модели, браузерного движка и формата видео. Торрент-функции без отдельного сервера работать не будут.</div>
-<p><a href="https://lampa.help/posts/install-lampa-samsung-tizen/" target="_blank" rel="noopener">Инструкция Lampa для Samsung ↗</a> · <a href="https://www.mediastationx.com/" target="_blank" rel="noopener">Официальный сайт Media Station X ↗</a></p></div>
-<div class="card" style="margin-top:13px"><h3>4. Ещё варианты через Media Station X</h3>
-<p>MSX — это не сам кинотеатр, а оболочка для запуска веб-приложений. Кроме Zona, попробуйте веб-версию <b>Lampa</b> с адресом <b>lampa.mx</b>. Ещё один сторонний вариант на базе Lampa — <b>sunic.stream</b>; он заявляет поддержку Samsung и запуск через Media Station X.</p>
-<ol class="steps"><li>Откройте Media Station X → Settings → Start Parameter → Setup.</li><li>Для Lampa укажите <b>lampa.mx</b>, для альтернативного интерфейса — <b>sunic.stream</b>.</li><li>Подтвердите адрес и дождитесь загрузки стартовой страницы.</li><li>Если интерфейс открылся, добавьте/настройте источники в самом веб-приложении.</li></ol>
-<div class="note warn">Эти адреса — сторонние веб-сервисы, а не файлы из комплекта. Их доступность и работа плеера зависят от браузера телевизора и могут меняться. Media Station X сам по себе фильмы не предоставляет.</div>
-<p><a href="https://www.mediastationx.com/" target="_blank" rel="noopener">Сайт Media Station X ↗</a> · <a href="https://lampa.help/posts/lampa-media-station-x/" target="_blank" rel="noopener">Инструкция Lampa через MSX ↗</a> · <a href="https://github.com/sunic007/lampa-samsung" target="_blank" rel="noopener">Проект Sunic Apps ↗</a></p></div>
-<div class="card" style="margin-top:13px"><h3>4. Другие фильмы и сериалы без APK</h3>
-<p>Откройте Samsung Apps / Smart Hub и проверьте наличие официальных приложений <b>Кинопоиск, Иви, Okko, Wink, KION, START, PREMIER, MEGOGO и Samsung TV Plus</b>. Это не приложения из APK-части комплекта, а альтернативные нативные сервисы: часть бесплатного каталога может быть доступна без подписки; Samsung TV Plus при наличии в регионе предлагает бесплатные каналы, а полный каталог кинотеатров обычно зависит от тарифа.</p>
-<p>Если конкретного сервиса нет в магазине вашего телевизора, не скачивайте APK с посторонних сайтов — используйте веб-версию только если браузер модели её поддерживает, либо внешнюю Android TV-приставку.</p></div>
-<div class="card" style="margin-top:13px"><h3>5. IPTV на Samsung — подключаем ваш Nur-TV плейлист</h3>
-<p>Для Samsung выбирайте плеер, который поддерживает M3U и доступен именно в вашем Samsung Apps. Проверьте в магазине <b>SmartOne IPTV, Smart IPTV, IBO Player, SET IPTV или M3U IPTV</b>. Состав магазина отличается по стране, модели и году выпуска; установка и активация некоторых плееров могут быть платными.</p>
-<ol class="steps"><li>Установите доступный IPTV-плеер из Samsung Apps.</li><li>Откройте его и найдите Device ID / MAC / код устройства — способ зависит от приложения.</li><li>На телефоне или компьютере откройте официальный сайт разработчика плеера и привяжите телевизор по показанному коду, если это требуется.</li><li>Добавьте M3U-ссылку Nur-TV, полученную после покупки, в поле Playlist URL / M3U URL.</li><li>Сохраните плейлист и обновите список на телевизоре.</li></ol>
-<div class="note">Плеер — это программа для чтения списка. Сам по себе он не содержит каналы и не заменяет приобретённый плейлист. Для полного порядка добавления M3U откройте <a href="#playlist">инструкцию Nur-TV по добавлению плейлиста</a>.</div>
-<p><a href="https://www.smartone-iptv.com/" target="_blank" rel="noopener">SmartOne IPTV ↗</a> · <a href="https://www.siptv.app/" target="_blank" rel="noopener">Smart IPTV ↗</a> · <a href="https://www.iboiptv.com/" target="_blank" rel="noopener">IBO Player ↗</a></p></div>
-<div class="note">YouTube, RuTube и VK Видео устанавливайте из Samsung Apps, если они доступны для вашей модели и региона. SmartTube.apk, YouTube.apk, ByeByeDPI.apk и другие Android-файлы из комплекта на Tizen не устанавливаются.</div>
+<div class="note">В комплекте уже есть материалы Zona: нажмите на изображение или запустите видео. Для Lampa и сторонних клиентов используйте ссылки на проекты ниже. Установка сторонних Tizen-приложений не является штатной установкой из магазина.</div>
+<div class="zona-shot"><div><p><b>Zona: пошаговая настройка через Media Station X.</b></p><div class="media-links"><button class="media-open" type="button" onclick="openMedia('image')">Увеличить инструкцию Zona</button></div><video class="inline-video" controls playsinline preload="metadata"><source src="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/default.mp4" type="video/mp4">Ваш браузер не поддерживает воспроизведение видео.</video></div><img src="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/Screenshot_20260716_132511.jpg" alt="Инструкция Zona через Media Station X" onclick="openMedia('image')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMedia('image')}"></div>
+<div class="media-links">
+<a href="https://www.mediastationx.com/" target="_blank" rel="noopener">Media Station X ↗</a>
+<a href="https://github.com/Kepler75/StremioK" target="_blank" rel="noopener">StremioK: проект и установка ↗</a>
+<a href="https://github.com/Apps2Samsung/Apps2Samsung" target="_blank" rel="noopener">Apps2Samsung: установка Tizen-приложений ↗</a>
+<a href="https://github.com/Apps2Samsung/tizen-community-packages" target="_blank" rel="noopener">Каталог приложений сообщества ↗</a>
+<a href="https://github.com/sunic007/lampa-samsung" target="_blank" rel="noopener">Sunic Apps ↗</a>
+</div>
+<h3>Бесплатные официальные сервисы</h3>
+<p>Проверьте Samsung TV Plus, RuTube, VK Видео и YouTube в Samsung Apps. Samsung TV Plus доступен не во всех странах и на всех моделях; каталог и бесплатные каналы определяются регионом. У онлайн-кинотеатров Кинопоиск, Иви, Okko, Wink, KION, START и PREMIER часть контента может быть бесплатной, но полный каталог обычно требует подписки — не будем выдавать их за полностью бесплатные.</p>
+<p><a href="https://www.samsung.com/ru/support/tv-audio-video/how-to-install-an-app-on-samsung-tv/" target="_blank" rel="noopener">Официальная инструкция Samsung по установке приложений ↗</a></p>
+</div>
+<div class="card" style="margin-top:13px" id="samsung-iptv">
+<h3>IPTV на Samsung — подключаем плейлист Nur-TV</h3>
+<p><b>Самый простой бесплатный вариант для проверки — AquaPlay IPTV.</b> Это бесплатный Tizen-плеер для собственных M3U/Xtream-списков с телегидом. Он устанавливается не из Samsung Apps, а через Apps2Samsung. Если не хотите ручную установку, проверьте доступные IPTV-плееры в Samsung Apps — часть из них бесплатна только на пробный период или требует активации.</p>
+<ol class="steps">
+<li>Сначала проверьте Samsung Apps: найдите IPTV-плеер с поддержкой M3U. Если бесплатного подходящего нет, можно использовать AquaPlay.</li>
+<li>Для AquaPlay установите Apps2Samsung на компьютер, откройте Developer Mode на телевизоре и подключите телевизор и компьютер к одной домашней сети. Точная пошаговая инструкция есть в документации Apps2Samsung.</li>
+<li>Через Apps2Samsung установите AquaPlay из официального проекта разработчика и откройте приложение на телевизоре.</li>
+<li>В AquaPlay выберите добавление плейлиста. Можно ввести данные с пульта или использовать QR-код и телефон.</li>
+<li>Вставьте M3U-ссылку Nur-TV, которую вы получили после покупки. Если приложение предлагает поле EPG, вставьте адрес телепрограммы из сообщения с данными плейлиста.</li>
+<li>Сохраните источник и дождитесь загрузки каналов. При необходимости выполните обновление списка в настройках плеера.</li>
+</ol>
+<div class="note warn"><b>Важно:</b> AquaPlay — бесплатный плеер, а не источник телеканалов. Он не заменяет плейлист. Ручная установка через Developer Mode сложнее обычной установки из магазина; выполняйте её только по официальной инструкции и на свой риск.</div>
+<p><b>Другой вариант:</b> StremioK тоже умеет читать M3U и EPG, но это более продвинутый клиент с дополнительной настройкой. Если приложение из Samsung Apps просит оплату после пробного периода, не оплачивайте его автоматически — сначала проверьте AquaPlay.</p>
+<div class="media-links"><a href="https://github.com/AquaPlayIPTV/aquaplay-samsung" target="_blank" rel="noopener">AquaPlay: скачать и инструкция ↗</a><a href="https://github.com/Apps2Samsung/Apps2Samsung" target="_blank" rel="noopener">Apps2Samsung: официальный проект ↗</a><a href="https://github.com/Kepler75/StremioK" target="_blank" rel="noopener">StremioK: IPTV M3U и EPG ↗</a></div>
+<h3>Как обновлять плейлист</h3><p>Если список не обновился сам, откройте настройки источника в IPTV-плеере и нажмите Refresh / Update playlist. Не создавайте новый источник при каждом обновлении: используйте прежнюю ссылку Nur-TV.</p>
 </div>
 </section>
 
 <section class="section" id="lg">
-<div class="device-label"><span class="num">4</span><div><div class="kicker">WEBOS</div><h2>LG Smart TV</h2></div></div>
-<div class="note warn"><b>Для владельцев LG тоже есть варианты:</b> webOS не устанавливает Android APK, однако кроме Zona можно открыть Lampa через Media Station X, установить IPTV-плееры из LG Content Store и использовать официальные онлайн-кинотеатры. Ниже показано, что именно искать и как подключить плейлист.</div>
-<div class="card"><h3>1. Установка Zona через Media Station X</h3>
-<p>Для LG используется специальная версия Zona внутри Media Station X. По инструкции Zona поддерживаются модели примерно с 2018 года на webOS 4.0 и новее; на более ранних телевизорах работа не гарантируется.</p>
-<ol class="steps"><li>Нажмите Home на пульте LG.</li><li>Откройте LG Content Store / Apps.</li><li>Найдите и установите <b>Media Station X</b>.</li><li>Запустите Media Station X.</li><li>Откройте Settings → Start Parameter → Setup → Continue.</li><li>Введите адрес <b>m.zona.ms</b>.</li><li>Подтвердите ввод галочкой и нажмите Yes / Continue, если появится подтверждение.</li><li>Дождитесь завершения установки и вернитесь назад к плитке Zona.</li></ol>
-<div class="zona-shot"><div><p>Это тот самый способ, который показан в изображении и видео, приложенных к вашему комплекту. Файл ZonaFree.apk для этого метода не используется.</p><div class="media-links"><button class="media-open" type="button" onclick="openMedia('image')">Увеличить изображение инструкции</button></div><video class="inline-video" controls playsinline preload="metadata"><source src="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/default.mp4" type="video/mp4">Ваш браузер не поддерживает воспроизведение видео.</video></div><img src="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/Screenshot_20260716_132511.jpg" alt="Инструкция Zona через Media Station X" onclick="openMedia('image')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMedia('image')}"></div>
-<p><a href="https://az1.zona.pub/faq/general-questions/zona-install-lg-webos" target="_blank" rel="noopener">Официальная инструкция Zona для LG webOS ↗</a></p>
-</div>
-<div class="card" style="margin-top:13px"><h3>2. Какие остальные приложения доступны на LG</h3>
-<ul><li><b>RuTube:</b> откройте LG Content Store, найдите RuTube и установите версию для webOS, если она доступна для вашей модели и региона.</li><li><b>VK Видео:</b> откройте LG Content Store → поиск → VK Видео → Установить.</li><li><b>YouTube:</b> установите официальное приложение из магазина LG, если оно доступно на вашей модели.</li><li><b>Zona:</b> используйте Media Station X и адрес m.zona.ms, как описано выше.</li></ul>
-<div class="note warn">Остальные кинотеатры из комплекта в виде APK, Lampa.apk, TorrServe, VimuMedia, все IPTV-плееры APK, SmartTube, ByeByeDPI, Aptoide TV, RuStore TV, Android-эмуляторы, игры и Android-инструменты на обычную webOS установить нельзя. В комплекте нет отдельных IPK-пакетов для этих программ.</div>
-<p><a href="https://www.lg.com/ru/support/product-help/CT20206007-20155331408377" target="_blank" rel="noopener">Официальная инструкция LG по установке приложений ↗</a> · <a href="https://vkvideo.ru/landings/tv_instructions/index.html" target="_blank" rel="noopener">Инструкция VK Видео для LG ↗</a></p>
-<div class="card" style="margin-top:13px"><h3>3. Lampa и дополнительные веб-кинотеатры</h3>
-<p>На webOS Media Station X тоже можно использовать не только для Zona. Lampa запускается как веб-приложение через стартовый параметр MSX. В некоторых регионах и поколениях телевизоров также встречаются другие веб-каталоги, но их адреса и доступность меняются — мы не будем обещать их работу без проверки на конкретном ТВ.</p>
-<ol class="steps"><li>Установите Media Station X из LG Content Store.</li><li>Откройте Settings → Start Parameter → Setup.</li><li>Введите <b>lampa.mx</b> и подтвердите.</li><li>После запуска проверьте настройки проигрывателя, выбрав webOS, если эта настройка доступна.</li><li>Для торрент-просмотра нужен отдельный TorrServer на компьютере, NAS или другом устройстве в той же сети. Сам TorrServe APK на webOS не ставится.</li></ol>
-<div class="note warn">Возможности веб-плеера ограничены браузерным движком телевизора. Некоторые форматы, тяжёлые файлы и торренты могут работать хуже, чем на Android TV.</div>
-<p><a href="https://lampa.help/posts/install-lampa-lg-webos/" target="_blank" rel="noopener">Инструкция Lampa для LG ↗</a> · <a href="https://www.mediastationx.com/" target="_blank" rel="noopener">Официальный сайт Media Station X ↗</a></p></div>
-<div class="card" style="margin-top:13px"><h3>4. Дополнительные веб-варианты через Media Station X</h3>
-<p>На LG можно попробовать те же веб-приложения, что и на Samsung: <b>lampa.mx</b> или альтернативный интерфейс <b>sunic.stream</b>. Они запускаются через Media Station X и не требуют установки Android APK.</p>
-<ol class="steps"><li>Откройте Media Station X → Settings → Start Parameter → Setup.</li><li>Введите <b>lampa.mx</b> или <b>sunic.stream</b>.</li><li>Подтвердите запуск и дождитесь загрузки интерфейса.</li><li>В настройках веб-приложения проверьте доступные источники и режим воспроизведения для webOS.</li></ol>
-<div class="note warn">Это сторонние веб-сервисы, не приложения из комплекта. На старых версиях webOS отдельные плееры и форматы могут не поддерживаться. MSX — оболочка, а не каталог фильмов.</div>
-<p><a href="https://www.mediastationx.com/" target="_blank" rel="noopener">Сайт Media Station X ↗</a> · <a href="https://lampa.help/posts/lampa-media-station-x/" target="_blank" rel="noopener">Инструкция Lampa через MSX ↗</a> · <a href="https://github.com/sunic007/lampa-samsung" target="_blank" rel="noopener">Проект Sunic Apps ↗</a></p></div>
-<div class="card" style="margin-top:13px"><h3>4. Другие фильмы и сериалы на LG</h3>
-<p>Откройте LG Content Store / Apps и проверьте наличие <b>Кинопоиск, Иви, Okko, Wink, KION, START, PREMIER, MEGOGO</b> и других официальных сервисов. Это альтернативы для webOS, не APK из комплекта. Наличие приложений зависит от модели и страны; бесплатные разделы могут быть доступны без тарифа, а полный каталог — по подписке.</p>
-<p>Если приложение отсутствует в магазине, не устанавливайте Android APK: используйте поддерживаемую веб-версию или внешнюю Android TV-приставку.</p></div>
-<div class="card" style="margin-top:13px"><h3>5. IPTV на LG — подключаем Nur-TV</h3>
-<p>Для webOS есть отдельные IPTV-плееры. Сначала проверьте в LG Content Store <b>SS IPTV, Smart IPTV, IBO Player, IPTV Smarters, SET IPTV или M3U IPTV</b>. Наличие и условия активации зависят от региона и модели; некоторые плееры после пробного периода требуют разовую оплату.</p>
-<ol class="steps"><li>Установите плеер из LG Content Store.</li><li>Откройте его и найдите код устройства, MAC или раздел External Playlist.</li><li>Если приложение использует сайт активации, откройте официальный сайт разработчика на телефоне или ПК и привяжите телевизор.</li><li>Вставьте M3U-ссылку Nur-TV, полученную после покупки, в поле URL плейлиста.</li><li>Сохраните изменения и обновите список на телевизоре.</li></ol>
-<div class="note">В SS IPTV обычно используется меню Settings → Content → External playlists → Add. В Smart IPTV / IBO Player список часто добавляется через веб-портал разработчика. Пошаговая общая схема — <a href="#playlist">в инструкции по плейлисту Nur-TV</a>.</div>
-<p><a href="https://ss-iptv.com/ru/" target="_blank" rel="noopener">SS IPTV ↗</a> · <a href="https://www.siptv.app/" target="_blank" rel="noopener">Smart IPTV ↗</a> · <a href="https://www.iboiptv.com/" target="_blank" rel="noopener">IBO Player ↗</a> · <a href="https://ottplayer.tv/soft/lg" target="_blank" rel="noopener">OttPlayer для LG ↗</a></p></div>
-<div class="note">YouTube, RuTube и VK Видео устанавливайте из LG Content Store, если приложения доступны для вашей модели. SmartTube.apk, YouTube.apk, ByeByeDPI.apk и другие Android-файлы из комплекта на webOS не устанавливаются.</div>
-</div>
-</section>
-
-
-<section class="section" id="playlist">
-<h2>Настройка IPTV на любом телевизоре</h2>
-<p class="section-intro">Этот раздел перенесён сюда из отдельной IPTV-инструкции. Теперь владельцу полного комплекта не нужно переходить на другой сайт: здесь собраны установка плеера, добавление M3U и решение частых проблем.</p>
+<div class="device-label"><span class="num">4</span><div><div class="kicker">LG · WEBOS</div><h2>LG Smart TV — кино, бесплатные приложения и IPTV</h2></div></div>
+<p class="section-intro">На LG тоже есть варианты помимо Zona: веб-кинотеатры, бесплатные клиенты сообщества, приложения из LG Content Store и бесплатный IPTV-плеер. Часть решений ставится штатно, часть требует режима разработчика — это разные по сложности способы.</p>
 <div class="card">
-<h3>Как добавить обновляемый плейлист Nur-TV</h3>
-<p>Используйте M3U-ссылку, которую вы получили после покупки плейлиста. Вставьте её в поле «M3U URL» или «Плейлист по ссылке» в выбранном приложении.</p>
+<h3>Кино и сериалы на LG</h3>
+<div class="app-list">
+<div class="app"><b>Zona через Media Station X</b><span>Способ из комплекта. Установите MSX из LG Content Store, откройте Settings → Start Parameter → Setup → Continue и введите m.zona.ms. Ориентир — webOS 4.0+; зависит от модели.</span></div>
+<div class="app"><b>Lampa через Media Station X</b><span>В MSX укажите lampa.mx. Это веб-интерфейс, а не Android APK. Для торрент-источников потребуется отдельный совместимый сервер; MSX сам фильмы не предоставляет.</span></div>
+<div class="app"><b>StremCompat</b><span>Бесплатный проект с открытым кодом — Stremio-клиент для webOS 3 и 4; есть сообщения о работе на более новых версиях. Установка через Homebrew Channel или Developer Mode. Проект неофициальный, возможны ошибки.</span></div>
+<div class="app"><b>TiviBro</b><span>Бесплатный open-source IPTV-клиент для webOS: M3U, Xtream, Stalker и телегид. Пока alpha-версия. Требует Homebrew на модифицированных ТВ или установки через Developer Mode.</span></div>
+<div class="app"><b>Atodo, RuTube, VK Видео, YouTube</b><span>Проверьте LG Content Store / Apps. Atodo упоминается владельцами webOS на форумах как бесплатный вариант; доступность зависит от региона и модели. У RuTube, VK Видео и YouTube — свои каталоги и условия.</span></div>
+<div class="app"><b>LG Channels</b><span>Бесплатные телеканалы и подборки от LG там, где сервис поддерживается. Доступность зависит от страны, модели и региона обслуживания.</span></div>
+</div>
+<div class="note">В комплекте есть инструкция Zona через MSX — изображение и видео ниже. Для StremCompat и TiviBro понадобится отдельная установка; это не приложения из каталога Nur-TV и не гарантированный штатный способ.</div>
+<div class="zona-shot"><div><p><b>Zona: пошаговая настройка через Media Station X.</b></p><div class="media-links"><button class="media-open" type="button" onclick="openMedia('image')">Увеличить инструкцию Zona</button></div><video class="inline-video" controls playsinline preload="metadata"><source src="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/default.mp4" type="video/mp4">Ваш браузер не поддерживает воспроизведение видео.</video></div><img src="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/Screenshot_20260716_132511.jpg" alt="Инструкция Zona через Media Station X" onclick="openMedia('image')" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMedia('image')}"></div>
+<div class="media-links"><a href="https://github.com/Alexesmm/stremcompat-lg-webos" target="_blank" rel="noopener">StremCompat: проект и установка ↗</a><a href="https://github.com/ohmybahgosh/TiviBro" target="_blank" rel="noopener">TiviBro: проект и установка ↗</a><a href="https://www.mediastationx.com/" target="_blank" rel="noopener">Media Station X ↗</a><a href="https://www.lg.com/ru/support/product-help/CT20206007-20155331408377" target="_blank" rel="noopener">Справка LG по приложениям ↗</a></div>
+<h3>Бесплатные официальные сервисы</h3>
+<p>Проверьте LG Channels, RuTube, VK Видео и YouTube в LG Content Store. LG Channels — бесплатный сервис, но он доступен не во всех странах и моделях. У Кинопоиск, Иви, Okko, Wink, KION, START и PREMIER могут быть бесплатные разделы, однако полный каталог обычно платный.</p>
+</div>
+<div class="card" style="margin-top:13px" id="lg-iptv">
+<h3>IPTV на LG — подключаем плейлист Nur-TV</h3>
+<p><b>Начните с SS IPTV:</b> это бесплатный IPTV-плеер, который поддерживает M3U и устанавливается из LG Content Store, если доступен для вашей модели и страны. Если хочется более современный интерфейс и расширенный телегид, можно рассмотреть TiviBro — бесплатный проект в alpha, но он требует Developer Mode / Homebrew и не так прост в установке.</p>
 <ol class="steps">
-<li>Откройте установленный IPTV-плеер.</li><li>Найдите «Добавить плейлист», «Add playlist», значок «+» или раздел «Источники».</li><li>Выберите «M3U URL», «По ссылке» или «Remote playlist».</li><li>Введите название, например <b>Nur-TV</b>.</li><li>Вставьте полученную при покупке M3U-ссылку полностью, без пробелов.</li><li>Сохраните и дождитесь загрузки. При большом списке первая загрузка может занять несколько минут.</li>
+<li>Нажмите Home и откройте LG Content Store / Apps.</li>
+<li>Найдите SS IPTV и установите его. Если его нет, проверьте доступность для вашей модели и региона; не скачивайте случайные IPK-файлы.</li>
+<li>Откройте SS IPTV → Settings → Content → External playlists → Add.</li>
+<li>Введите имя источника, например Nur-TV, и вставьте M3U-ссылку, полученную после покупки.</li>
+<li>Если есть отдельное поле EPG / TV guide, добавьте адрес телепрограммы из сообщения с данными плейлиста. Сохраните изменения.</li>
+<li>Вернитесь на главный экран приложения и обновите список. Если каналы не появились, перезапустите SS IPTV и проверьте ссылку.</li>
 </ol>
-<h3>Кратко по приложениям</h3>
-<ul>
-<li><b>Televizo:</b> «+» → «Новый M3U плейлист» → название → ссылка → сохранить.</li>
-<li><b>OTT Navigator:</b> добавьте источник/плейлист → M3U → URL → вставьте ссылку и сохраните.</li>
-<li><b>SS IPTV:</b> Settings → Content → External playlists → Add → имя и URL → Save.</li>
-<li><b>SmartOne:</b> откройте приложение, запишите Device ID/MAC и добавьте M3U через портал разработчика, если этого требует версия.</li>
-<li><b>Smart IPTV / IBO Player / SET IPTV:</b> следуйте инструкции конкретного приложения; обычно телевизор показывает MAC или Device ID, а плейлист добавляется через официальный сайт разработчика.</li>
-<li><b>OttPlayer:</b> добавьте M3U в личном кабинете OttPlayer, привяжите телевизор и обновите список.</li>
-</ul>
-<div class="note">IPTV-плеер — только программа для чтения списка. Он сам по себе не содержит каналы. Доступ к каналам определяется вашей M3U-ссылкой.</div>
+<div class="note">В SS IPTV внешний плейлист обычно добавляется непосредственно в приложении. Если в вашей версии используется код подключения и сайт разработчика, откройте показанный на экране сайт с телефона и загрузите туда ссылку.</div>
+<div class="note warn"><b>Альтернатива:</b> TiviBro — бесплатный открытый IPTV-плеер для webOS с M3U и телепрограммой, но сейчас это alpha-проект и требует ручной установки через Developer Mode или Homebrew. Не ставьте его, если не готовы к более сложной настройке. SS IPTV — более простой первый выбор.</div>
+<div class="media-links"><a href="https://ss-iptv.com/ru/" target="_blank" rel="noopener">SS IPTV: официальный сайт и инструкции ↗</a><a href="https://github.com/ohmybahgosh/TiviBro" target="_blank" rel="noopener">TiviBro: бесплатный проект ↗</a><a href="https://www.lg.com/ru/support/product-help/CT20206007-20155331408377" target="_blank" rel="noopener">Поддержка LG ↗</a></div>
+<h3>Как обновлять плейлист</h3><p>Если каналы не обновились автоматически, откройте настройки внешнего плейлиста и выполните обновление/перезагрузку списка. Ссылку Nur-TV повторно добавлять не нужно, если она не менялась.</p>
 </div>
-<div class="grid" style="margin-top:13px">
-<div class="card"><h3>Яндекс ТВ / YaOS</h3><p>Сначала проверьте магазин YaOS. Если нужного плеера нет, используйте совместимую Android TV APK-сборку. После установки добавьте M3U URL через меню приложения. Для Televizo: «+» → «Новый M3U плейлист».</p></div>
-<div class="card"><h3>SberBox / Салют ТВ</h3><p>Устанавливайте только APK, который принимает кабинет Сбера и который совместим с вашей моделью. После установки откройте IPTV-плеер и добавьте M3U URL. Если Сбер отклоняет APK, используйте доступное приложение из магазина.</p></div>
-<div class="card"><h3>Samsung Tizen</h3><p>Установите IPTV-плеер из Samsung Apps: проверьте SmartOne IPTV, Smart IPTV, IBO Player, SET IPTV или M3U IPTV. Добавьте список через экранный код/MAC и официальный портал плеера. Набор приложений зависит от модели и региона.</p></div>
-<div class="card"><h3>LG webOS</h3><p>Проверьте LG Content Store: SS IPTV, SmartOne IPTV, Smart IPTV, IBO Player, SET IPTV или OttPlayer. В SS IPTV: Settings → Content → External playlists → Add. В других приложениях способ может быть через сайт активации.</p></div>
-</div>
-<div class="card" style="margin-top:13px">
-<h3>Если плейлист не загружается</h3>
-<ul><li>Проверьте, что ссылка вставлена полностью и без пробелов.</li><li>Убедитесь, что выбран именно M3U URL, а не импорт локального файла.</li><li>Проверьте подключение телевизора к интернету, дату и время.</li><li>Перезапустите плеер и выполните обновление списка.</li><li>Если список большой, дождитесь завершения первой загрузки.</li><li>Если приложение не поддерживает M3U или не устанавливается на старую систему, попробуйте другой плеер из магазина.</li></ul>
-<div class="note warn">На очень старых телевизорах ограниченная память, устаревший браузер или неподдерживаемые форматы могут мешать работе. В таком случае внешняя Android TV-приставка часто проще, чем попытки установить несовместимое приложение.</div>
-</div>
-<div class="media-links"><button class="media-open" type="button" onclick="openVideo('https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/IPTV.mp4')">Смотреть видеоинструкцию IPTV из комплекта</button></div>
 </section>
+
+
+
 
 <section class="section" id="apps">
 <h2>Что именно входит в комплект и как использовать</h2>
@@ -247,7 +226,7 @@ footer{padding:24px 0;border-top:1px solid #263850;color:#9aacc0;font-size:12px}
 <p><b>Приложения каналов:</b> DRM-Play, FreeTV, LinkTV, ЛайтHD, ЭфирТВ.</p>
 <p>Это Android APK из комплекта. На Яндекс ТВ устанавливайте через YaOS Store/файловый менеджер, на SberBox — через кабинет Сбера при совместимости. На Samsung Tizen и LG webOS эти APK не устанавливаются.</p>
 <p>После установки плеера добавьте M3U-источник, который вам предоставлен при покупке соответствующего плейлиста. Само наличие плеера не означает, что он уже содержит каналы.</p>
-<div class="media-links"><button class="media-open" type="button" onclick="openVideo('https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/IPTV.mp4')">Видеоинструкция IPTV из комплекта</button><a href="#playlist">Подробная инструкция по IPTV на Smart TV ↗</a></div>
+<div class="media-links"><button class="media-open" type="button" onclick="openVideo('https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/IPTV.mp4')">Видеоинструкция IPTV из комплекта</button>подробная настройка приведена в разделе вашего телевизора</div>
 </div>
 
 <div class="card"><h3>YouTube и видеосервисы</h3>
@@ -278,7 +257,7 @@ footer{padding:24px 0;border-top:1px solid #263850;color:#9aacc0;font-size:12px}
 <section class="section">
 <div class="card"><div class="eyebrow">ВАЖНО ПЕРЕД УСТАНОВКОЙ</div><h2>Если приложения нет в этом списке совместимых способов</h2>
 <ul><li>Не пытайтесь ставить APK на Samsung Tizen или LG webOS — эти системы используют другие форматы приложений.</li><li>Не считайте, что любое Android-приложение автоматически подходит Яндекс ТВ или SberBox. Проверяйте версию ОС, архитектуру и управление пультом.</li><li>Для SberBox соблюдайте ограничения официального кабинета Сбера.</li><li>Если приложение из комплекта не запускается, откройте относящиеся к нему видео и текстовые материалы в каталоге Nur-TV Premium.</li><li>Не устанавливайте случайные сборки с неизвестных сайтов и не отключайте защиту телевизора.</li></ul>
-<div class="actions"><a class="btn" href="#playlist">Настройка IPTV и добавление плейлиста</a></div>
+<div class="actions"></div>
 </div>
 </section>
 <dialog class="media-viewer" id="mediaViewer"><button class="viewer-close" type="button" onclick="closeMedia()">Закрыть ✕</button><img id="mediaViewerImage" src="https://github.com/Nur-TV/1/releases/download/zonafree-materials-v1/Screenshot_20260716_132511.jpg" alt="Увеличенная инструкция Zona" hidden><video id="mediaViewerVideo" controls playsinline preload="metadata" hidden></video></dialog>
