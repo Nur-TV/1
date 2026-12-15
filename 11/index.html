@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Пошаговая инструкция по настройке IPTV на Яндекс ТВ, SberBox, Samsung и LG — для новых и старых моделей.">
+<title>IPTV на Яндекс ТВ, SberBox, Samsung и LG — Nur-TV</title>
+<link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
+<style>
+:root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;background:#07111f;color:#f4f7fc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#17345a 0,#07111f 55%);line-height:1.55}
+a{color:#8fc5ff;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+header{padding:18px 0;border-bottom:1px solid #263850;background:#081525}
+.head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:900;letter-spacing:1px;color:#fff}.logo span{color:#45d483}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a,.pill{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #314761;border-radius:999px;color:#e8f1ff;font-size:13px;font-weight:700}
+main{padding:28px 0 56px}
+.hero{padding:30px;border:1px solid #2b4562;border-radius:22px;background:linear-gradient(135deg,#102640,#0c1929 65%,#102b31);box-shadow:0 18px 55px #0005}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#6ce3a0;font-weight:800}
+h1{font-size:clamp(29px,5vw,48px);line-height:1.08;margin:12px 0}
+.lead{max-width:800px;color:#c1d0e2;font-size:17px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 17px;border-radius:12px;background:#1e75bd;color:white;font-weight:800;border:1px solid #418ed0}
+.btn.green{background:#087e4d;border-color:#1bb875}
+.btn.gold{background:#9c5c13;border-color:#d58b32}
+.section{margin-top:30px}
+.section h2{font-size:27px;margin:0 0 10px}
+.section-intro{color:#aebfd2;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{padding:22px;border:1px solid #2b4058;border-radius:17px;background:#0d1b2b;min-width:0}
+.card h3{font-size:21px;margin:0 0 8px;color:#fff}
+.card p,.card li{color:#c1cddd}
+.card ul,.card ol{padding-left:22px}
+.card li{margin:7px 0}
+.note{padding:13px 15px;border-left:3px solid #3cbd82;background:#102b2a;border-radius:0 10px 10px 0;color:#d4eee2;margin:14px 0}
+.warn{border-left-color:#e4a449;background:#302415;color:#f4dfc2}
+.small{font-size:13px;color:#9eb0c4}
+.model{display:inline-block;margin:4px 5px 4px 0;padding:4px 8px;border-radius:6px;background:#1a3048;color:#b9d8fa;font-size:12px;font-weight:700}
+.url{display:block;overflow-wrap:anywhere;padding:12px 14px;border:1px dashed #52708d;border-radius:10px;background:#071522;color:#a8d7ff;font-family:monospace;font-size:14px;margin:12px 0}
+.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.offer{padding:22px;border-radius:17px;border:1px solid #3a526e;background:linear-gradient(145deg,#132942,#0b1928)}
+.offer h3{margin:0 0 8px;font-size:20px}
+.price{font-size:27px;font-weight:900;color:#fff;margin:8px 0}
+.price del{font-size:16px;color:#9daabd;font-weight:500;margin-left:8px}
+.offer p{color:#c2d0df}
+footer{padding:24px 0;border-top:1px solid #24384f;color:#8296ad;font-size:13px}
+@media(max-width:760px){.grid,.offer-grid{grid-template-columns:1fr}.hero{padding:22px}.lead{font-size:15px}nav{width:100%}nav a{font-size:12px;padding:8px 10px}}
+</style>
+</head>
+<body data-tv-mode="premium">
+<header><div class="wrap head"><a class="logo" href="../6/">NUR<span>-TV</span></a><nav aria-label="Разделы"><a href="#yandex">Яндекс ТВ</a><a href="#sber">SberBox</a><a href="#samsung">Samsung</a><a href="#lg">LG</a><a href="#playlist">Добавить плейлист</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">ПОНЯТНАЯ НАСТРОЙКА ДЛЯ РАЗНЫХ ПОКОЛЕНИЙ ТВ</div>
+<h1>Как подключить IPTV на телевизоре или приставке</h1>
+<p class="lead">Инструкции для новых, промежуточных и старых моделей Яндекс ТВ, SberBox, Samsung Smart TV и LG Smart TV. Сначала определите операционную систему — именно от неё зависит способ установки плеера.</p>
+<div class="actions"><a class="btn green" href="#playlist">Перейти к добавлению Nur-TV</a><a class="btn" href="#devices">Выбрать своё устройство</a></div>
+<div class="note warn"><strong>Важно:</strong> Samsung Tizen, LG webOS/NetCast, YaOS и Салют ТВ — разные системы. APK для Android нельзя просто установить на Samsung или LG. Не скачивайте случайные файлы с непроверенных сайтов.</div>
+</section>
+
+<section id="devices" class="section">
+<h2>Выберите устройство</h2>
+<p class="section-intro">Нажмите на нужный раздел или прокрутите страницу ниже. В старых телевизорах ориентируйтесь не только на год выпуска, но и на название системы.</p>
+<div class="grid">
+<a class="card" href="#yandex"><h3>Яндекс ТВ / YaOS</h3><p>Партнёрские телевизоры и ТВ Станция. Магазин приложений и установка совместимого APK через USB.</p></a>
+<a class="card" href="#sber"><h3>SberBox / Салют ТВ</h3><p>SberBox, SberBox Top, SberBox Time и телевизоры на Салют ТВ. Установка APK через личный кабинет Сбера.</p></a>
+<a class="card" href="#samsung"><h3>Samsung Smart TV</h3><p>Старые Orsay, переходные модели 2015 года, Tizen и современные телевизоры.</p></a>
+<a class="card" href="#lg"><h3>LG Smart TV</h3><p>Старые NetCast и телевизоры на webOS разных поколений.</p></a>
+</div>
+</section>
+
+<section id="yandex" class="section">
+<h2>1. Яндекс ТВ и YaOS</h2>
+<div class="card">
+<h3>Какие модели и системы</h3>
+<p>Инструкция подходит для партнёрских телевизоров на YaOS и ТВ Станции. Пункты меню могут немного отличаться в зависимости от производителя телевизора и версии прошивки.</p>
+<p><span class="model">YaOS</span><span class="model">Яндекс ТВ</span><span class="model">ТВ Станция</span></p>
+<h3>Способ 1 — через магазин приложений</h3>
+<ol><li>Нажмите на пульте кнопку «Домой».</li><li>Откройте раздел «Приложения» или магазин приложений.</li><li>Найдите IPTV-плеер, если он доступен в магазине для вашей модели.</li><li>Установите и откройте приложение.</li></ol>
+<h3>Способ 2 — APK с USB-флешки</h3>
+<ol><li>На компьютере скачайте APK-версию приложения, предназначенную для Android TV.</li><li>Скопируйте APK на USB-флешку.</li><li>Подключите флешку к телевизору.</li><li>На главном экране откройте «Приложения» → «Файловый менеджер».</li><li>Выберите APK и подтвердите установку, если система разрешит её.</li><li>Откройте установленный IPTV-плеер.</li></ol>
+<div class="note warn">Не каждый APK разрешено устанавливать: YaOS может блокировать файлы, запрашивающие опасные системные разрешения. Если установка запрещена, не пытайтесь обходить защиту случайными прошивками — используйте приложения из магазина или внешнюю Android-приставку.</div>
+<p><strong>Плеер:</strong> сначала проверьте наличие Televizo или другого IPTV-плеера в магазине. При установке APK используйте только Android TV-сборку и проверяйте совместимость с конкретной моделью.</p>
+<p><a href="https://alice.yandex.ru/support/ru/tv/apps/tv" target="_blank" rel="noopener">Официальная инструкция Яндекса по установке приложений на YaOS ↗</a></p>
+</div>
+</section>
+
+<section id="sber" class="section">
+<h2>2. SberBox и Салют ТВ</h2>
+<div class="card">
+<h3>Какие устройства</h3>
+<p><span class="model">SberBox</span><span class="model">SberBox Top</span><span class="model">SberBox Time</span><span class="model">Салют ТВ</span></p>
+<p>Для этих устройств Сбер предусмотрел установку сторонних Android TV-приложений через личный кабинет. Это основной рекомендуемый способ — не нужно искать неизвестные установщики.</p>
+<h3>Установка IPTV-плеера через кабинет Сбера</h3>
+<ol><li>Скачайте на телефон или компьютер APK-файл IPTV-плеера, предназначенный для телевизоров и приставок.</li><li>Откройте <a href="https://apps.sber.ru/my/" target="_blank" rel="noopener">apps.sber.ru/my</a>.</li><li>Войдите под тем же Сбер ID, который используется на SberBox.</li><li>Загрузите APK в личный кабинет и нажмите «Сохранить».</li><li>На SberBox откройте «Приложения» → «Установленные».</li><li>Найдите загруженное приложение и нажмите на карточку, чтобы установить его на приставку.</li><li>После установки откройте IPTV-плеер.</li></ol>
+<div class="note warn"><strong>Совместимость SberBox:</strong> APK должен быть адаптирован для Smart TV/Android TV и иметь архитектуру ARMv7 (armeabi-v7a). Размер одного APK — не более 300 МБ; общий объём загруженных APK в кабинете — до 2 ГБ. Не все мобильные APK подходят.</div>
+<h3>Ваши материалы из полного комплекта</h3>
+<p>У нас уже есть отдельное видео и короткая текстовая памятка по установке приложений на Сбербокс. Откройте их, если хотите пройти процесс по нашей записи:</p>
+<div class="actions"><a class="btn green" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_002__.%2B__1.__.MP4" target="_blank" rel="noopener">Смотреть видео «Сбербокс»</a><a class="btn" href="https://github.com/Nur-TV/1/releases/download/nurtv-premium-files-v1/PART_002__.%2B__1.__.txt" target="_blank" rel="noopener">Открыть текстовую памятку</a></div>
+<p>После установки плеера переходите к разделу <a href="#playlist">«Как добавить плейлист Nur-TV»</a>.</p>
+<p><a href="https://sberdevices.ru/help/sberbox/sberbox-apps/sberbox-apps-use/" target="_blank" rel="noopener">Официальная справка Сбера о приложениях на SberBox ↗</a> · <a href="https://apps.sber.ru/my/" target="_blank" rel="noopener">Кабинет загрузки APK ↗</a></p>
+</div>
+</section>
+
+<section id="samsung" class="section">
+<h2>3. Samsung Smart TV</h2>
+<div class="card">
+<h3>Сначала определите систему телевизора</h3>
+<p><span class="model">Orsay — старые модели</span><span class="model">Tizen — новые поколения</span></p>
+<p>Samsung не устанавливает Android APK. Плеер нужно искать в Samsung Apps / Apps или использовать официально предусмотренный для конкретной старой модели USB-способ.</p>
+<h3>Старые модели — Orsay (примерно 2012–2015)</h3>
+<ol><li>Откройте Smart Hub и проверьте, доступны ли IPTV-приложения в магазине вашей модели и региона.</li><li>Для старых Orsay можно рассмотреть SmartOne IPTV или SS IPTV, если конкретная модель поддерживается разработчиком.</li><li>Для USB-установки скачивайте архив только с официального сайта выбранного плеера. Распакуйте его так, как требует инструкция разработчика, обычно в корень FAT32-флешки.</li><li>Подключите флешку к телевизору и откройте приложение согласно инструкции именно для Orsay.</li></ol>
+<h3>Переходные модели 2015 года и Tizen (2015–2019)</h3>
+<ol><li>Откройте Apps / Samsung Apps и найдите SmartOne IPTV, M3U IPTV или другой доступный M3U-плеер.</li><li>Если приложения нет в магазине, проверьте модель и систему. Для некоторых моделей 2015–2019 разработчики публикуют отдельные USB-пакеты, но они подходят не всем телевизорам.</li><li>Не используйте Android APK — Tizen их не поддерживает.</li></ol>
+<h3>Современные модели (2020 года и новее)</h3>
+<ol><li>Откройте Apps на телевизоре.</li><li>В поиске проверьте SmartOne IPTV, M3U IPTV, iXPlay или другие приложения с поддержкой M3U.</li><li>Установите приложение из официального магазина Samsung, если оно доступно в вашем регионе.</li><li>Откройте приложение и добавьте M3U по ссылке или через USB, если это поддерживается конкретным плеером.</li></ol>
+<div class="note warn">SS IPTV не является универсальным приложением Samsung из Smart Hub. Его разработчик описывает отдельные USB-версии для определённых старых моделей; для новых телевизоров не следует обещать установку SS IPTV.</div>
+<p><strong>Рекомендуемые варианты:</strong> SmartOne IPTV — проверяйте наличие в магазине и условия лицензии; M3U IPTV — если доступно в вашем Samsung Apps; iXPlay — если приложение присутствует в региональном магазине. Для Orsay проверьте список совместимых моделей на сайте разработчика.</p>
+<div class="actions"><a class="btn" href="https://www.smartone-iptv.com/" target="_blank" rel="noopener">SmartOne IPTV — официальный сайт</a><a class="btn" href="https://ss-iptv.com/ru/users/documents/installing" target="_blank" rel="noopener">SS IPTV — поддерживаемые модели и USB</a><a class="btn" href="https://www.samsung.com/us/tvs/smart-tv/samsung-tv-apps-detail/?appId=3202203026777" target="_blank" rel="noopener">M3U IPTV в каталоге Samsung ↗</a></div>
+</div>
+</section>
+
+<section id="lg" class="section">
+<h2>4. LG Smart TV</h2>
+<div class="card">
+<h3>Определите поколение</h3>
+<p><span class="model">NetCast — старые модели</span><span class="model">webOS — примерно с 2014 года</span></p>
+<p>LG webOS и NetCast не устанавливают Android APK. Используйте магазин приложений LG или отдельный способ установки, опубликованный разработчиком для вашей системы.</p>
+<h3>Новые модели webOS</h3>
+<ol><li>Нажмите Home на пульте.</li><li>Откройте LG Content Store или раздел Apps.</li><li>Найдите SS IPTV, SmartOne IPTV или M3U IPTV — наличие зависит от года выпуска, модели и страны магазина.</li><li>Установите плеер, откройте его и выберите добавление плейлиста по URL.</li></ol>
+<h3>Старые модели webOS и NetCast</h3>
+<ol><li>Сначала проверьте, есть ли SS IPTV или другой плеер в магазине вашего телевизора.</li><li>Если приложения нет, посмотрите официальную инструкцию OttPlayer: у него есть отдельные способы для webOS и NetCast через USB.</li><li>Скачивайте архив именно для своей системы, распакуйте на USB и следуйте шагам разработчика. Для NetCast и webOS используются разные пакеты.</li><li>После первого запуска войдите в аккаунт плеера, если он требуется, и привяжите телевизор.</li></ol>
+<p><strong>Рекомендуемые варианты:</strong> SS IPTV — если доступно в LG Content Store; SmartOne IPTV или M3U IPTV — если присутствуют в магазине; OttPlayer — как отдельный вариант для некоторых старых webOS/NetCast-моделей.</p>
+<div class="actions"><a class="btn" href="https://ss-iptv.com/ru/" target="_blank" rel="noopener">SS IPTV — официальный сайт</a><a class="btn" href="https://ottplayer.tv/soft/lg" target="_blank" rel="noopener">OttPlayer — установка на LG</a><a class="btn" href="https://www.smartone-iptv.com/" target="_blank" rel="noopener">SmartOne IPTV ↗</a><a class="btn" href="https://ru.lgappstv.com/main/tvapp/detail?appId=1167871&cateYn=N&moreYn=N&orderType=0" target="_blank" rel="noopener">M3U IPTV в LG Apps ↗</a></div>
+</div>
+</section>
+
+<section id="playlist" class="section">
+<h2>5. Как добавить обновляемый плейлист Nur-TV</h2>
+<div class="card">
+<p>Для телевизоров и приставок используйте ссылку на основной плейлист. Это адрес корневого файла, который обновляется автоматически, а не отдельная статическая копия из инструкции.</p>
+<div class="url">https://nur-tv.github.io/1/live.m3u</div>
+<p><strong>Добавление по ссылке — общий порядок:</strong></p>
+<ol><li>Откройте установленный IPTV-плеер.</li><li>Найдите «Добавить плейлист», «Add playlist», значок «+» или раздел «Источники».</li><li>Выберите «M3U URL», «По ссылке» или «Remote playlist».</li><li>Введите название, например <strong>Nur-TV</strong>.</li><li>Вставьте адрес <strong>https://nur-tv.github.io/1/live.m3u</strong> без пробелов.</li><li>Сохраните и дождитесь загрузки списка. При большом количестве каналов первая загрузка может занять несколько минут.</li></ol>
+<h3>Кратко по приложениям</h3>
+<ul><li><strong>Televizo:</strong> нажмите «+» → «Новый M3U плейлист» → введите название → вставьте ссылку → сохраните.</li><li><strong>TiviMate:</strong> «Добавить плейлист» → «M3U playlist» → «Enter URL» → вставьте ссылку → «Далее».</li><li><strong>SS IPTV:</strong> Настройки → Контент → Внешние плейлисты → Добавить → имя и URL → Сохранить.</li><li><strong>SmartOne:</strong> откройте приложение, запишите отображаемый идентификатор/MAC и добавьте M3U через портал SmartOne, если этого требует версия приложения.</li><li><strong>OttPlayer:</strong> добавьте M3U в личном кабинете OttPlayer, привяжите телевизор и обновите список.</li></ul>
+<div class="note">Основной файл <strong>live.m3u</strong> обновляется автоматической проверкой каждые 12 часов. После обновления списка на сервере некоторые приложения могут потребовать ручное обновление плейлиста или перезапуск.</div>
+<p><a class="btn green" href="https://nur-tv.github.io/1/live.m3u" target="_blank" rel="noopener">Открыть M3U-файл Nur-TV</a></p>
+</div>
+</section>
+
+<section id="help" class="section">
+<h2>Если плейлист не загружается</h2>
+<div class="grid">
+<div class="card"><h3>Проверьте ссылку</h3><ul><li>Адрес введён полностью, без пробелов.</li><li>Выбрано добавление по URL, а не импорт файла.</li><li>В приложении поддерживается формат M3U.</li></ul></div>
+<div class="card"><h3>Проверьте телевизор</h3><ul><li>Устройство подключено к интернету.</li><li>Время и дата выставлены правильно.</li><li>Установлена версия приложения, совместимая с системой.</li><li>Перезапустите плеер и выполните обновление списка.</li></ul></div>
+</div>
+<div class="note warn">Если телевизор очень старый и приложение не поддерживает современный формат плейлиста или нужные видеокодеки, самый простой вариант — подключить внешнюю Android TV-приставку. Это часто дешевле и удобнее, чем пытаться установить несовместимое приложение на старую Smart TV-систему.</div>
+</section>
+
+<section id="offers" class="section">
+<h2>Полезные предложения Nur-TV</h2>
+<p class="section-intro">Откройте подходящее объявление на Авито. Ссылки ведут на объявления Nur-TV.</p>
+<div class="offer-grid">
+<div class="offer"><div class="eyebrow">ПОЛНЫЙ КОМПЛЕКТ NUR-TV</div><h3>Приложения, ИИ-инструменты и кинотеатры</h3><div class="price">400 ₽ <del>1000 ₽</del></div><p><strong>Только сегодня.</strong> В комплекте — бесплатные кинотеатры, набор приложений и материалы по настройке YouTube и других сервисов. Доступность отдельных сервисов зависит от устройства, сети и региона.</p><a class="btn gold" href="https://www.avito.ru/moskva/igry_pristavki_i_programmy/vse_kino_v_4k_i_10_000_tv_kanalov_za_0_r._mes_8496480003" target="_blank" rel="noopener">Перейти к полному комплекту на Авито</a></div>
+<div class="offer"><div class="eyebrow">ОБНОВЛЯЕМЫЙ IPTV-ПЛЕЙЛИСТ</div><h3>Nur-TV — более 24 000 каналов и позиций</h3><div class="price">343 ₽ <span class="small">один раз</span></div><p>Более 30 источников-провайдеров в одном списке. Мы следим за основным плейлистом и обновляем его каждые 12 часов. Разовая оплата — плейлист остаётся у вас, ежемесячных платежей нет.</p><a class="btn green" href="https://www.avito.ru/moskva/audio_i_video/iptv_24000_kanalov_obnovlyaemyy_pleylist_8639359283" target="_blank" rel="noopener">Купить плейлист на Авито</a></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Nur-TV · Инструкции по настройке IPTV для Smart TV и приставок</div></footer>
+<script src="../shared/tv-remote.js?v=20261210-unified1"></script>
+</body></html>
