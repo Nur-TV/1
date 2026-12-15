@@ -33,7 +33,15 @@ body{background:#081321;color:#f3f7fc}
 .video-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.75fr);gap:24px;align-items:center;padding:24px;border:1px solid #294158;border-radius:18px;background:linear-gradient(145deg,#12283d,#0d1b2c)}
 .video-panel h3{margin:0 0 10px;font-size:21px}.video-panel p{margin:0;color:#aebdcd;font-size:13px;line-height:1.8}
 .video-panel video{display:block;width:100%;max-height:360px;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px}
-.copy-links{display:none;grid-column:1/-1;padding:18px;border:1px solid #294158;border-radius:14px;background:#0d1b2c}
+.copy-links{display:none;grid-column:1/-1;padding:18px;border:1px solid #294258;border-radius:14px;background:#0d1b2c}
+.copy-link-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0}
+.copy-link-row+.copy-link-row{border-top:1px solid #294258}
+.copy-link-row>div{min-width:0;display:grid;gap:7px}
+.copy-link-row strong{font-size:13px;color:#f3f7fc}
+.copy-link-row code{font-size:11px;color:#9eb0c4;overflow-wrap:anywhere;white-space:normal}
+.copy-link-row .item-action{flex:none}
+.copy-feedback{min-height:16px;margin:8px 0 0;color:#a6f36b;font-size:12px}
+@media(max-width:600px){.copy-link-row{align-items:flex-start;flex-direction:column}.copy-link-row .item-action{width:100%}}
 .copy-links.visible{display:block}
 .copy-links p{margin:0;color:#b0bfd0;font-size:13px;line-height:1.7}
 .copy-links p+p{margin-top:10px;padding-top:10px;border-top:1px solid #294158}
@@ -69,23 +77,29 @@ body{background:#081321;color:#f3f7fc}
   <a class="playlist-promo-button" href="https://www.avito.ru/moskva/igry_pristavki_i_programmy/vse_kino_v_4k_i_10_000_tv_kanalov_za_0_r._mes_8496480003" target="_blank" rel="noopener">ПОЛНЫЙ КОМПЛЕКТ NUR-TV ↗</a>
 </section>
 
+<section class="section" id="video-help">
+  <div class="section-head"><div><div class="eyebrow">ПОМОЩЬ ПО ПОДКЛЮЧЕНИЮ</div><h2>Видеоинструкция</h2></div><p>Посмотрите, как пользоваться страницей и находить нужные файлы.</p></div>
+  <div class="video-panel"><div><h3>Как пользоваться сайтом Nur-TV</h3><p>В видео показано, где находятся приложения, настройки и файлы плейлиста. Если какой-то канал не запускается, воспользуйтесь дублирующими потоками, о которых рассказано в инструкции, полученной в чате Авито.</p></div><video id="siteInstructionVideo" controls autoplay playsinline webkit-playsinline preload="auto" controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false"><source src="./channels-instruction.mp4" type="video/mp4">Ваш браузер не поддерживает воспроизведение видео.</video></div>
+</section>
+
 <section class="section" id="downloads">
   <div class="section-head"><div><div class="eyebrow">НАЧНИТЕ ПОДКЛЮЧЕНИЕ</div><h2>Скачивание и инструкции</h2></div><p>Выберите нужный файл или откройте инструкцию для своего телевизора. Для Samsung и LG используйте приложения для их операционных систем.</p></div>
   <div class="download-grid">
     <article class="download-card"><span class="card-icon">▣</span><h3>Televizo для Android TV</h3><p>Установочный APK для Android TV, ТВ-приставок и телефонов. После загрузки откройте файл и подтвердите установку.</p><button class="item-action" type="button" data-file="dTelevizo.apk">СКАЧАТЬ APK</button></article>
     <article class="download-card"><span class="card-icon">⚙</span><h3>Готовые настройки Nur-TV</h3><p>Резервная копия настроек Televizo. Импортируйте её в приложении, чтобы быстрее подготовить плеер.</p><button class="item-action" type="button" data-file="zutelevizo.backup">СКАЧАТЬ НАСТРОЙКИ</button></article>
     <article class="download-card"><span class="card-icon">▶</span><h3>Плейлист Nur-TV (.M3U)</h3><p>Файл для импорта в другой IPTV-плеер, если вы не можете добавить плейлист по ссылке или приложение не поддерживает такой способ.</p><button class="item-action" type="button" data-file="live.m3u">СКАЧАТЬ ПЛЕЙЛИСТ</button></article>
-    <article class="download-card"><span class="card-icon">▤</span><h3>Плейлист и EPG по ссылке</h3><p>Для добавления в IPTV-плеер используйте персональную M3U-ссылку, полученную после покупки. EPG добавляйте, если ссылка предоставлена продавцом.</p><button class="item-action" type="button" id="showLinks">ПОКАЗАТЬ ПОДСКАЗКУ</button></article>
+    <article class="download-card"><span class="card-icon">▤</span><h3>Плейлист и EPG по ссылке</h3><p>Откройте ссылки, чтобы скопировать адрес плейлиста и телепрограммы (EPG) для вашего IPTV-плеера.</p><button class="item-action" type="button" id="showLinks" aria-expanded="false">ПОКАЗАТЬ ССЫЛКИ</button></article>
     <article class="download-card"><span class="card-icon">▣</span><h3>Инструкция для Samsung, LG и других ТВ</h3><p>Пошаговая инструкция по подключению IPTV на Яндекс ТВ, SberBox, Samsung и LG.</p><a class="guide-link" href="../11/">ОТКРЫТЬ ИНСТРУКЦИЮ <span>→</span></a></article>
     <article class="download-card"><span class="card-icon">?</span><h3>Не запускается канал?</h3><p>В большом плейлисте могут встречаться неработающие потоки. Попробуйте дублирующую ссылку на канал. Подробный способ поиска рабочих дублей показан в видеоинструкции из чата Авито.</p></article>
-    <div class="copy-links" id="links"><p><strong>Плейлист:</strong> используйте M3U-ссылку, которую вы получили после покупки Nur-TV.</p><p><strong>EPG:</strong> если продавец предоставил EPG-ссылку, добавьте её в настройках вашего IPTV-плеера.</p></div>
+    <div class="copy-links" id="links">
+      <div class="copy-link-row"><div><strong>Плейлист M3U</strong><code>https://nur-tv.github.io/1/playlist.m3u</code></div><button type="button" class="item-action copy-url" data-copy="https://nur-tv.github.io/1/playlist.m3u">КОПИРОВАТЬ ССЫЛКУ</button></div>
+      <div class="copy-link-row"><div><strong>Телепрограмма EPG</strong><code>https://nur-tv.github.io/1/1/epg.xml.gz</code></div><button type="button" class="item-action copy-url" data-copy="https://nur-tv.github.io/1/1/epg.xml.gz">КОПИРОВАТЬ ССЫЛКУ</button></div>
+      <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 
-<section class="section" id="video-help">
-  <div class="section-head"><div><div class="eyebrow">ПОМОЩЬ ПО ПОДКЛЮЧЕНИЮ</div><h2>Видеоинструкция</h2></div><p>Посмотрите, как пользоваться страницей и находить нужные файлы.</p></div>
-  <div class="video-panel"><div><h3>Как пользоваться сайтом Nur-TV</h3><p>В видео показано, где находятся приложения, настройки и файлы плейлиста. Если какой-то канал не запускается, воспользуйтесь дублирующими потоками, о которых рассказано в инструкции, полученной в чате Авито.</p></div><video controls playsinline preload="metadata"><source src="./channels-instruction.mp4" type="video/mp4">Ваш браузер не поддерживает воспроизведение видео.</video></div>
-</section>
+
 
 <section class="section help-section" id="help">
   <div class="section-head"><div><div class="eyebrow">ОТВЕТЫ ПЕРЕД ПОДКЛЮЧЕНИЕМ</div><h2>Частые вопросы</h2></div><p>Основная информация об IPTV-плейлисте, обновлениях и подключении на разных устройствах.</p></div>
@@ -110,7 +124,9 @@ const FILES={
  "live.m3u":"./live.m3u"
 };
 document.querySelectorAll("[data-file]").forEach(button=>button.addEventListener("click",()=>{const url=FILES[button.dataset.file];if(url)location.href=url;}));
-document.getElementById("showLinks").addEventListener("click",()=>document.getElementById("links").classList.toggle("visible"));
+document.getElementById("showLinks").addEventListener("click",()=>{const panel=document.getElementById("links");const opened=panel.classList.toggle("visible");document.getElementById("showLinks").setAttribute("aria-expanded",String(opened));document.getElementById("showLinks").textContent=opened?"СКРЫТЬ ССЫЛКИ":"ПОКАЗАТЬ ССЫЛКИ";});
+document.querySelectorAll(".copy-url").forEach(button=>button.addEventListener("click",async()=>{const value=button.dataset.copy;const feedback=document.getElementById("copyFeedback");try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(value);}else{const field=document.createElement("textarea");field.value=value;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();const ok=document.execCommand("copy");field.remove();if(!ok)throw new Error("copy failed");}feedback.textContent="Ссылка скопирована.";button.textContent="СКОПИРОВАНО";setTimeout(()=>button.textContent="КОПИРОВАТЬ ССЫЛКУ",1800);}catch(error){feedback.textContent="Не удалось скопировать автоматически. Выделите адрес и скопируйте вручную.";}}));
+const siteVideo=document.getElementById("siteInstructionVideo");if(siteVideo){siteVideo.muted=false;const attempt=siteVideo.play();if(attempt&&typeof attempt.catch==="function")attempt.catch(()=>{siteVideo.controls=true;});}
 document.querySelectorAll(".faq-list summary").forEach(summary=>summary.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();summary.parentElement.open=!summary.parentElement.open;}}));
 </script>
 <script src="../shared/tv-remote.js?v=20261210-unified1"></script>
