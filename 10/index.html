@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Nur-TV</title>
+<title>Nur-TV — IPTV-плейлист и инструкции</title>
 <style>
 :root{font-family:Arial,sans-serif;color:#f7f8fc;background:#090d18}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at top,#172b4b 0,#090d18 65%)}
@@ -234,6 +234,38 @@ body{overscroll-behavior:auto}
 }
 
 
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+body{font-family:Manrope,Arial,sans-serif!important;color:#eef5ff!important;background:radial-gradient(ellipse at 82% 4%,#102b3c 0,transparent 34%),#07111f!important;padding:30px 18px!important}
+.page-layout{width:min(100%,1240px)!important;grid-template-columns:minmax(0,.88fr) minmax(0,1.7fr) minmax(0,.88fr)!important;gap:16px!important;align-items:start!important}
+.center-panel{padding:25px!important;border:1px solid #20394f!important;border-radius:22px!important;background:linear-gradient(155deg,#102238,#0b1727 72%)!important;box-shadow:0 24px 70px #0007!important}
+.center-panel>.logo{font-size:13px!important;letter-spacing:3px!important;color:#a6f36b!important;font-weight:900!important;margin:0 0 17px!important}
+.video-instruction{padding:17px!important;border:1px solid #294258!important;border-radius:18px!important;background:linear-gradient(145deg,#102338,#0b1929)!important}
+.video-instruction h2{font-size:19px!important;letter-spacing:-.4px!important}
+.custom-video-player video{border-radius:13px!important;box-shadow:0 15px 40px #0006}
+.items{gap:11px!important;margin-top:16px!important}
+.item{padding:17px!important;border:1px solid #20394f!important;border-radius:15px!important;background:linear-gradient(145deg,#102238,#0c1928)!important}
+.item b{font-size:15px!important;letter-spacing:-.2px!important}
+.item p{font-size:12px!important;line-height:1.7!important;color:#9eb0c4!important}
+.center-panel .action{height:auto!important;min-height:43px!important;padding:11px 15px!important;border:1px solid #9bdc66!important;border-radius:10px!important;background:#a6f36b!important;color:#09141e!important;font-size:11px!important;font-weight:900!important;letter-spacing:.35px!important}
+.center-panel .action:hover,.center-panel .action:focus,.center-panel .action:focus-visible{background:#16c75a!important;color:#fff!important;outline:none!important;box-shadow:0 0 0 3px #16c75a33!important}
+.side-column{gap:12px!important}
+.side-column .info-card,.device-note{padding:17px!important;border:1px solid #20394f!important;border-radius:16px!important;background:linear-gradient(145deg,#102238,#0c1928)!important;box-shadow:0 12px 32px #0003!important;color:#aabbd0!important}
+.side-column .info-card h2{font-size:15px!important;line-height:1.4!important;color:#f1f7ff!important}
+.side-column .info-card p{font-size:11px!important;line-height:1.75!important;color:#9eb0c4!important}
+.thank-card{background:linear-gradient(145deg,#142c3c,#102238)!important}
+.device-note{font-size:11px!important;line-height:1.7!important;text-align:left!important;justify-content:flex-start!important}
+.guide-button{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:52px!important;padding:13px 15px!important;border:1px solid #9bdc66!important;border-radius:12px!important;background:#a6f36b!important;color:#09141e!important;text-decoration:none!important;font-size:11px!important;font-weight:900!important;line-height:1.45!important;text-transform:uppercase!important}
+.guide-button span{font-size:19px!important;flex:none}
+.guide-button:hover,.guide-button:focus,.guide-button:focus-visible{background:#16c75a!important;color:white!important;outline:none!important;box-shadow:0 0 0 3px #16c75a33!important}
+.right-column .info-card[style]{border:1px solid #38533b!important;background:linear-gradient(145deg,#183327,#102238)!important;padding:19px!important}
+.right-column .info-card[style] h2{font-size:18px!important;line-height:1.35!important}
+.right-column .info-card[style] p{font-size:11px!important;line-height:1.75!important}
+.right-column .info-card[style] .copy-link{display:flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;margin-top:14px!important;padding:10px 12px!important;border:1px solid #9bdc66!important;border-radius:10px!important;background:#a6f36b!important;color:#09141e!important;font-size:10px!important;font-weight:900!important;text-align:center!important}
+#links{border:1px solid #294258!important;background:#0d1b2c!important;border-radius:14px!important}
+#links .copy-row+.copy-row{border-color:#294258!important}
+#links .copy-info p{color:#8fa4b9!important}
+@media(max-width:1080px){.page-layout{width:min(100%,760px)!important;grid-template-columns:minmax(0,1fr)!important;justify-content:center!important;gap:13px!important}.center-panel{grid-row:1!important}.left-column{grid-row:2!important}.right-column{grid-row:3!important}.side-column,.right-column{grid-template-columns:repeat(2,minmax(0,1fr))!important}.right-column .guide-button,.right-column .device-note{grid-column:1/-1!important}}
+@media(max-width:600px){body{padding:14px!important}.page-layout{display:flex!important;flex-direction:column!important;width:100%!important;gap:12px!important}.center-panel{width:100%!important;padding:18px!important}.side-column,.right-column{display:grid!important;grid-template-columns:1fr!important;width:100%!important}.right-column .guide-button,.right-column .device-note{grid-column:auto!important}.video-instruction{padding:12px!important}.video-instruction h2{font-size:16px!important}.side-column .info-card{padding:15px!important}.custom-video-player video{width:min(100%,280px)!important}}
 </style>
 <link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
 </head>
@@ -282,13 +314,13 @@ body{overscroll-behavior:auto}
     
   </div>
   <aside class="side-column right-column">
-    <a class="copy-link" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%;margin-top:12px" href="../11/">ИНСТРУКЦИИ ДЛЯ ЯНДЕКС ТВ, SBERBOX, SAMSUNG И LG →</a>
+    <a class="guide-button" href="../12/">Инструкции для Яндекс ТВ, SberBox, Samsung и LG <span>→</span></a>
     <section class="info-card">
       <h2>❤️ Поддержите нашу работу</h2>
       <p>Будем очень благодарны, если вы оцените нашу работу и оставите положительный отзыв на Авито. Ваша обратная связь помогает нам развиваться и делать сервис ещё лучше.</p>
     </section>
     <section class="device-note"><strong>Важно:</strong> Для Android используйте APK. Samsung и LG не поддерживают установку Android-приложений.</section>
-    <section class="info-card" style="border:2px solid #d59a42;background:linear-gradient(145deg,#382713,#172033);padding:22px"><div style="color:#ffd27b;font-weight:800;letter-spacing:1.5px;font-size:12px">NUR-TV · ПОЛНЫЙ КОМПЛЕКТ</div><h2 style="font-size:23px;margin:9px 0">Не только телевидение — фильмы, приложения и YouTube на большом экране!</h2><p>Только сегодня полный комплект Nur-TV — <strong style="color:#fff;font-size:22px">400 ₽</strong> вместо <s>1000 ₽</s>. Внутри — приложения, бесплатные кинотеатры и материалы по установке и настройке YouTube. Без ежемесячной платы за сам комплект.</p><a class="copy-link" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%;font-weight:900" href="https://www.avito.ru/moskva/igry_pristavki_i_programmy/vse_kino_v_4k_i_10_000_tv_kanalov_za_0_r._mes_8496480003" target="_blank" rel="noopener">ЗАБРАТЬ ПОЛНЫЙ КОМПЛЕКТ ЗА 400 ₽ ↗</a><p style="margin:12px 0 0"><a href="../12/" style="color:#a8d7ff;font-weight:800">Открыть большую инструкцию по установке всего комплекта на Smart TV →</a></p></section>
+    <section class="info-card" style="border:2px solid #d59a42;background:linear-gradient(145deg,#382713,#172033);padding:22px"><div style="color:#ffd27b;font-weight:800;letter-spacing:1.5px;font-size:12px">NUR-TV · ПОЛНЫЙ КОМПЛЕКТ</div><h2 style="font-size:23px;margin:9px 0">Не только телевидение — фильмы, приложения и YouTube на большом экране!</h2><p>Только сегодня полный комплект Nur-TV — <strong style="color:#fff;font-size:22px">400 ₽</strong> вместо <s>1000 ₽</s>. Внутри — приложения, бесплатные кинотеатры и материалы по установке и настройке YouTube. Без ежемесячной платы за сам комплект.</p><a class="copy-link" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%;font-weight:900" href="https://www.avito.ru/moskva/igry_pristavki_i_programmy/vse_kino_v_4k_i_10_000_tv_kanalov_za_0_r._mes_8496480003" target="_blank" rel="noopener">ЗАБРАТЬ ПОЛНЫЙ КОМПЛЕКТ ЗА 400 ₽ ↗</a></section>
   </aside>
 </main>
 <script>
