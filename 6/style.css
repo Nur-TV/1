@@ -350,3 +350,8 @@ body.section-open #modal .modal-close:focus-visible{
 }
 
 .section-back-bottom{display:block;width:100%;margin:24px 0 4px;padding:13px 16px;border:1px solid #55764e;border-radius:10px;background:#102638;color:var(--green);font-size:12px;font-weight:800;text-align:center;cursor:pointer}.section-back-bottom:hover{background:var(--green);color:#09141e}
+
+/* Prominent cross-offer for the standalone IPTV playlist */
+.playlist-promo{width:min(1200px,calc(100% - 40px));margin:0 auto 12px;padding:26px 30px;border:2px solid #b98b42;border-radius:18px;background:linear-gradient(115deg,#342713,#172b31 72%);display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 12px 34px #0004}
+.playlist-promo-copy{min-width:0}.playlist-promo .eyebrow{color:#ffd27b}.playlist-promo h2{font-size:clamp(21px,3vw,30px);margin:9px 0 7px;color:#fff}.playlist-promo p{max-width:760px;margin:0;color:#d0dbe4;font-size:13px;line-height:1.7}.playlist-promo-price{display:flex;align-items:baseline;gap:12px;margin-top:12px}.playlist-promo-price strong{font-size:30px;color:#ffe0a2}.playlist-promo-price span{font-size:11px;color:#c0cbd5}.playlist-promo-button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:13px 20px;border-radius:12px;background:#d18b2d;color:#15110a!important;font-size:12px;font-weight:900;text-align:center;text-decoration:none!important}
+@media(max-width:700px){.playlist-promo{width:calc(100% - 28px);padding:20px;display:block}.playlist-promo-button{width:100%;margin-top:16px}}
