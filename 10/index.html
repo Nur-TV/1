@@ -266,11 +266,79 @@ body{font-family:Manrope,Arial,sans-serif!important;color:#eef5ff!important;back
 #links .copy-info p{color:#8fa4b9!important}
 @media(max-width:1080px){.page-layout{width:min(100%,760px)!important;grid-template-columns:minmax(0,1fr)!important;justify-content:center!important;gap:13px!important}.center-panel{grid-row:1!important}.left-column{grid-row:2!important}.right-column{grid-row:3!important}.side-column,.right-column{grid-template-columns:repeat(2,minmax(0,1fr))!important}.right-column .guide-button,.right-column .device-note{grid-column:1/-1!important}}
 @media(max-width:600px){body{padding:14px!important}.page-layout{display:flex!important;flex-direction:column!important;width:100%!important;gap:12px!important}.center-panel{width:100%!important;padding:18px!important}.side-column,.right-column{display:grid!important;grid-template-columns:1fr!important;width:100%!important}.right-column .guide-button,.right-column .device-note{grid-column:auto!important}.video-instruction{padding:12px!important}.video-instruction h2{font-size:16px!important}.side-column .info-card{padding:15px!important}.custom-video-player video{width:min(100%,280px)!important}}
+
+/* 1-10 rebuilt to use the same wide editorial layout and visual system as 1-6. */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--nt-bg:#07111f;--nt-panel:#102238;--nt-line:#20394f;--nt-text:#eef5ff;--nt-muted:#91a5bc;--nt-green:#a6f36b}
+html,body{min-height:100%;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important}
+body{display:block!important;margin:0!important;padding:34px 22px 50px!important;background:radial-gradient(ellipse at 82% 4%,#102b3c 0,transparent 34%),var(--nt-bg)!important;color:var(--nt-text)!important;font-family:Manrope,Arial,sans-serif!important}
+.page-layout{display:flex!important;flex-direction:column!important;gap:22px!important;width:min(100%,1200px)!important;margin:0 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.download-hero{position:relative;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:28px;min-height:360px;padding:48px 54px;border:1px solid #20394f;border-radius:25px;background:linear-gradient(125deg,#102238 0%,#0c1a2a 62%,#10283a 100%);overflow:hidden}
+.download-brand{display:flex;align-items:center;gap:11px;margin-bottom:32px;font-size:19px;font-weight:800;letter-spacing:-.7px}
+.download-brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#a6f36b,#4dbb96);color:#07111f;font-size:24px;font-weight:900}
+.download-brand>span:last-child>span{color:var(--nt-green)}
+.download-brand small{display:block;margin-top:-3px;color:#8094aa;font-size:8px;letter-spacing:3px}
+.download-eyebrow{display:flex;align-items:center;gap:9px;color:var(--nt-green);font-size:10px;font-weight:800;letter-spacing:2.4px}
+.download-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--nt-green);box-shadow:0 0 15px var(--nt-green)}
+.download-hero h1{margin:18px 0 15px;font-size:clamp(42px,5.2vw,64px);line-height:1.04;letter-spacing:-3.5px;font-weight:800}
+.download-hero h1 span{color:var(--nt-green)}
+.download-hero-copy>p{max-width:560px;margin:0;color:#9eb0c4;font-size:14px;line-height:1.8}
+.download-stats{display:flex;align-items:center;gap:22px;margin-top:27px}
+.download-stats div{display:grid;gap:4px}.download-stats b{font-size:14px}.download-stats small{color:#8296ac;font-size:10px}.download-stats>i{width:1px;height:29px;background:#2c4054}
+.download-hero-art{position:relative;display:grid;place-items:center;min-height:270px}
+.download-orbit{position:absolute;width:370px;height:240px;border:1px solid #24445a;border-radius:50%;transform:rotate(-18deg)}
+.download-screen{position:relative;z-index:1;width:min(340px,88%);height:220px;border:1px solid #35526a;border-radius:18px;background:linear-gradient(135deg,#132b3e,#0b1727);box-shadow:0 30px 90px #0008,0 0 55px #6de0a51c;transform:rotate(-4deg);overflow:hidden}
+.download-screen-top{height:34px;display:flex;align-items:center;gap:5px;padding:0 14px;border-bottom:1px solid #ffffff14}
+.download-screen-top>i{width:6px;height:6px;border-radius:50%;background:#6c859b}.download-screen-top b{margin-left:auto;color:var(--nt-green);font-size:8px;letter-spacing:2px}
+.download-screen-content{padding:20px 25px}.download-screen-content>small{color:#8198ae;font-size:8px;letter-spacing:2px}
+.download-screen-content strong{display:block;margin-top:10px;font-size:27px;line-height:1.12;letter-spacing:-1px}
+.download-screen-content em{color:var(--nt-green);font-style:normal}
+.download-screen-content>div{display:flex;gap:5px;margin-top:17px}.download-screen-content>div i{width:26px;height:4px;border-radius:4px;background:#33506a}.download-screen-content>div i:first-child{width:45px;background:var(--nt-green)}
+.download-chip{position:absolute;z-index:2;padding:11px 14px;border:1px solid #36536a;border-radius:12px;background:#102338;box-shadow:0 12px 30px #0005;font-size:10px;font-weight:800}
+.download-chip-a{top:26px;right:0}.download-chip-b{bottom:20px;left:0}
+.center-panel{display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;gap:22px!important;align-items:start!important;width:100%!important;min-width:0!important;padding:25px!important;border:1px solid #20394f!important;border-radius:22px!important;background:linear-gradient(155deg,#102238,#0b1727 72%)!important;box-shadow:0 24px 70px #0007!important}
+.center-panel>.logo{grid-column:1/-1!important;margin:0!important;color:var(--nt-green)!important;font-size:12px!important;letter-spacing:3px!important;font-weight:900!important}
+.video-instruction{grid-column:1!important;grid-row:2!important;margin:0!important;padding:18px!important;border:1px solid #294258!important;border-radius:18px!important;background:linear-gradient(145deg,#102338,#0b1929)!important}
+.video-instruction h2{font-size:17px!important;letter-spacing:-.3px!important}
+.custom-video-player video{width:min(100%,270px)!important;max-height:52vh!important;border-radius:13px!important;box-shadow:0 15px 40px #0006}
+.video-controls{max-width:100%!important;flex-wrap:wrap!important}
+#downloads{grid-column:2!important;grid-row:2!important;min-width:0}
+.items{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-top:0!important}
+.item{min-width:0!important;padding:19px!important;border:1px solid #20394f!important;border-radius:16px!important;background:linear-gradient(145deg,#102238,#0c1928)!important}
+.item b{font-size:14px!important;line-height:1.4!important;letter-spacing:-.2px!important}
+.item p{font-size:11px!important;line-height:1.7!important;color:#9eb0c4!important}
+.center-panel .action{height:auto!important;min-height:43px!important;padding:11px 13px!important;border:1px solid #9bdc66!important;border-radius:10px!important;background:#a6f36b!important;color:#09141e!important;font-size:10px!important;font-weight:900!important;letter-spacing:.3px!important}
+.center-panel .action:hover,.center-panel .action:focus,.center-panel .action:focus-visible{background:#16c75a!important;color:#fff!important;outline:none!important;box-shadow:0 0 0 3px #16c75a33!important}
+#links{grid-column:1/-1!important;border:1px solid #294258!important;background:#0d1b2c!important;border-radius:14px!important}
+.side-column,.right-column{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;gap:13px!important;width:100%!important;height:auto!important;align-self:auto!important;align-content:start!important}
+.side-column .info-card,.device-note{height:auto!important;min-height:0!important;align-self:stretch!important;padding:19px!important;border:1px solid #20394f!important;border-radius:16px!important;background:linear-gradient(145deg,#102238,#0c1928)!important;box-shadow:0 12px 32px #0003!important;color:#aabbd0!important}
+.side-column .info-card h2{font-size:15px!important;line-height:1.4!important;color:#f1f7ff!important}
+.side-column .info-card p{font-size:11px!important;line-height:1.75!important;color:#9eb0c4!important}
+.device-note{font-size:11px!important;line-height:1.7!important;text-align:left!important;justify-content:flex-start!important}
+.guide-button{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:56px!important;padding:14px 17px!important;border:1px solid #9bdc66!important;border-radius:12px!important;background:#a6f36b!important;color:#09141e!important;text-decoration:none!important;font-size:11px!important;font-weight:900!important;line-height:1.45!important;text-transform:uppercase!important;box-shadow:0 10px 28px #a6f36b1c!important}
+.guide-button span{font-size:19px!important;flex:none}
+.guide-button:hover,.guide-button:focus,.guide-button:focus-visible{background:#16c75a!important;color:white!important;outline:none!important;box-shadow:0 0 0 3px #16c75a33!important}
+.right-column{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.right-column .guide-button{grid-column:1/-1!important}
+#links .copy-row+.copy-row{border-color:#294258!important}
+#links .copy-info p{color:#8fa4b9!important}
+@media(max-width:900px){.download-hero{grid-template-columns:1fr;padding:35px 30px}.download-hero-art{min-height:230px}.center-panel{grid-template-columns:1fr!important}.center-panel>.logo,.video-instruction,#downloads{grid-column:1!important}.video-instruction,#downloads{grid-row:auto!important}.custom-video-player video{width:min(100%,290px)!important}.side-column,.right-column{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){body{padding:14px 13px 30px!important}.page-layout{gap:13px!important}.download-hero{padding:25px 20px;border-radius:19px;min-height:0}.download-brand{margin-bottom:24px}.download-hero h1{font-size:43px;letter-spacing:-2.5px}.download-hero-copy>p{font-size:12px}.download-stats{gap:10px;justify-content:space-between}.download-stats b{font-size:11px}.download-stats small{font-size:8px}.download-hero-art{min-height:210px;transform:scale(.92)}.download-orbit{width:300px;height:190px}.download-screen{height:190px}.download-screen-content strong{font-size:23px}.download-chip{font-size:9px;padding:9px 11px}.center-panel{padding:15px!important;gap:14px!important;border-radius:18px!important}.video-instruction{padding:13px!important}.items{grid-template-columns:1fr!important}.item{padding:16px!important}.side-column,.right-column{grid-template-columns:1fr!important}.right-column .guide-button{grid-column:auto!important}.video-controls{gap:5px!important}.center-panel .video-play{font-size:10px!important;padding:0 8px!important}.video-time{min-width:29px!important;font-size:10px!important}}
 </style>
 <link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
 </head>
 <body>
 <main class="page-layout">
+  <section class="download-hero">
+    <div class="download-hero-copy">
+      <div class="download-brand"><span class="download-brand-mark">N</span><span>Nur<span>-TV</span><small>IPTV · SMART TV</small></span></div>
+      <div class="download-eyebrow"><i></i> ВАШ IPTV-ПЛЕЙЛИСТ</div>
+      <h1>Телевидение<br><span>в одном месте.</span></h1>
+      <p>Скачайте приложение, готовые настройки или плейлист Nur-TV. Всё необходимое для подключения — на одной странице.</p>
+      <div class="download-stats"><div><b>25 000+</b><small>каналов и позиций</small></div><i></i><div><b>30+</b><small>провайдеров</small></div><i></i><div><b>12 часов</b><small>между обновлениями</small></div></div>
+    </div>
+    <div class="download-hero-art" aria-hidden="true"><div class="download-orbit"></div><div class="download-screen"><div class="download-screen-top"><i></i><i></i><i></i><b>NUR-TV</b></div><div class="download-screen-content"><small>ВАШ МЕДИА-ЦЕНТР</small><strong>СМОТРИ.<br>ВЫБИРАЙ.<br><em>НАСЛАЖДАЙСЯ.</em></strong><div><i></i><i></i><i></i><i></i></div></div></div><span class="download-chip download-chip-a">▣ ТВ-каналы</span><span class="download-chip download-chip-b">▶ Кино и сериалы</span></div>
+  </section>
   <aside class="side-column left-column">
     <section class="info-card">
       <h2>📺 Если какой-то канал не работает</h2>
@@ -314,13 +382,13 @@ body{font-family:Manrope,Arial,sans-serif!important;color:#eef5ff!important;back
     
   </div>
   <aside class="side-column right-column">
-    <a class="guide-button" href="../12/">Инструкции для Яндекс ТВ, SberBox, Samsung и LG <span>→</span></a>
+    <a class="guide-button" href="https://nur-tv.github.io/1/12/">Инструкции для Яндекс ТВ, SberBox, Samsung и LG <span>→</span></a>
     <section class="info-card">
       <h2>❤️ Поддержите нашу работу</h2>
       <p>Будем очень благодарны, если вы оцените нашу работу и оставите положительный отзыв на Авито. Ваша обратная связь помогает нам развиваться и делать сервис ещё лучше.</p>
     </section>
     <section class="device-note"><strong>Важно:</strong> Для Android используйте APK. Samsung и LG не поддерживают установку Android-приложений.</section>
-    <section class="info-card" style="border:2px solid #d59a42;background:linear-gradient(145deg,#382713,#172033);padding:22px"><div style="color:#ffd27b;font-weight:800;letter-spacing:1.5px;font-size:12px">NUR-TV · ПОЛНЫЙ КОМПЛЕКТ</div><h2 style="font-size:23px;margin:9px 0">Не только телевидение — фильмы, приложения и YouTube на большом экране!</h2><p>Только сегодня полный комплект Nur-TV — <strong style="color:#fff;font-size:22px">400 ₽</strong> вместо <s>1000 ₽</s>. Внутри — приложения, бесплатные кинотеатры и материалы по установке и настройке YouTube. Без ежемесячной платы за сам комплект.</p><a class="copy-link" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%;font-weight:900" href="https://www.avito.ru/moskva/igry_pristavki_i_programmy/vse_kino_v_4k_i_10_000_tv_kanalov_za_0_r._mes_8496480003" target="_blank" rel="noopener">ЗАБРАТЬ ПОЛНЫЙ КОМПЛЕКТ ЗА 400 ₽ ↗</a></section>
+    
   </aside>
 </main>
 <script>
