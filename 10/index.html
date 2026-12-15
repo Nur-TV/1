@@ -233,6 +233,11 @@ body{overscroll-behavior:auto}
  .custom-video-player:fullscreen .video-fullscreen,.custom-video-player:-webkit-full-screen .video-fullscreen{min-width:78px!important;padding:0 6px!important;font-size:10px!important}
 }
 
+.video-download-fallback{display:inline-flex;align-items:center;justify-content:center;align-self:center;min-height:42px;margin-top:8px;padding:0 18px;border-radius:9px;background:#1765b7;color:#fff;text-decoration:none;font-size:13px;font-weight:800}
+.video-download-fallback[hidden]{display:none!important}
+.video-download-fallback:focus,.video-download-fallback:hover{outline:none;background:#16c75a;color:#fff}
+.custom-video-player:fullscreen .video-download-fallback,.custom-video-player:-webkit-full-screen .video-download-fallback{flex:0 0 auto;margin-top:0}
+
 </style>
 <link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
 </head>
@@ -270,6 +275,7 @@ body{overscroll-behavior:auto}
           <button type="button" class="video-play video-fullscreen" id="videoFullscreen" aria-label="Развернуть видео на весь экран">ПОЛНЫЙ ЭКРАН</button>
         </div>
         <p class="video-status" id="videoStatus" aria-live="polite" hidden></p>
+        <a class="video-download-fallback" id="videoDownloadFallback" href="./channels-instruction.mp4" download="Nur-TV-video-instruction.mp4" hidden>СКАЧАТЬ ВИДЕО</a>
       </div>
     </section>
     <section id="downloads">
@@ -338,6 +344,7 @@ document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener
 /* Attempt autoplay with sound; browser autoplay policies may require prior user interaction. */
 (function(){
  var v=document.getElementById("instructionVideo"),wrap=document.getElementById("instructionPlayer"),p=document.getElementById("videoPlayPause"),f=document.getElementById("videoFullscreen"),s=document.getElementById("videoSeek"),c=document.getElementById("videoCurrentTime"),d=document.getElementById("videoDuration"),st=document.getElementById("videoStatus");
+ var downloadFallback=document.getElementById("videoDownloadFallback");
  if(!v||!wrap||!p||!f||!s||!c||!d)return;
  function fmt(n){if(!isFinite(n)||n<0)return "--:--";n=Math.floor(n);var mm=Math.floor(n/60),ss=n%60;return mm+":"+String(ss).padStart(2,"0");}
  function playLabel(){p.textContent=(v.paused||v.ended)?"▶ ВОСПРОИЗВЕСТИ":"Ⅱ ПАУЗА";p.setAttribute("aria-label",v.paused?"Воспроизвести видео":"Пауза");}
@@ -364,7 +371,7 @@ document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener
  ["loadedmetadata","durationchange","timeupdate","seeked"].forEach(function(e){v.addEventListener(e,update);});
  v.addEventListener("playing",function(){st.hidden=true;});
  v.addEventListener("waiting",function(){st.hidden=false;st.textContent="Загрузка видео…";});
- v.addEventListener("error",function(){st.hidden=false;st.textContent="Видео не загружено. Файл должен находиться рядом со страницей: channels-instruction.mp4.";});
+ v.addEventListener("error",function(){st.hidden=false;st.textContent="Телевизор или браузер не смог воспроизвести видео. Попробуйте скачать файл и открыть его через видеоплеер.";if(downloadFallback)downloadFallback.hidden=false;});
  playLabel();update();
  // Try to start playback with audio; browsers may block audible autoplay until user interaction.
  var a=v.play();if(a&&a.catch)a.catch(function(){playLabel();});
