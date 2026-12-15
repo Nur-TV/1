@@ -4,496 +4,115 @@
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>Nur-TV — IPTV-плейлист и инструкции</title>
-<style>
-:root{font-family:Arial,sans-serif;color:#f7f8fc;background:#090d18}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at top,#172b4b 0,#090d18 65%)}
-main{width:min(100%,560px);padding:30px;border:1px solid #293750;border-radius:24px;background:#101827;box-shadow:0 22px 70px #0008}
-.logo{font-size:14px;letter-spacing:5px;color:#9bb7df;font-weight:700}.mark{font-size:38px;font-weight:800;margin:12px 0 6px}.sub{color:#aab6c9;margin:0 0 26px;font-size:17px}
-h2{font-size:20px;margin:0 0 12px}.dots{height:54px;border:1px solid #344761;border-radius:12px;display:flex;align-items:center;justify-content:center;letter-spacing:14px;font-size:27px;margin-bottom:16px;background:#0a1220}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pad button,.action{height:62px;border:1px solid #344761;border-radius:12px;background:#1a2940;color:white;font-size:25px;font-weight:700;cursor:pointer}.pad button:focus,.action:focus{outline:3px solid #75b4ff;outline-offset:2px}
-button:focus{outline:3px solid #75b4ff;outline-offset:3px;scroll-margin:24px}.pad button:active,.action:active{background:#294a70}.pad .small{font-size:16px}.hint{min-height:24px;color:#ffbd87;margin:12px 0 0;text-align:center}
-.hidden{display:none}.items{display:grid;gap:12px;margin-top:18px}.item{padding:16px;border:1px solid #344761;border-radius:14px;background:#142137}.item b{display:block;font-size:18px;margin-bottom:5px}.item p{margin:0 0 12px;color:#aab6c9;line-height:1.45}.action{height:48px;width:100%;font-size:16px;background:#1765b7;border:0}.note{margin-top:20px;padding-top:16px;border-top:1px solid #293750;color:#9eacc1;font-size:14px;line-height:1.5}
-@media(max-width:420px){main{padding:22px}.mark{font-size:32px}.pad button{height:58px}}
-
-.info-panel{margin-top:18px;padding:18px;border:1px solid #344761;border-radius:16px;background:linear-gradient(145deg,#172943,#111d30)}
-.info-block+.info-block{margin-top:17px;padding-top:16px;border-top:1px solid #344761}
-.info-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;margin:0 0 8px;color:#f7f8fc}
-.info-block p{margin:0;color:#b8c5d8;font-size:14px;line-height:1.6}
-.info-block p+p{margin-top:8px}
-.review{padding:13px;margin-top:10px;border-radius:12px;background:#1c3550;color:#e5f1ff;font-size:14px;line-height:1.5}
-
-/* Wide screens: downloads on the left, help panel always visible on the right. */
-@media(min-width:761px){
- body{padding:28px}
- main{width:min(100%,1120px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);column-gap:26px;row-gap:0;align-content:center}
- main>.logo{grid-column:1;grid-row:1}
- main>.mark{grid-column:1;grid-row:2}
- main>.sub{grid-column:1;grid-row:3}
- main>#gate,main>#downloads{grid-column:1;grid-row:4}
- main>.info-panel{grid-column:2;grid-row:1 / span 4;margin-top:0;align-self:stretch}
- main>.note{grid-column:1 / -1;grid-row:5}
-}
-@media(max-width:760px){
- body{display:block;padding:14px}
- main{width:min(100%,560px);margin:0 auto}
- .info-panel{margin-top:18px}
-}
-
-/* Independent side cards keep the downloader panel compact and unchanged. */
-body{display:block;padding:28px}
-.page-layout{width:min(100%,1160px);margin:0 auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;display:grid;grid-template-columns:minmax(220px,270px) minmax(0,560px) minmax(220px,270px);gap:20px;align-items:center}
-.center-panel{width:100%;min-width:0;padding:30px;border:1px solid #293750;border-radius:24px;background:#101827;box-shadow:0 22px 70px #0008}
-.side-column{display:grid;gap:16px;align-content:center;min-width:0}
-.info-card{padding:18px;border:1px solid #344761;border-radius:16px;background:linear-gradient(145deg,#172943,#111d30);box-shadow:0 12px 32px #0003}
-.info-card h2{font-size:17px;line-height:1.35;margin:0 0 10px;color:#f7f8fc}
-.info-card p{margin:0;color:#b8c5d8;font-size:14px;line-height:1.55}
-.info-card p+p{margin-top:9px}
-.thank-card{text-align:center;background:linear-gradient(145deg,#1b3550,#14243a)}
-.thank-card p{color:#e5f1ff}
-@media(max-width:1080px){
- .page-layout{grid-template-columns:minmax(0,560px);justify-content:center;gap:16px}
- .center-panel{grid-row:1}
- .left-column{grid-row:2}
- .right-column{grid-row:3}
- .side-column{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-}
-@media(max-width:600px){
- body{padding:14px}
- .center-panel{padding:22px}
- .side-column{grid-template-columns:1fr;gap:12px}
- .info-card{padding:16px}
- .info-card p{font-size:14px}
-}
-
-/* Three balanced columns: two cards left, the downloader in the center, three cards right. */
-.page-layout{width:min(100%,1200px);margin:0 auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:stretch}
-.center-panel{width:100%;min-width:0;align-self:stretch;padding:24px;border:1px solid #293750;border-radius:24px;background:#101827;box-shadow:0 22px 70px #0008}
-.side-column{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;align-content:stretch;align-self:stretch;height:100%;min-width:0}
-.right-column{grid-template-rows:repeat(3,minmax(0,1fr))}
-.side-column .info-card{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:17px}
-.info-card h2{font-size:17px;line-height:1.35;margin:0 0 10px;color:#f7f8fc}
-.info-card p{margin:0;color:#b8c5d8;font-size:14px;line-height:1.5}
-.info-card p+p{margin-top:8px}
-.thank-card{text-align:center;background:linear-gradient(145deg,#1b3550,#14243a)}
-.thank-card p{color:#e5f1ff}
-.device-note{display:flex;align-items:center;justify-content:center;padding:13px 16px;border:1px solid #344761;border-radius:14px;background:linear-gradient(145deg,#172943,#111d30);color:#b8c5d8;text-align:center;font-size:13px;line-height:1.45}
-.device-note strong{color:#f7f8fc}
-#gate .mark{display:block}
-#gate .sub{display:block}
-#gate h2{display:block}
-@media(max-width:1080px){
- .page-layout{width:min(100%,560px);grid-template-columns:minmax(0,1fr);justify-content:center;gap:14px}
- .center-panel{grid-row:1}
- .left-column{grid-row:2}
- .right-column{grid-row:3}
- .side-column,.right-column{height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;align-items:stretch}
- .right-column .device-note{grid-column:1 / -1}
- .side-column .info-card{height:auto;min-height:100%}
-}
-@media(max-width:760px){
- body{display:block;padding:14px}
- .page-layout{display:flex;flex-direction:column;width:min(100%,560px);gap:12px}
- .center-panel{order:0;width:100%;padding:22px}
- .left-column{order:1}
- .right-column{order:2}
- .side-column,.right-column{display:grid;grid-template-columns:1fr;grid-template-rows:none;height:auto;gap:12px}
- .right-column .device-note{grid-column:auto}
- .side-column .info-card{height:auto;min-height:0;padding:16px}
- .info-card p{font-size:14px}
-}
-
-/* TV focus: solid bright-green fill, with absolutely no frame or outline. */
-.center-panel button{
- transition:background-color .14s ease,filter .14s ease;
-}
-.center-panel button:focus,
-.center-panel button:focus-visible,
-.center-panel .action:hover,
-.center-panel .action:focus,
-.center-panel .action:focus-visible,
-.center-panel .copy-link:focus,
-.center-panel .copy-link:focus-visible{
- outline:none!important;
- outline-offset:0!important;
- border:0!important;
- box-shadow:none!important;
- background:#16c75a!important;
- color:#ffffff!important;
- filter:brightness(1.12);
-}
-.center-panel button:active,
-.center-panel .action:active{
- outline:none!important;
- border:0!important;
- box-shadow:none!important;
- background:#0e9f45!important;
- color:#ffffff!important;
-}
-
-
-/* Compact copy-link controls inside the Playlist / EPG links panel. */
-#links .copy-row{display:flex;align-items:center;justify-content:space-between;gap:12px}#links .copy-info{min-width:0;flex:1}#links .copy-info b{display:block;font-size:18px;margin:0 0 5px}#links .copy-info p{margin:0 0 0;color:#aab6c9;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
-#links .copy-row+.copy-row{margin-top:12px;padding-top:12px;border-top:1px solid #344761}
-#links .copy-row b{display:block;font-size:18px;margin:0;flex:1}
-.center-panel .copy-link{flex:0 0 auto;min-height:30px;height:30px;padding:0 11px;border:1px solid #4b83bb;border-radius:8px;background:#1765b7;color:#fff;font-size:11px;font-weight:700;letter-spacing:.15px;cursor:pointer;transition:background-color .14s ease,filter .14s ease,border-color .14s ease}
-.center-panel .copy-link:hover,.center-panel .copy-link:focus,.center-panel .copy-link:focus-visible,.center-panel .copy-link.copied{background:#16c75a!important;border-color:#7af0a5!important;color:#fff!important;filter:brightness(1.08);outline:none!important;box-shadow:0 0 0 2px #16c75a44!important}
-@media(max-width:420px){#links .copy-row{gap:8px}.center-panel .copy-link{padding:0 8px;font-size:10px}}
-
-/* Embedded video instruction at the top of the downloader content. */
-.video-instruction{margin:0 0 20px;padding:16px;border:1px solid #344761;border-radius:16px;background:linear-gradient(145deg,#172943,#111d30)}
-.video-instruction h2{font-size:19px;line-height:1.35;margin:0 0 12px;color:#f7f8fc}
-.video-instruction video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:11px}
-@media(max-width:600px){.video-instruction{padding:13px}.video-instruction h2{font-size:17px}}
-
-/* Accessible custom video controls for desktop, mobile and Android TV remotes. */
-.custom-video-player{width:100%;min-width:0}
-.custom-video-player video{display:block;width:100%;height:auto;max-height:68vh;aspect-ratio:480/1038;object-fit:contain;background:#000;border-radius:11px}
-.video-controls{display:flex;align-items:center;gap:9px;margin-top:11px;min-width:0}
-.center-panel .video-play{flex:0 0 auto;min-height:42px;height:42px;padding:0 13px;border:0;border-radius:9px;background:#1765b7;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
-.video-time{flex:0 0 auto;min-width:38px;color:#dce7f5;font-size:12px;font-variant-numeric:tabular-nums;text-align:center}
-#videoSeek{flex:1 1 auto;min-width:45px;width:100%;height:28px;margin:0;accent-color:#16c75a;cursor:pointer}
-.video-status{margin:8px 0 0;color:#ffbd87;font-size:12px;line-height:1.4}
-#videoSeek:focus{outline:none;box-shadow:0 0 0 2px #16c75a88;border-radius:8px}
-@media(max-width:420px){.video-controls{gap:6px}.center-panel .video-play{padding:0 9px;font-size:10px}.video-time{min-width:33px;font-size:11px}}
-
-
-
-/* Legacy Android TV browser: keep the document itself scrollable. */
-html,body{height:auto!important;min-height:100%!important;overflow-y:auto!important}
-body{overscroll-behavior:auto}
-
-/* Fix layout: side cards end shortly after their text; never stretch to match the video column. */
-.page-layout{align-items:start!important}
-.side-column{height:auto!important;align-self:start!important;align-content:start!important;grid-template-rows:none!important;grid-auto-rows:max-content!important}
-.side-column .info-card{height:auto!important;min-height:0!important;display:block!important;align-self:start!important;padding:16px 16px 19px!important}
-.side-column .info-card h2{margin-bottom:8px!important}
-.side-column .info-card p+p{margin-top:8px!important}
-.right-column .device-note{height:auto!important;min-height:0!important;align-self:start!important}
-@media(max-width:1080px){.side-column,.right-column{height:auto!important;grid-template-rows:none!important;align-content:start!important}}
-@media(max-width:760px){.side-column,.right-column{height:auto!important;grid-template-rows:none!important}}
-/* Keep the portrait tutorial compact instead of stretching it across the whole content column. */
-.custom-video-player{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}
-.custom-video-player video{width:min(100%,300px)!important;height:auto!important;max-height:58vh!important;aspect-ratio:480/1038!important;object-fit:contain!important;margin:0 auto}
-.video-controls{width:100%;max-width:480px;flex-wrap:wrap}
-.video-play:focus,#videoSeek:focus{outline:3px solid #16c75a!important;outline-offset:2px!important}
-.video-status{width:100%;max-width:480px}
-
-
-/* Fullscreen mode for the tutorial player. */
-.center-panel .video-fullscreen{flex:0 0 auto;min-height:42px;height:42px;padding:0 11px;border:0;border-radius:9px;background:#263b57;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
-.custom-video-player:fullscreen,.custom-video-player:-webkit-full-screen{width:100%;height:100%;max-width:none;max-height:none;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;background:#000}
-.custom-video-player:fullscreen video,.custom-video-player:-webkit-full-screen video{width:auto!important;height:auto!important;max-width:100%!important;max-height:calc(100% - 64px)!important;aspect-ratio:480/1038!important;object-fit:contain!important}
-.custom-video-player:fullscreen .video-controls,.custom-video-player:-webkit-full-screen .video-controls{width:min(100%,760px);max-width:760px}
-@media(max-width:420px){.center-panel .video-fullscreen{padding:0 8px;font-size:10px}}
-
-/* Fullscreen uses the real viewport, leaving room for the complete video and controls. */
-.custom-video-player:fullscreen,
-.custom-video-player:-webkit-full-screen{
-  position:fixed!important;inset:0!important;
-  width:100vw!important;height:100vh!important;
-  max-width:none!important;max-height:none!important;
-  margin:0!important;padding:12px!important;
-  display:flex!important;flex-direction:column!important;
-  align-items:center!important;justify-content:center!important;
-  gap:10px!important;overflow:hidden!important;
-  box-sizing:border-box!important;background:#000!important;
-}
-.custom-video-player:fullscreen video,
-.custom-video-player:-webkit-full-screen video{
-  display:block!important;flex:0 1 auto!important;
-  width:auto!important;height:auto!important;
-  max-width:100%!important;max-height:calc(100vh - 92px)!important;
-  aspect-ratio:480/1038!important;object-fit:contain!important;
-  margin:0 auto!important;border-radius:0!important;
-}
-.custom-video-player:fullscreen .video-controls,
-.custom-video-player:-webkit-full-screen .video-controls{
-  flex:0 0 auto!important;flex-wrap:nowrap!important;
-  width:min(100%,760px)!important;max-width:760px!important;
-  margin:0!important;gap:8px!important;
-}
-.custom-video-player:fullscreen .video-time,
-.custom-video-player:-webkit-full-screen .video-time{min-width:34px!important}
-.custom-video-player:fullscreen #videoSeek,
-.custom-video-player:-webkit-full-screen #videoSeek{min-width:24px!important}
-.custom-video-player:fullscreen .video-fullscreen,
-.custom-video-player:-webkit-full-screen .video-fullscreen{
-  flex:0 0 auto!important;min-width:92px!important;
-  width:auto!important;padding:0 10px!important;
-  height:42px!important;min-height:42px!important;
-  font-size:12px!important;white-space:nowrap!important;
-}
-@media(max-width:420px){
- .custom-video-player:fullscreen,.custom-video-player:-webkit-full-screen{padding:8px!important;gap:8px!important}
- .custom-video-player:fullscreen video,.custom-video-player:-webkit-full-screen video{max-height:calc(100vh - 78px)!important}
- .custom-video-player:fullscreen .video-controls,.custom-video-player:-webkit-full-screen .video-controls{gap:4px!important}
- .custom-video-player:fullscreen .video-time,.custom-video-player:-webkit-full-screen .video-time{min-width:28px!important;font-size:10px!important}
- .custom-video-player:fullscreen .video-fullscreen,.custom-video-player:-webkit-full-screen .video-fullscreen{min-width:78px!important;padding:0 6px!important;font-size:10px!important}
-}
-
-
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-body{font-family:Manrope,Arial,sans-serif!important;color:#eef5ff!important;background:radial-gradient(ellipse at 82% 4%,#102b3c 0,transparent 34%),#07111f!important;padding:30px 18px!important}
-.page-layout{width:min(100%,1240px)!important;grid-template-columns:minmax(0,.88fr) minmax(0,1.7fr) minmax(0,.88fr)!important;gap:16px!important;align-items:start!important}
-.center-panel{padding:25px!important;border:1px solid #20394f!important;border-radius:22px!important;background:linear-gradient(155deg,#102238,#0b1727 72%)!important;box-shadow:0 24px 70px #0007!important}
-.center-panel>.logo{font-size:13px!important;letter-spacing:3px!important;color:#a6f36b!important;font-weight:900!important;margin:0 0 17px!important}
-.video-instruction{padding:17px!important;border:1px solid #294258!important;border-radius:18px!important;background:linear-gradient(145deg,#102338,#0b1929)!important}
-.video-instruction h2{font-size:19px!important;letter-spacing:-.4px!important}
-.custom-video-player video{border-radius:13px!important;box-shadow:0 15px 40px #0006}
-.items{gap:11px!important;margin-top:16px!important}
-.item{padding:17px!important;border:1px solid #20394f!important;border-radius:15px!important;background:linear-gradient(145deg,#102238,#0c1928)!important}
-.item b{font-size:15px!important;letter-spacing:-.2px!important}
-.item p{font-size:12px!important;line-height:1.7!important;color:#9eb0c4!important}
-.center-panel .action{height:auto!important;min-height:43px!important;padding:11px 15px!important;border:1px solid #9bdc66!important;border-radius:10px!important;background:#a6f36b!important;color:#09141e!important;font-size:11px!important;font-weight:900!important;letter-spacing:.35px!important}
-.center-panel .action:hover,.center-panel .action:focus,.center-panel .action:focus-visible{background:#16c75a!important;color:#fff!important;outline:none!important;box-shadow:0 0 0 3px #16c75a33!important}
-.side-column{gap:12px!important}
-.side-column .info-card,.device-note{padding:17px!important;border:1px solid #20394f!important;border-radius:16px!important;background:linear-gradient(145deg,#102238,#0c1928)!important;box-shadow:0 12px 32px #0003!important;color:#aabbd0!important}
-.side-column .info-card h2{font-size:15px!important;line-height:1.4!important;color:#f1f7ff!important}
-.side-column .info-card p{font-size:11px!important;line-height:1.75!important;color:#9eb0c4!important}
-.thank-card{background:linear-gradient(145deg,#142c3c,#102238)!important}
-.device-note{font-size:11px!important;line-height:1.7!important;text-align:left!important;justify-content:flex-start!important}
-.guide-button{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:52px!important;padding:13px 15px!important;border:1px solid #9bdc66!important;border-radius:12px!important;background:#a6f36b!important;color:#09141e!important;text-decoration:none!important;font-size:11px!important;font-weight:900!important;line-height:1.45!important;text-transform:uppercase!important}
-.guide-button span{font-size:19px!important;flex:none}
-.guide-button:hover,.guide-button:focus,.guide-button:focus-visible{background:#16c75a!important;color:white!important;outline:none!important;box-shadow:0 0 0 3px #16c75a33!important}
-.right-column .info-card[style]{border:1px solid #38533b!important;background:linear-gradient(145deg,#183327,#102238)!important;padding:19px!important}
-.right-column .info-card[style] h2{font-size:18px!important;line-height:1.35!important}
-.right-column .info-card[style] p{font-size:11px!important;line-height:1.75!important}
-.right-column .info-card[style] .copy-link{display:flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;margin-top:14px!important;padding:10px 12px!important;border:1px solid #9bdc66!important;border-radius:10px!important;background:#a6f36b!important;color:#09141e!important;font-size:10px!important;font-weight:900!important;text-align:center!important}
-#links{border:1px solid #294258!important;background:#0d1b2c!important;border-radius:14px!important}
-#links .copy-row+.copy-row{border-color:#294258!important}
-#links .copy-info p{color:#8fa4b9!important}
-@media(max-width:1080px){.page-layout{width:min(100%,760px)!important;grid-template-columns:minmax(0,1fr)!important;justify-content:center!important;gap:13px!important}.center-panel{grid-row:1!important}.left-column{grid-row:2!important}.right-column{grid-row:3!important}.side-column,.right-column{grid-template-columns:repeat(2,minmax(0,1fr))!important}.right-column .guide-button,.right-column .device-note{grid-column:1/-1!important}}
-@media(max-width:600px){body{padding:14px!important}.page-layout{display:flex!important;flex-direction:column!important;width:100%!important;gap:12px!important}.center-panel{width:100%!important;padding:18px!important}.side-column,.right-column{display:grid!important;grid-template-columns:1fr!important;width:100%!important}.right-column .guide-button,.right-column .device-note{grid-column:auto!important}.video-instruction{padding:12px!important}.video-instruction h2{font-size:16px!important}.side-column .info-card{padding:15px!important}.custom-video-player video{width:min(100%,280px)!important}}
-
-/* 1-10 rebuilt to use the same wide editorial layout and visual system as 1-6. */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--nt-bg:#07111f;--nt-panel:#102238;--nt-line:#20394f;--nt-text:#eef5ff;--nt-muted:#91a5bc;--nt-green:#a6f36b}
-html,body{min-height:100%;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important}
-body{display:block!important;margin:0!important;padding:34px 22px 50px!important;background:radial-gradient(ellipse at 82% 4%,#102b3c 0,transparent 34%),var(--nt-bg)!important;color:var(--nt-text)!important;font-family:Manrope,Arial,sans-serif!important}
-.page-layout{display:flex!important;flex-direction:column!important;gap:22px!important;width:min(100%,1200px)!important;margin:0 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-.download-hero{position:relative;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:28px;min-height:360px;padding:48px 54px;border:1px solid #20394f;border-radius:25px;background:linear-gradient(125deg,#102238 0%,#0c1a2a 62%,#10283a 100%);overflow:hidden}
-.download-brand{display:flex;align-items:center;gap:11px;margin-bottom:32px;font-size:19px;font-weight:800;letter-spacing:-.7px}
-.download-brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#a6f36b,#4dbb96);color:#07111f;font-size:24px;font-weight:900}
-.download-brand>span:last-child>span{color:var(--nt-green)}
-.download-brand small{display:block;margin-top:-3px;color:#8094aa;font-size:8px;letter-spacing:3px}
-.download-eyebrow{display:flex;align-items:center;gap:9px;color:var(--nt-green);font-size:10px;font-weight:800;letter-spacing:2.4px}
-.download-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--nt-green);box-shadow:0 0 15px var(--nt-green)}
-.download-hero h1{margin:18px 0 15px;font-size:clamp(42px,5.2vw,64px);line-height:1.04;letter-spacing:-3.5px;font-weight:800}
-.download-hero h1 span{color:var(--nt-green)}
-.download-hero-copy>p{max-width:560px;margin:0;color:#9eb0c4;font-size:14px;line-height:1.8}
-.download-stats{display:flex;align-items:center;gap:22px;margin-top:27px}
-.download-stats div{display:grid;gap:4px}.download-stats b{font-size:14px}.download-stats small{color:#8296ac;font-size:10px}.download-stats>i{width:1px;height:29px;background:#2c4054}
-.download-hero-art{position:relative;display:grid;place-items:center;min-height:270px}
-.download-orbit{position:absolute;width:370px;height:240px;border:1px solid #24445a;border-radius:50%;transform:rotate(-18deg)}
-.download-screen{position:relative;z-index:1;width:min(340px,88%);height:220px;border:1px solid #35526a;border-radius:18px;background:linear-gradient(135deg,#132b3e,#0b1727);box-shadow:0 30px 90px #0008,0 0 55px #6de0a51c;transform:rotate(-4deg);overflow:hidden}
-.download-screen-top{height:34px;display:flex;align-items:center;gap:5px;padding:0 14px;border-bottom:1px solid #ffffff14}
-.download-screen-top>i{width:6px;height:6px;border-radius:50%;background:#6c859b}.download-screen-top b{margin-left:auto;color:var(--nt-green);font-size:8px;letter-spacing:2px}
-.download-screen-content{padding:20px 25px}.download-screen-content>small{color:#8198ae;font-size:8px;letter-spacing:2px}
-.download-screen-content strong{display:block;margin-top:10px;font-size:27px;line-height:1.12;letter-spacing:-1px}
-.download-screen-content em{color:var(--nt-green);font-style:normal}
-.download-screen-content>div{display:flex;gap:5px;margin-top:17px}.download-screen-content>div i{width:26px;height:4px;border-radius:4px;background:#33506a}.download-screen-content>div i:first-child{width:45px;background:var(--nt-green)}
-.download-chip{position:absolute;z-index:2;padding:11px 14px;border:1px solid #36536a;border-radius:12px;background:#102338;box-shadow:0 12px 30px #0005;font-size:10px;font-weight:800}
-.download-chip-a{top:26px;right:0}.download-chip-b{bottom:20px;left:0}
-.center-panel{display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;gap:22px!important;align-items:start!important;width:100%!important;min-width:0!important;padding:25px!important;border:1px solid #20394f!important;border-radius:22px!important;background:linear-gradient(155deg,#102238,#0b1727 72%)!important;box-shadow:0 24px 70px #0007!important}
-.center-panel>.logo{grid-column:1/-1!important;margin:0!important;color:var(--nt-green)!important;font-size:12px!important;letter-spacing:3px!important;font-weight:900!important}
-.video-instruction{grid-column:1!important;grid-row:2!important;margin:0!important;padding:18px!important;border:1px solid #294258!important;border-radius:18px!important;background:linear-gradient(145deg,#102338,#0b1929)!important}
-.video-instruction h2{font-size:17px!important;letter-spacing:-.3px!important}
-.custom-video-player video{width:min(100%,270px)!important;max-height:52vh!important;border-radius:13px!important;box-shadow:0 15px 40px #0006}
-.video-controls{max-width:100%!important;flex-wrap:wrap!important}
-#downloads{grid-column:2!important;grid-row:2!important;min-width:0}
-.items{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-top:0!important}
-.item{min-width:0!important;padding:19px!important;border:1px solid #20394f!important;border-radius:16px!important;background:linear-gradient(145deg,#102238,#0c1928)!important}
-.item b{font-size:14px!important;line-height:1.4!important;letter-spacing:-.2px!important}
-.item p{font-size:11px!important;line-height:1.7!important;color:#9eb0c4!important}
-.center-panel .action{height:auto!important;min-height:43px!important;padding:11px 13px!important;border:1px solid #9bdc66!important;border-radius:10px!important;background:#a6f36b!important;color:#09141e!important;font-size:10px!important;font-weight:900!important;letter-spacing:.3px!important}
-.center-panel .action:hover,.center-panel .action:focus,.center-panel .action:focus-visible{background:#16c75a!important;color:#fff!important;outline:none!important;box-shadow:0 0 0 3px #16c75a33!important}
-#links{grid-column:1/-1!important;border:1px solid #294258!important;background:#0d1b2c!important;border-radius:14px!important}
-.side-column,.right-column{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;gap:13px!important;width:100%!important;height:auto!important;align-self:auto!important;align-content:start!important}
-.side-column .info-card,.device-note{height:auto!important;min-height:0!important;align-self:stretch!important;padding:19px!important;border:1px solid #20394f!important;border-radius:16px!important;background:linear-gradient(145deg,#102238,#0c1928)!important;box-shadow:0 12px 32px #0003!important;color:#aabbd0!important}
-.side-column .info-card h2{font-size:15px!important;line-height:1.4!important;color:#f1f7ff!important}
-.side-column .info-card p{font-size:11px!important;line-height:1.75!important;color:#9eb0c4!important}
-.device-note{font-size:11px!important;line-height:1.7!important;text-align:left!important;justify-content:flex-start!important}
-.guide-button{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important;min-height:56px!important;padding:14px 17px!important;border:1px solid #9bdc66!important;border-radius:12px!important;background:#a6f36b!important;color:#09141e!important;text-decoration:none!important;font-size:11px!important;font-weight:900!important;line-height:1.45!important;text-transform:uppercase!important;box-shadow:0 10px 28px #a6f36b1c!important}
-.guide-button span{font-size:19px!important;flex:none}
-.guide-button:hover,.guide-button:focus,.guide-button:focus-visible{background:#16c75a!important;color:white!important;outline:none!important;box-shadow:0 0 0 3px #16c75a33!important}
-.right-column{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-.right-column .guide-button{grid-column:1/-1!important}
-#links .copy-row+.copy-row{border-color:#294258!important}
-#links .copy-info p{color:#8fa4b9!important}
-@media(max-width:900px){.download-hero{grid-template-columns:1fr;padding:35px 30px}.download-hero-art{min-height:230px}.center-panel{grid-template-columns:1fr!important}.center-panel>.logo,.video-instruction,#downloads{grid-column:1!important}.video-instruction,#downloads{grid-row:auto!important}.custom-video-player video{width:min(100%,290px)!important}.side-column,.right-column{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:600px){body{padding:14px 13px 30px!important}.page-layout{gap:13px!important}.download-hero{padding:25px 20px;border-radius:19px;min-height:0}.download-brand{margin-bottom:24px}.download-hero h1{font-size:43px;letter-spacing:-2.5px}.download-hero-copy>p{font-size:12px}.download-stats{gap:10px;justify-content:space-between}.download-stats b{font-size:11px}.download-stats small{font-size:8px}.download-hero-art{min-height:210px;transform:scale(.92)}.download-orbit{width:300px;height:190px}.download-screen{height:190px}.download-screen-content strong{font-size:23px}.download-chip{font-size:9px;padding:9px 11px}.center-panel{padding:15px!important;gap:14px!important;border-radius:18px!important}.video-instruction{padding:13px!important}.items{grid-template-columns:1fr!important}.item{padding:16px!important}.side-column,.right-column{grid-template-columns:1fr!important}.right-column .guide-button{grid-column:auto!important}.video-controls{gap:5px!important}.center-panel .video-play{font-size:10px!important;padding:0 8px!important}.video-time{min-width:29px!important;font-size:10px!important}}
-</style>
+<meta name="theme-color" content="#081321">
+<meta name="description" content="IPTV-плейлист Nur-TV: приложения, настройки, загрузка плейлиста и инструкции для телевизоров и приставок.">
+<title>Nur-TV — IPTV-плейлист</title>
+<link rel="stylesheet" href="../6/style.css?v=20261216-playlist-redesign">
 <link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
+<style>
+body{background:#081321;color:#f3f7fc}
+.page-main{max-width:1200px;margin:0 auto;padding:0 20px}
+.hero{min-height:500px;padding-top:72px;padding-bottom:58px}
+.hero h1{max-width:680px}
+.hero-art .screen-big{font-size:27px}
+.playlist-promo{margin-top:0;margin-bottom:12px}
+.fullkit-promo{border-color:#477ba6;background:linear-gradient(115deg,#142c40,#172b31 72%)}
+.fullkit-promo .eyebrow{color:#9ed7ff}
+.fullkit-promo h2{color:#f5f9ff}
+.fullkit-promo .playlist-promo-price strong{color:#b8e0ff}
+.fullkit-promo .playlist-promo-button{background:#a6f36b;color:#09141e!important}
+.section{padding-top:68px;padding-bottom:68px}
+.download-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.download-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:21px;border:1px solid #294158;border-radius:16px;background:linear-gradient(145deg,#14283d,#0d1b2c)}
+.download-card .card-icon{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;background:#1b3447;color:#a6f36b;font-size:21px}
+.download-card h3{margin:0;font-size:17px;line-height:1.35;color:#f3f7fc}
+.download-card p{margin:0;color:#aebdcd;font-size:13px;line-height:1.75;flex:1}
+.download-card .item-action,.download-card .guide-link{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:11px 15px;border:1px solid #9bdc66;border-radius:10px;background:#a6f36b;color:#09141e;font-size:11px;font-weight:900;text-decoration:none;cursor:pointer}
+.download-card .item-action:hover,.download-card .guide-link:hover{background:#16c75a;color:#fff}
+.download-card .guide-link{width:100%;gap:12px;justify-content:space-between}
+.video-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.75fr);gap:24px;align-items:center;padding:24px;border:1px solid #294158;border-radius:18px;background:linear-gradient(145deg,#12283d,#0d1b2c)}
+.video-panel h3{margin:0 0 10px;font-size:21px}.video-panel p{margin:0;color:#aebdcd;font-size:13px;line-height:1.8}
+.video-panel video{display:block;width:100%;max-height:360px;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px}
+.copy-links{display:none;grid-column:1/-1;padding:18px;border:1px solid #294158;border-radius:14px;background:#0d1b2c}
+.copy-links.visible{display:block}
+.copy-links p{margin:0;color:#b0bfd0;font-size:13px;line-height:1.7}
+.copy-links p+p{margin-top:10px;padding-top:10px;border-top:1px solid #294158}
+.faq-list summary{font-size:15px}.faq-list details p{font-size:14px;line-height:1.8}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0;padding-top:54px}.hero-art{height:290px}.download-grid{grid-template-columns:1fr}.video-panel{grid-template-columns:1fr}.video-panel video{max-height:300px}.section{padding-top:48px;padding-bottom:48px}}
+@media(max-width:560px){.page-main{padding:0 14px}.hero{padding-left:0;padding-right:0}.hero h1{font-size:43px;letter-spacing:-2.5px}.hero-facts{gap:12px;flex-wrap:wrap}.playlist-promo{width:100%;margin-left:0;margin-right:0}.download-card{padding:18px}.video-panel{padding:17px}}
+</style>
 </head>
-<body>
-<main class="page-layout">
-  <section class="download-hero">
-    <div class="download-hero-copy">
-      <div class="download-brand"><span class="download-brand-mark">N</span><span>Nur<span>-TV</span><small>IPTV · SMART TV</small></span></div>
-      <div class="download-eyebrow"><i></i> ВАШ IPTV-ПЛЕЙЛИСТ</div>
-      <h1>Телевидение<br><span>в одном месте.</span></h1>
-      <p>Скачайте приложение, готовые настройки или плейлист Nur-TV. Всё необходимое для подключения — на одной странице.</p>
-      <div class="download-stats"><div><b>25 000+</b><small>каналов и позиций</small></div><i></i><div><b>30+</b><small>провайдеров</small></div><i></i><div><b>12 часов</b><small>между обновлениями</small></div></div>
-    </div>
-    <div class="download-hero-art" aria-hidden="true"><div class="download-orbit"></div><div class="download-screen"><div class="download-screen-top"><i></i><i></i><i></i><b>NUR-TV</b></div><div class="download-screen-content"><small>ВАШ МЕДИА-ЦЕНТР</small><strong>СМОТРИ.<br>ВЫБИРАЙ.<br><em>НАСЛАЖДАЙСЯ.</em></strong><div><i></i><i></i><i></i><i></i></div></div></div><span class="download-chip download-chip-a">▣ ТВ-каналы</span><span class="download-chip download-chip-b">▶ Кино и сериалы</span></div>
-  </section>
-  <aside class="side-column left-column">
-    <section class="info-card">
-      <h2>📺 Если какой-то канал не работает</h2>
-      <p>В таком большом плейлисте могут встречаться неработающие потоки. Для каналов предусмотрены дублирующие ссылки: если один поток не запускается, попробуйте его дубликат.</p>
-      <p>Как быстро находить рабочие дубликаты, показано в видеоинструкции, которую мы отправили вам в чате Авито.</p>
-    </section>
-  </aside>
-  <div class="center-panel">
-    <div class="logo">NUR-TV</div>
-        <section class="video-instruction" id="site-video-instruction">
-      <h2>Видеоинструкция по использованию сайта</h2>
-      <div class="custom-video-player" id="instructionPlayer">
-        <video id="instructionVideo" playsinline webkit-playsinline autoplay preload="auto">
-          <source src="./channels-instruction.mp4" type="video/mp4">
-          Ваш браузер не поддерживает воспроизведение видео.
-        </video>
-        <div class="video-controls">
-          <button type="button" class="video-play" id="videoPlayPause" aria-label="Воспроизвести видео">▶ ВОСПРОИЗВЕСТИ</button>
-          <span class="video-time" id="videoCurrentTime">0:00</span>
-          <input type="range" id="videoSeek" min="0" max="1000" step="1" value="0" aria-label="Перемотка видео">
-          <span class="video-time" id="videoDuration">--:--</span>
-          <button type="button" class="video-play video-fullscreen" id="videoFullscreen" aria-label="Развернуть видео на весь экран">ПОЛНЫЙ ЭКРАН</button>
-        </div>
-        <p class="video-status" id="videoStatus" aria-live="polite" hidden></p>
-      </div>
-    </section>
-    <section id="downloads">
-    <div class="items">
-    <div class="item"><b>Android TV / приставка / телефон</b><p>Скачайте установочный файл Televizo (APK). После скачивания откройте его и подтвердите установку.</p><button class="action" data-file="dTelevizo.apk">СКАЧАТЬ APK</button></div>
-    <div class="item"><b>Настройки Nur-TV</b><p>Резервная копия настроек Televizo</p><button class="action" data-file="zutelevizo.backup">СКАЧАТЬ КОПИЮ</button></div>
-    <div class="item"><b>Плейлист Nur-TV</b><p>Если вы используете другой IPTV-плеер и не можете добавить плейлист по ссылке или в приложении нет такой возможности, скачайте плейлист файлом и импортируйте его в плеер.</p><button class="action" data-file="live.m3u">СКАЧАТЬ ПЛЕЙЛИСТ (.M3U)</button></div>
-    <div class="item"><b>Samsung / LG</b><p>Android APK на этих телевизорах не устанавливается. Используйте IPTV-приложение для Tizen или webOS и добавьте плейлист по ссылке.</p><button class="action" id="showLinks">ПОКАЗАТЬ ССЫЛКИ</button></div>
-    </div>
-    <div id="links" class="item hidden">
-      <div class="copy-row"><div class="copy-info"><b>Плейлист</b><p>Используйте M3U-ссылку, которую вы получили после покупки Nur-TV.</p></div></div>
-      <div class="copy-row"><div class="copy-info"><b>EPG</b><p>Если продавец предоставил EPG-ссылку, добавьте её в настройках вашего IPTV-плеера.</p></div></div>
-    </div>
-    </section>
-    
-    
-    
+<body data-tv-mode="playlist">
+<main class="page-main">
+<section class="hero">
+  <div class="hero-copy">
+    <div class="brand hero-brand" aria-label="Nur-TV"><span class="brand-mark" aria-hidden="true">N</span><span>Nur<span class="brand-accent">-TV</span><small>IPTV · SMART TV</small></span></div>
+    <div class="eyebrow"><span class="pulse"></span> ВАШ IPTV-ПЛЕЙЛИСТ</div>
+    <h1>Телевидение<br><span>в одном месте.</span></h1>
+    <p>Более 25 000 телеканалов и позиций от 30+ провайдеров. Скачайте приложение, готовые настройки или плейлист Nur-TV — всё для подключения собрано здесь.</p>
+    <div class="hero-facts"><div><b>25 000+</b><span>каналов и позиций</span></div><i></i><div><b>30+</b><span>провайдеров</span></div><i></i><div><b>12 часов</b><span>между обновлениями</span></div></div>
   </div>
-  <aside class="side-column right-column">
-    <a class="guide-button" href="https://nur-tv.github.io/1/12/">Инструкции для Яндекс ТВ, SberBox, Samsung и LG <span>→</span></a>
-    <section class="info-card">
-      <h2>❤️ Поддержите нашу работу</h2>
-      <p>Будем очень благодарны, если вы оцените нашу работу и оставите положительный отзыв на Авито. Ваша обратная связь помогает нам развиваться и делать сервис ещё лучше.</p>
-    </section>
-    <section class="device-note"><strong>Важно:</strong> Для Android используйте APK. Samsung и LG не поддерживают установку Android-приложений.</section>
-    
-  </aside>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="screen-card"><div class="screen-top"><span></span><span></span><span></span><em>NUR-TV</em></div><div class="screen-content"><div class="screen-label">ВАШ МЕДИА-ЦЕНТР</div><div class="screen-big">СМОТРИ.<br>ВЫБИРАЙ.<br><b>НАСЛАЖДАЙСЯ.</b></div><div class="screen-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="float-chip chip-a">▶ ТВ-каналы</div><div class="float-chip chip-b">▦ 30+ провайдеров</div><div class="float-chip chip-c">↻ Обновление</div>
+  </div>
+</section>
+
+<section class="playlist-promo fullkit-promo" aria-label="Полный комплект Nur-TV">
+  <div class="playlist-promo-copy">
+    <div class="eyebrow">ЕЩЁ БОЛЬШЕ ВОЗМОЖНОСТЕЙ</div>
+    <h2>Хотите не только телевидение, но и кино, приложения и игры?</h2>
+    <p>Полный комплект Nur-TV Premium: онлайн-кинотеатры, приложения для ТВ, YouTube, игры и подробные инструкции по установке. Всё собрано в одном каталоге.</p>
+    <div class="playlist-promo-price"><strong>400 ₽</strong><span>вместо 1 000 ₽ · разовая оплата</span></div>
+  </div>
+  <a class="playlist-promo-button" href="https://www.avito.ru/moskva/igry_pristavki_i_programmy/vse_kino_v_4k_i_10_000_tv_kanalov_za_0_r._mes_8496480003" target="_blank" rel="noopener">ПОЛНЫЙ КОМПЛЕКТ NUR-TV ↗</a>
+</section>
+
+<section class="section" id="downloads">
+  <div class="section-head"><div><div class="eyebrow">НАЧНИТЕ ПОДКЛЮЧЕНИЕ</div><h2>Скачивание и инструкции</h2></div><p>Выберите нужный файл или откройте инструкцию для своего телевизора. Для Samsung и LG используйте приложения для их операционных систем.</p></div>
+  <div class="download-grid">
+    <article class="download-card"><span class="card-icon">▣</span><h3>Televizo для Android TV</h3><p>Установочный APK для Android TV, ТВ-приставок и телефонов. После загрузки откройте файл и подтвердите установку.</p><button class="item-action" type="button" data-file="dTelevizo.apk">СКАЧАТЬ APK</button></article>
+    <article class="download-card"><span class="card-icon">⚙</span><h3>Готовые настройки Nur-TV</h3><p>Резервная копия настроек Televizo. Импортируйте её в приложении, чтобы быстрее подготовить плеер.</p><button class="item-action" type="button" data-file="zutelevizo.backup">СКАЧАТЬ НАСТРОЙКИ</button></article>
+    <article class="download-card"><span class="card-icon">▶</span><h3>Плейлист Nur-TV (.M3U)</h3><p>Файл для импорта в другой IPTV-плеер, если вы не можете добавить плейлист по ссылке или приложение не поддерживает такой способ.</p><button class="item-action" type="button" data-file="live.m3u">СКАЧАТЬ ПЛЕЙЛИСТ</button></article>
+    <article class="download-card"><span class="card-icon">▤</span><h3>Плейлист и EPG по ссылке</h3><p>Для добавления в IPTV-плеер используйте персональную M3U-ссылку, полученную после покупки. EPG добавляйте, если ссылка предоставлена продавцом.</p><button class="item-action" type="button" id="showLinks">ПОКАЗАТЬ ПОДСКАЗКУ</button></article>
+    <article class="download-card"><span class="card-icon">▣</span><h3>Инструкция для Samsung, LG и других ТВ</h3><p>Пошаговая инструкция по подключению IPTV на Яндекс ТВ, SberBox, Samsung и LG.</p><a class="guide-link" href="../11/">ОТКРЫТЬ ИНСТРУКЦИЮ <span>→</span></a></article>
+    <article class="download-card"><span class="card-icon">?</span><h3>Не запускается канал?</h3><p>В большом плейлисте могут встречаться неработающие потоки. Попробуйте дублирующую ссылку на канал. Подробный способ поиска рабочих дублей показан в видеоинструкции из чата Авито.</p></article>
+    <div class="copy-links" id="links"><p><strong>Плейлист:</strong> используйте M3U-ссылку, которую вы получили после покупки Nur-TV.</p><p><strong>EPG:</strong> если продавец предоставил EPG-ссылку, добавьте её в настройках вашего IPTV-плеера.</p></div>
+  </div>
+</section>
+
+<section class="section" id="video-help">
+  <div class="section-head"><div><div class="eyebrow">ПОМОЩЬ ПО ПОДКЛЮЧЕНИЮ</div><h2>Видеоинструкция</h2></div><p>Посмотрите, как пользоваться страницей и находить нужные файлы.</p></div>
+  <div class="video-panel"><div><h3>Как пользоваться сайтом Nur-TV</h3><p>В видео показано, где находятся приложения, настройки и файлы плейлиста. Если какой-то канал не запускается, воспользуйтесь дублирующими потоками, о которых рассказано в инструкции, полученной в чате Авито.</p></div><video controls playsinline preload="metadata"><source src="./channels-instruction.mp4" type="video/mp4">Ваш браузер не поддерживает воспроизведение видео.</video></div>
+</section>
+
+<section class="section help-section" id="help">
+  <div class="section-head"><div><div class="eyebrow">ОТВЕТЫ ПЕРЕД ПОДКЛЮЧЕНИЕМ</div><h2>Частые вопросы</h2></div><p>Основная информация об IPTV-плейлисте, обновлениях и подключении на разных устройствах.</p></div>
+  <div class="faq-list">
+    <details><summary tabindex="0" data-tv-control="faq">Что входит в IPTV-плейлист Nur-TV?<span>+</span></summary><p>В плейлисте собрано более 25 000 каналов и позиций от 30+ провайдеров. В комплекте также доступны приложение Televizo, готовая копия его настроек и файл плейлиста для импорта в другие IPTV-плееры.</p></details>
+    <details><summary tabindex="0" data-tv-control="faq">Оплата разовая или ежемесячная?<span>+</span></summary><p>Оплата за сам плейлист разовая. Ежемесячной абонентской платы за доступ к плейлисту Nur-TV нет.</p></details>
+    <details><summary tabindex="0" data-tv-control="faq">Как часто обновляется плейлист?<span>+</span></summary><p>Основной плейлист Nur-TV проверяется и обновляется каждые 12 часов. Это помогает поддерживать список в актуальном состоянии, но не гарантирует бесперебойную работу каждого отдельного потока.</p></details>
+    <details><summary tabindex="0" data-tv-control="faq">На каких устройствах работает плейлист?<span>+</span></summary><p>Плейлист можно добавить в совместимый IPTV-плеер на Android TV, ТВ-приставке, телефоне, компьютере, а также на Samsung и LG через приложения для Tizen и webOS. Набор доступных приложений зависит от модели и версии системы.</p></details>
+    <details><summary tabindex="0" data-tv-control="faq">Можно ли использовать плейлист не в Televizo?<span>+</span></summary><p>Да. Вы можете добавить персональную M3U-ссылку в другой совместимый IPTV-плеер или скачать файл .M3U на этой странице и импортировать его вручную.</p></details>
+    <details><summary tabindex="0" data-tv-control="faq">Что делать, если канал не работает?<span>+</span></summary><p>У отдельных каналов могут временно не работать некоторые потоки. Попробуйте дублирующую ссылку этого канала. Как находить рабочие дубли, показано в видеоинструкции, отправленной в чате Авито.</p></details>
+    <details><summary tabindex="0" data-tv-control="faq">Подойдёт ли APK Televizo для Samsung или LG?<span>+</span></summary><p>Нет. Samsung на Tizen и LG на webOS не устанавливают Android APK. На этих телевизорах используйте совместимый IPTV-плеер из магазина приложений телевизора и добавьте плейлист по своей M3U-ссылке.</p></details>
+    <details><summary tabindex="0" data-tv-control="faq">Что такое EPG и обязательно ли его добавлять?<span>+</span></summary><p>EPG — это программа телепередач, которая отображается в IPTV-плеере. Она не обязательна для запуска каналов. Добавляйте EPG-ссылку, если она была предоставлена вместе с данными подключения.</p></details>
+  </div>
+  <div class="support-note"><div class="support-symbol">✦</div><div><b>Нужна помощь?</b><p>Если возник вопрос по установке или добавлению плейлиста, сначала откройте инструкцию для своего устройства. Для вопросов по заказу используйте чат Авито.</p></div></div>
+</section>
 </main>
+<footer><div class="brand footer-brand" aria-label="Nur-TV"><span class="brand-mark" aria-hidden="true">N</span><span>Nur<span class="brand-accent">-TV</span><small>IPTV · SMART TV</small></span></div><span>Обновляемый IPTV-плейлист Nur-TV</span><span>© Nur-TV</span></footer>
 <script>
-const FILES = {
-  "dTelevizo.apk": "https://github.com/Nur-TV/1/releases/download/downloader-files-v1/dTelevizo.apk",
-  "zutelevizo.backup": "./zutelevizo.backup",
-  "live.m3u": "./live.m3u"
+const FILES={
+ "dTelevizo.apk":"https://github.com/Nur-TV/1/releases/download/downloader-files-v1/dTelevizo.apk",
+ "zutelevizo.backup":"./zutelevizo.backup",
+ "live.m3u":"./live.m3u"
 };
-document.querySelectorAll("[data-file]").forEach(button=>{
- button.addEventListener("click",()=>{
-  const url=FILES[button.dataset.file];
-  if(url) location.href=url;
- });
-});
-document.getElementById("showLinks").onclick=()=>document.getElementById("links").classList.toggle("hidden");
-
-document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
- const url=button.dataset.copy;
- try{
-  if(navigator.clipboard&&window.isSecureContext){
-   await navigator.clipboard.writeText(url);
-  }else{
-   const field=document.createElement("textarea");
-   field.value=url;field.style.position="fixed";field.style.opacity="0";
-   document.body.appendChild(field);field.select();
-   const copied=document.execCommand("copy");field.remove();
-   if(!copied)throw new Error("Не удалось скопировать ссылку");
-  }
-  button.classList.add("copied");
-  button.textContent="СКОПИРОВАНО";
-  setTimeout(()=>{button.classList.remove("copied");button.textContent="СКОПИРОВАТЬ ССЫЛКУ";},1600);
- }catch(e){
-  button.textContent="ОШИБКА";
-  setTimeout(()=>button.textContent="СКОПИРОВАТЬ ССЫЛКУ",1600);
- }
-}));
-
-
-/* Attempt autoplay with sound; browser autoplay policies may require prior user interaction. */
-(function(){
- var v=document.getElementById("instructionVideo"),wrap=document.getElementById("instructionPlayer"),p=document.getElementById("videoPlayPause"),f=document.getElementById("videoFullscreen"),s=document.getElementById("videoSeek"),c=document.getElementById("videoCurrentTime"),d=document.getElementById("videoDuration"),st=document.getElementById("videoStatus");
- if(!v||!wrap||!p||!f||!s||!c||!d)return;
- function fmt(n){if(!isFinite(n)||n<0)return "--:--";n=Math.floor(n);var mm=Math.floor(n/60),ss=n%60;return mm+":"+String(ss).padStart(2,"0");}
- function playLabel(){p.textContent=(v.paused||v.ended)?"▶ ВОСПРОИЗВЕСТИ":"Ⅱ ПАУЗА";p.setAttribute("aria-label",v.paused?"Воспроизвести видео":"Пауза");}
- function update(){c.textContent=fmt(v.currentTime);if(isFinite(v.duration)&&v.duration>0){d.textContent=fmt(v.duration);if(document.activeElement!==s)s.value=String(Math.round(v.currentTime/v.duration*1000));}}
- p.addEventListener("click",function(){if(v.paused){var q=v.play();if(q&&q.catch)q.catch(function(){st.hidden=false;st.textContent="Нажмите ещё раз для запуска видео."});}else v.pause();});
- function isFullscreen(){return document.fullscreenElement===wrap||document.webkitFullscreenElement===wrap;}
- function fullscreenLabel(){f.textContent=isFullscreen()?"СВЕРНУТЬ":"ПОЛНЫЙ ЭКРАН";f.setAttribute("aria-label",isFullscreen()?"Вернуть обычный размер видео":"Развернуть видео на весь экран");}
- f.addEventListener("click",function(){
-  if(isFullscreen()){
-   var exit=document.exitFullscreen||document.webkitExitFullscreen;
-   if(exit){var result=exit.call(document);if(result&&result.catch)result.catch(function(){});}
-   return;
-  }
-  var enter=wrap.requestFullscreen||wrap.webkitRequestFullscreen;
-  if(enter){var result=enter.call(wrap);if(result&&result.catch)result.catch(function(){st.hidden=false;st.textContent="Полноэкранный режим не поддерживается этим браузером.";});}
-  else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}
-  else{st.hidden=false;st.textContent="Полноэкранный режим не поддерживается этим браузером.";}
- });
- ["fullscreenchange","webkitfullscreenchange"].forEach(function(e){document.addEventListener(e,fullscreenLabel);});
- fullscreenLabel();
- s.addEventListener("input",function(){if(isFinite(v.duration)&&v.duration>0)c.textContent=fmt(Number(s.value)/1000*v.duration);});
- s.addEventListener("change",function(){if(isFinite(v.duration)&&v.duration>0)v.currentTime=Number(s.value)/1000*v.duration;});
- ["play","pause","ended"].forEach(function(e){v.addEventListener(e,playLabel);});
- ["loadedmetadata","durationchange","timeupdate","seeked"].forEach(function(e){v.addEventListener(e,update);});
- v.addEventListener("playing",function(){st.hidden=true;});
- v.addEventListener("waiting",function(){st.hidden=false;st.textContent="Загрузка видео…";});
- v.addEventListener("error",function(){st.hidden=false;st.textContent="Ваш телевизор или браузер не поддерживает воспроизведение этого видео. Пожалуйста, откройте этот же сайт на телефоне или любом другом устройстве и посмотрите видео там.";});
- playLabel();update();
- // Try to start playback with audio; browsers may block audible autoplay until user interaction.
- var a=v.play();if(a&&a.catch)a.catch(function(){playLabel();});
-})();
-
+document.querySelectorAll("[data-file]").forEach(button=>button.addEventListener("click",()=>{const url=FILES[button.dataset.file];if(url)location.href=url;}));
+document.getElementById("showLinks").addEventListener("click",()=>document.getElementById("links").classList.toggle("visible"));
+document.querySelectorAll(".faq-list summary").forEach(summary=>summary.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();summary.parentElement.open=!summary.parentElement.open;}}));
 </script>
-
-
 <script src="../shared/tv-remote.js?v=20261210-unified1"></script>
-<script id="tv-page-scroll-fix">
-/* Extra D-pad page scrolling for older Android TV browsers.
-   Does not cancel key events: shared remote navigation and OK remain active. */
-(function(){
-  var last=0;
-  document.addEventListener("keydown",function(e){
-    if(e.defaultPrevented)return;
-    var key=e.key;
-    var code=e.keyCode||e.which||0;
-    var down=(key==="ArrowDown"||key==="DPAD_DOWN"||code===20);
-    var up=(key==="ArrowUp"||key==="DPAD_UP"||code===19);
-    if(!down&&!up)return;
-    var now=Date.now();
-    if(now-last<65)return;
-    last=now;
-    var amount=Math.max(90,Math.min(150,Math.round((window.innerHeight||600)*0.18)));
-    var delta=down?amount:-amount;
-    try{window.scrollBy(0,delta);}catch(ignore){}
-    var root=document.scrollingElement||document.documentElement;
-    if(root){
-      var before=root.scrollTop||0;
-      if(Math.abs((root.scrollTop||0)-before)<1){
-        root.scrollTop=Math.max(0,before+delta);
-        if(document.body)document.body.scrollTop=Math.max(0,(document.body.scrollTop||0)+delta);
-      }
-    }
-  },true);
-})();
-</script>
 </body>
 </html>
