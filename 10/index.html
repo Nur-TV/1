@@ -365,7 +365,7 @@ document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener
  ["loadedmetadata","durationchange","timeupdate","seeked"].forEach(function(e){v.addEventListener(e,update);});
  v.addEventListener("playing",function(){st.hidden=true;});
  v.addEventListener("waiting",function(){st.hidden=false;st.textContent="Загрузка видео…";});
- v.addEventListener("error",function(){st.hidden=false;st.textContent="Телевизор или браузер не поддерживает воспроизведение этого видео. Попробуйте открыть страницу на другом устройстве или в другом браузере.";});
+ v.addEventListener("error",function(){st.hidden=false;st.textContent="Ваш телевизор или браузер не поддерживает воспроизведение этого видео. Пожалуйста, откройте этот же сайт на телефоне или любом другом устройстве и посмотрите видео там.";});
  playLabel();update();
  // Try to start playback with audio; browsers may block audible autoplay until user interaction.
  var a=v.play();if(a&&a.catch)a.catch(function(){playLabel();});
