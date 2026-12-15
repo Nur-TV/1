@@ -180,6 +180,14 @@ body{overscroll-behavior:auto}
 .video-play:focus,#videoSeek:focus{outline:3px solid #16c75a!important;outline-offset:2px!important}
 .video-status{width:100%;max-width:480px}
 
+
+/* Fullscreen mode for the tutorial player. */
+.center-panel .video-fullscreen{flex:0 0 auto;min-height:42px;height:42px;padding:0 11px;border:0;border-radius:9px;background:#263b57;color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+.custom-video-player:fullscreen,.custom-video-player:-webkit-full-screen{width:100%;height:100%;max-width:none;max-height:none;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;background:#000}
+.custom-video-player:fullscreen video,.custom-video-player:-webkit-full-screen video{width:auto!important;height:auto!important;max-width:100%!important;max-height:calc(100% - 64px)!important;aspect-ratio:480/1038!important;object-fit:contain!important}
+.custom-video-player:fullscreen .video-controls,.custom-video-player:-webkit-full-screen .video-controls{width:min(100%,760px);max-width:760px}
+@media(max-width:420px){.center-panel .video-fullscreen{padding:0 8px;font-size:10px}}
+
 </style>
 <link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
 </head>
@@ -214,6 +222,7 @@ body{overscroll-behavior:auto}
           <span class="video-time" id="videoCurrentTime">0:00</span>
           <input type="range" id="videoSeek" min="0" max="1000" step="1" value="0" aria-label="Перемотка видео">
           <span class="video-time" id="videoDuration">--:--</span>
+          <button type="button" class="video-play video-fullscreen" id="videoFullscreen" aria-label="Развернуть видео на весь экран">⛶ ЭКРАН</button>
         </div>
         <p class="video-status" id="videoStatus" aria-live="polite" hidden></p>
       </div>
@@ -283,12 +292,27 @@ document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener
 
 /* Attempt autoplay with sound; browser autoplay policies may require prior user interaction. */
 (function(){
- var v=document.getElementById("instructionVideo"),p=document.getElementById("videoPlayPause"),s=document.getElementById("videoSeek"),c=document.getElementById("videoCurrentTime"),d=document.getElementById("videoDuration"),st=document.getElementById("videoStatus");
- if(!v||!p||!s||!c||!d)return;
+ var v=document.getElementById("instructionVideo"),wrap=document.getElementById("instructionPlayer"),p=document.getElementById("videoPlayPause"),f=document.getElementById("videoFullscreen"),s=document.getElementById("videoSeek"),c=document.getElementById("videoCurrentTime"),d=document.getElementById("videoDuration"),st=document.getElementById("videoStatus");
+ if(!v||!wrap||!p||!f||!s||!c||!d)return;
  function fmt(n){if(!isFinite(n)||n<0)return "--:--";n=Math.floor(n);var mm=Math.floor(n/60),ss=n%60;return mm+":"+String(ss).padStart(2,"0");}
  function playLabel(){p.textContent=(v.paused||v.ended)?"▶ ВОСПРОИЗВЕСТИ":"Ⅱ ПАУЗА";p.setAttribute("aria-label",v.paused?"Воспроизвести видео":"Пауза");}
  function update(){c.textContent=fmt(v.currentTime);if(isFinite(v.duration)&&v.duration>0){d.textContent=fmt(v.duration);if(document.activeElement!==s)s.value=String(Math.round(v.currentTime/v.duration*1000));}}
  p.addEventListener("click",function(){if(v.paused){var q=v.play();if(q&&q.catch)q.catch(function(){st.hidden=false;st.textContent="Нажмите ещё раз для запуска видео."});}else v.pause();});
+ function isFullscreen(){return document.fullscreenElement===wrap||document.webkitFullscreenElement===wrap;}
+ function fullscreenLabel(){f.textContent=isFullscreen()?"⤢ СВЕРНУТЬ":"⛶ ЭКРАН";f.setAttribute("aria-label",isFullscreen()?"Вернуть обычный размер видео":"Развернуть видео на весь экран");}
+ f.addEventListener("click",function(){
+  if(isFullscreen()){
+   var exit=document.exitFullscreen||document.webkitExitFullscreen;
+   if(exit){var result=exit.call(document);if(result&&result.catch)result.catch(function(){});}
+   return;
+  }
+  var enter=wrap.requestFullscreen||wrap.webkitRequestFullscreen;
+  if(enter){var result=enter.call(wrap);if(result&&result.catch)result.catch(function(){st.hidden=false;st.textContent="Полноэкранный режим не поддерживается этим браузером.";});}
+  else if(v.webkitEnterFullscreen){v.webkitEnterFullscreen();}
+  else{st.hidden=false;st.textContent="Полноэкранный режим не поддерживается этим браузером.";}
+ });
+ ["fullscreenchange","webkitfullscreenchange"].forEach(function(e){document.addEventListener(e,fullscreenLabel);});
+ fullscreenLabel();
  s.addEventListener("input",function(){if(isFinite(v.duration)&&v.duration>0)c.textContent=fmt(Number(s.value)/1000*v.duration);});
  s.addEventListener("change",function(){if(isFinite(v.duration)&&v.duration>0)v.currentTime=Number(s.value)/1000*v.duration;});
  ["play","pause","ended"].forEach(function(e){v.addEventListener(e,playLabel);});
