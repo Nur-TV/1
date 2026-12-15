@@ -147,6 +147,18 @@ body{display:block;padding:28px}
 .video-instruction video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:11px}
 @media(max-width:600px){.video-instruction{padding:13px}.video-instruction h2{font-size:17px}}
 
+/* Accessible custom video controls for desktop, mobile and Android TV remotes. */
+.custom-video-player{width:100%;min-width:0}
+.custom-video-player video{display:block;width:100%;height:auto;max-height:68vh;aspect-ratio:480/1038;object-fit:contain;background:#000;border-radius:11px}
+.video-controls{display:flex;align-items:center;gap:9px;margin-top:11px;min-width:0}
+.center-panel .video-play{flex:0 0 auto;min-height:42px;height:42px;padding:0 13px;border:0;border-radius:9px;background:#1765b7;color:#fff;font-size:12px;font-weight:800;cursor:pointer}
+.video-time{flex:0 0 auto;min-width:38px;color:#dce7f5;font-size:12px;font-variant-numeric:tabular-nums;text-align:center}
+#videoSeek{flex:1 1 auto;min-width:45px;width:100%;height:28px;margin:0;accent-color:#16c75a;cursor:pointer}
+.video-status{margin:8px 0 0;color:#ffbd87;font-size:12px;line-height:1.4}
+#videoSeek:focus{outline:none;box-shadow:0 0 0 2px #16c75a88;border-radius:8px}
+@media(max-width:420px){.video-controls{gap:6px}.center-panel .video-play{padding:0 9px;font-size:10px}.video-time{min-width:33px;font-size:11px}}
+
+
 
 /* Legacy Android TV browser: keep the document itself scrollable. */
 html,body{height:auto!important;min-height:100%!important;overflow-y:auto!important}
@@ -175,10 +187,19 @@ body{overscroll-behavior:auto}
     <p class="sub">Выберите нужный файл для скачивания</p>
     <section class="video-instruction" id="site-video-instruction">
       <h2>Видеоинструкция по использованию сайта</h2>
-      <video controls playsinline preload="metadata">
-        <source src="https://github.com/Nur-TV/1/releases/download/channel-instruction-video-v1/channels-instruction.mp4" type="video/mp4">
-        Ваш браузер не поддерживает воспроизведение видео.
-      </video>
+      <div class="custom-video-player" id="instructionPlayer">
+        <video id="instructionVideo" playsinline preload="metadata">
+          <source src="./channels-instruction.mp4" type="video/mp4">
+          Ваш браузер не поддерживает воспроизведение видео.
+        </video>
+        <div class="video-controls">
+          <button type="button" class="video-play" id="videoPlayPause" aria-label="Воспроизвести видео">▶ ВОСПРОИЗВЕСТИ</button>
+          <span class="video-time" id="videoCurrentTime">0:00</span>
+          <input type="range" id="videoSeek" min="0" max="1000" step="1" value="0" aria-label="Перемотка видео">
+          <span class="video-time" id="videoDuration">--:--</span>
+        </div>
+        <p class="video-status" id="videoStatus" aria-live="polite" hidden></p>
+      </div>
     </section>
     <section id="downloads">
     <div class="items">
@@ -241,6 +262,73 @@ document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener
   setTimeout(()=>button.textContent="СКОПИРОВАТЬ ССЫЛКУ",1600);
  }
 }));
+
+
+/* Custom player controls. Prefer the new local video; fall back to the previous release asset until the new file is uploaded. */
+(function(){
+  var video=document.getElementById("instructionVideo");
+  var playButton=document.getElementById("videoPlayPause");
+  var seek=document.getElementById("videoSeek");
+  var current=document.getElementById("videoCurrentTime");
+  var duration=document.getElementById("videoDuration");
+  var status=document.getElementById("videoStatus");
+  if(!video||!playButton||!seek||!current||!duration)return;
+  var fallbackUsed=false;
+  var fallbackUrl="https://github.com/Nur-TV/1/releases/download/channel-instruction-video-v1/channels-instruction.mp4";
+  function timeLabel(value){
+    if(!isFinite(value)||value<0)return "--:--";
+    value=Math.floor(value);
+    var h=Math.floor(value/3600),m=Math.floor((value%3600)/60),s=value%60;
+    return h ? h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0") : m+":"+String(s).padStart(2,"0");
+  }
+  function updatePlay(){
+    var paused=video.paused||video.ended;
+    playButton.textContent=paused?"▶ ВОСПРОИЗВЕСТИ":"Ⅱ ПАУЗА";
+    playButton.setAttribute("aria-label",paused?"Воспроизвести видео":"Поставить видео на паузу");
+  }
+  function updateTime(){
+    current.textContent=timeLabel(video.currentTime);
+    if(isFinite(video.duration)&&video.duration>0){
+      duration.textContent=timeLabel(video.duration);
+      if(document.activeElement!==seek)seek.value=String(Math.round(video.currentTime/video.duration*1000));
+    }else{
+      duration.textContent="--:--";
+      if(document.activeElement!==seek)seek.value="0";
+    }
+  }
+  playButton.addEventListener("click",function(){
+    if(video.paused){
+      var result=video.play();
+      if(result&&typeof result.catch==="function")result.catch(function(){status.hidden=false;status.textContent="Не удалось запустить видео. Нажмите воспроизведение ещё раз.";});
+    }else video.pause();
+  });
+  video.addEventListener("play",updatePlay);
+  video.addEventListener("pause",updatePlay);
+  video.addEventListener("ended",updatePlay);
+  video.addEventListener("loadedmetadata",function(){status.hidden=true;updateTime();});
+  video.addEventListener("timeupdate",updateTime);
+  seek.addEventListener("input",function(){
+    if(isFinite(video.duration)&&video.duration>0){
+      var target=Number(seek.value)/1000*video.duration;
+      current.textContent=timeLabel(target);
+    }
+  });
+  seek.addEventListener("change",function(){
+    if(isFinite(video.duration)&&video.duration>0)video.currentTime=Number(seek.value)/1000*video.duration;
+  });
+  video.addEventListener("error",function(){
+    if(!fallbackUsed){
+      fallbackUsed=true;
+      var source=video.querySelector("source");
+      if(source){source.src=fallbackUrl;video.load();}
+    }else{
+      status.hidden=false;
+      status.textContent="Видео временно недоступно. Попробуйте обновить страницу позже.";
+    }
+  });
+  updatePlay();
+  updateTime();
+})();
 
 </script>
 
