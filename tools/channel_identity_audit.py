@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 from PIL import Image, ImageOps
 from io import BytesIO
 
-PLAYLIST=Path("live.m3u")
+PLAYLIST=Path("live1.m3u")
 OUT=Path("channel-identity-audit")
 OUT.mkdir(exist_ok=True)
 QUALITY=re.compile(r"(?i)\b(FHD|UHD|4K|8K|HD|SD|HEVC|H265|H264|1080P|720P|50FPS|60FPS)\b")
@@ -62,7 +62,7 @@ def image_hash(url):
         return ""
 
 def main():
-    if not PLAYLIST.exists(): raise SystemExit("live.m3u not found")
+    if not PLAYLIST.exists(): raise SystemExit("live1.m3u not found")
     lines=PLAYLIST.read_text(encoding="utf-8-sig",errors="replace").splitlines()
     rows=[]
     for i,line in enumerate(lines):

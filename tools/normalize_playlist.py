@@ -6,7 +6,7 @@ from pathlib import Path
 
 SOURCE = Path("backups/playlist-original-2026-11-21.m3u")
 LOGOS = Path("channel-logos.json")
-OUTPUT = Path("live.m3u")
+OUTPUT = Path("live1.m3u")
 
 REMOVE_WORDS = {
     "hd", "fhd", "uhd", "4k", "8k", "sd", "hdtv", "tv",
