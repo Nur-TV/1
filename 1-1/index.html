@@ -87,12 +87,12 @@ body{background:#081321;color:#f3f7fc}
   <div class="download-grid">
     <article class="download-card"><span class="card-icon">▣</span><h3>Televizo для Android TV</h3><p>Установочный APK для Android TV, ТВ-приставок и телефонов. После загрузки откройте файл и подтвердите установку.</p><button class="item-action" type="button" data-file="dTelevizo.apk">СКАЧАТЬ APK</button></article>
     <article class="download-card"><span class="card-icon">⚙</span><h3>Готовые настройки Nur-TV</h3><p>Резервная копия настроек Televizo. Импортируйте её в приложении, чтобы быстрее подготовить плеер.</p><button class="item-action" type="button" data-file="zutelevizo.backup">СКАЧАТЬ НАСТРОЙКИ</button></article>
-    <article class="download-card"><span class="card-icon">▶</span><h3>Плейлист Nur-TV (.M3U)</h3><p>Файл для импорта в другой IPTV-плеер, если вы не можете добавить плейлист по ссылке или приложение не поддерживает такой способ.</p><button class="item-action" type="button" data-file="live.m3u">СКАЧАТЬ ПЛЕЙЛИСТ</button></article>
+    <article class="download-card"><span class="card-icon">▶</span><h3>Плейлист Nur-TV (.M3U)</h3><p>Файл для импорта в другой IPTV-плеер, если вы не можете добавить плейлист по ссылке или приложение не поддерживает такой способ.</p><button class="item-action" type="button" data-file="live1.m3u">СКАЧАТЬ ПЛЕЙЛИСТ</button></article>
     <article class="download-card"><span class="card-icon">▤</span><h3>Плейлист и EPG по ссылке</h3><p>Откройте ссылки, чтобы скопировать адрес плейлиста и телепрограммы (EPG) для вашего IPTV-плеера.</p><button class="item-action" type="button" id="showLinks" aria-expanded="false">ПОКАЗАТЬ ССЫЛКИ</button></article>
     <article class="download-card"><span class="card-icon">▣</span><h3>Инструкция для Яндекс ТВ, SberBox, Samsung и LG</h3><p>Пошаговая инструкция по подключению IPTV на Яндекс ТВ, SberBox, Samsung и LG.</p><a class="guide-link" href="../11/">ОТКРЫТЬ ИНСТРУКЦИЮ <span>→</span></a></article>
     <article class="download-card"><span class="card-icon">?</span><h3>Не запускается канал?</h3><p>В большом плейлисте могут встречаться неработающие потоки. Попробуйте дублирующую ссылку на канал. Подробный способ поиска рабочих дублей показан в видеоинструкции из чата Авито.</p></article>
     <div class="copy-links" id="links">
-      <div class="copy-link-row"><div><strong>Плейлист M3U</strong><code>https://nur-tv.github.io/1/playlist.m3u</code></div><button type="button" class="item-action copy-url" data-copy="https://nur-tv.github.io/1/playlist.m3u">КОПИРОВАТЬ ССЫЛКУ</button></div>
+      <div class="copy-link-row"><div><strong>Плейлист M3U</strong><code>https://nur-tv.github.io/1/live1.m3u</code></div><button type="button" class="item-action copy-url" data-copy="https://nur-tv.github.io/1/live1.m3u">КОПИРОВАТЬ ССЫЛКУ</button></div>
       <div class="copy-link-row"><div><strong>Телепрограмма EPG</strong><code>https://nur-tv.github.io/1/1/epg.xml.gz</code></div><button type="button" class="item-action copy-url" data-copy="https://nur-tv.github.io/1/1/epg.xml.gz">КОПИРОВАТЬ ССЫЛКУ</button></div>
       <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
     </div>
@@ -121,7 +121,7 @@ body{background:#081321;color:#f3f7fc}
 const FILES={
  "dTelevizo.apk":"https://github.com/Nur-TV/1/releases/download/downloader-files-v1/dTelevizo.apk",
  "zutelevizo.backup":"./zutelevizo.backup",
- "live.m3u":"./live.m3u"
+ "live1.m3u":"./live1.m3u"
 };
 document.querySelectorAll("[data-file]").forEach(button=>button.addEventListener("click",()=>{const url=FILES[button.dataset.file];if(url)location.href=url;}));
 document.getElementById("showLinks").addEventListener("click",()=>{const panel=document.getElementById("links");const opened=panel.classList.toggle("visible");document.getElementById("showLinks").setAttribute("aria-expanded",String(opened));document.getElementById("showLinks").textContent=opened?"СКРЫТЬ ССЫЛКИ":"ПОКАЗАТЬ ССЫЛКИ";});
