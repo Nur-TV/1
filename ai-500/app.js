@@ -558,7 +558,7 @@
       box.innerHTML = result.value || "<p>В документе нет текстового содержимого.</p>";
       box.querySelectorAll("a[href]").forEach(link => {
         const href = link.getAttribute("href") || "";
-        if (/^(https?:\\/\\/|mailto:)/i.test(href)) {
+        if (/^(https?:\/\/|mailto:)/i.test(href)) {
           link.target = "_blank";
           link.rel = "noopener noreferrer";
         } else {
