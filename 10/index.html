@@ -29,7 +29,7 @@ body{background:#081321;color:#f3f7fc}
 .download-card p{margin:0;color:#aebdcd;font-size:13px;line-height:1.75;flex:1}
 .download-card .item-action,.download-card .guide-link{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:11px 15px;border:1px solid #9bdc66;border-radius:10px;background:#a6f36b;color:#09141e;font-size:11px;font-weight:900;text-decoration:none;cursor:pointer}
 .download-card .item-action:hover,.download-card .guide-link:hover{background:#16c75a;color:#fff}
-.download-card .guide-link{width:100%;gap:12px;justify-content:space-between}
+.download-card .guide-link{width:auto;max-width:100%;gap:8px;justify-content:center;align-self:flex-start;white-space:nowrap}
 .video-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.75fr);gap:24px;align-items:center;padding:24px;border:1px solid #294158;border-radius:18px;background:linear-gradient(145deg,#12283d,#0d1b2c)}
 .video-panel h3{margin:0 0 10px;font-size:21px}.video-panel p{margin:0;color:#aebdcd;font-size:13px;line-height:1.8}
 .video-panel video{display:block;width:100%;max-height:360px;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px}
@@ -89,7 +89,7 @@ body{background:#081321;color:#f3f7fc}
     <article class="download-card"><span class="card-icon">⚙</span><h3>Готовые настройки Nur-TV</h3><p>Резервная копия настроек Televizo. Импортируйте её в приложении, чтобы быстрее подготовить плеер.</p><button class="item-action" type="button" data-file="zutelevizo.backup">СКАЧАТЬ НАСТРОЙКИ</button></article>
     <article class="download-card"><span class="card-icon">▶</span><h3>Плейлист Nur-TV (.M3U)</h3><p>Файл для импорта в другой IPTV-плеер, если вы не можете добавить плейлист по ссылке или приложение не поддерживает такой способ.</p><button class="item-action" type="button" data-file="live.m3u">СКАЧАТЬ ПЛЕЙЛИСТ</button></article>
     <article class="download-card"><span class="card-icon">▤</span><h3>Плейлист и EPG по ссылке</h3><p>Откройте ссылки, чтобы скопировать адрес плейлиста и телепрограммы (EPG) для вашего IPTV-плеера.</p><button class="item-action" type="button" id="showLinks" aria-expanded="false">ПОКАЗАТЬ ССЫЛКИ</button></article>
-    <article class="download-card"><span class="card-icon">▣</span><h3>Инструкция для Samsung, LG и других ТВ</h3><p>Пошаговая инструкция по подключению IPTV на Яндекс ТВ, SberBox, Samsung и LG.</p><a class="guide-link" href="../11/">ОТКРЫТЬ ИНСТРУКЦИЮ <span>→</span></a></article>
+    <article class="download-card"><span class="card-icon">▣</span><h3>Инструкция для Яндекс ТВ, SberBox, Samsung и LG</h3><p>Пошаговая инструкция по подключению IPTV на Яндекс ТВ, SberBox, Samsung и LG.</p><a class="guide-link" href="../11/">ОТКРЫТЬ ИНСТРУКЦИЮ <span>→</span></a></article>
     <article class="download-card"><span class="card-icon">?</span><h3>Не запускается канал?</h3><p>В большом плейлисте могут встречаться неработающие потоки. Попробуйте дублирующую ссылку на канал. Подробный способ поиска рабочих дублей показан в видеоинструкции из чата Авито.</p></article>
     <div class="copy-links" id="links">
       <div class="copy-link-row"><div><strong>Плейлист M3U</strong><code>https://nur-tv.github.io/1/playlist.m3u</code></div><button type="button" class="item-action copy-url" data-copy="https://nur-tv.github.io/1/playlist.m3u">КОПИРОВАТЬ ССЫЛКУ</button></div>
