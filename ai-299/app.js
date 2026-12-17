@@ -94,27 +94,21 @@
     setStatus("Загружаем структуру папок и список документов…");
     $$("#categoryGrid [data-root]").forEach(button => { button.disabled = true; });
     try {
-      const version = "20261211-final-polish1";
-      const [catalogResponse, hierarchyResponse] = await Promise.all([
-        fetch("catalog.json?v=" + version, { cache: "no-cache" }),
-        fetch("hierarchy.json?v=" + version, { cache: "no-cache" })
-      ]);
-      if (!catalogResponse.ok) throw new Error("Каталог: HTTP " + catalogResponse.status);
+      const version = "20261218-hierarchy-only1";
+      const hierarchyResponse = await fetch("hierarchy.json?v=" + version, { cache: "no-cache" });
       if (!hierarchyResponse.ok) throw new Error("Структура папок: HTTP " + hierarchyResponse.status);
-      const [catalog, hierarchy] = await Promise.all([
-        catalogResponse.json(), hierarchyResponse.json()
-      ]);
-      if (!Array.isArray(catalog.items) || !Array.isArray(hierarchy.roots) || hierarchy.roots.length !== 3) {
-        throw new Error("Файлы каталога имеют неверный формат.");
+      const hierarchy = await hierarchyResponse.json();
+      if (!Array.isArray(hierarchy.roots) || hierarchy.roots.length !== 3) {
+        throw new Error("Файл структуры папок имеет неверный формат.");
       }
-      CATALOG = catalog.items;
       ROOTS = hierarchy.roots;
       filesById.clear();
       ROOTS.forEach(indexFiles);
+      CATALOG = Array.from(filesById.values()).filter(file => file.type !== "MP4");
       const total = ROOTS.reduce((sum, root) => sum + countFiles(root), 0);
       const videos = ROOTS.reduce((sum, root) => sum + countType(root, "MP4"), 0);
       if (total !== CATALOG.length + videos || !CATALOG.length) {
-        throw new Error("Проверка комплекта не пройдена: число документов и видео не совпадает с каталогом.");
+        throw new Error("Проверка комплекта не пройдена: структура документов и видео не совпадает.");
       }
       $$("#categoryGrid [data-root]").forEach(button => { button.disabled = false; });
       setStatus("Готово: 3 раздела, " + CATALOG.length + " документов и " + videos + " обучающих видео.");
