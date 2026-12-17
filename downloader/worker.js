@@ -85,6 +85,25 @@ export default {
         });
       }
 
+      if (u.pathname === "/api/ai/login" && request.method === "POST") {
+        let body;
+        try { body = await request.json(); } catch { return json({ error: "Некорректный запрос" }, 400); }
+        const plans = Object.freeze({
+          "299": env.AI_PIN_299,
+          "499": env.AI_PIN_499,
+          "500": env.AI_PIN_500,
+          "799": env.AI_PIN_799,
+          "999": env.AI_PIN_999
+        });
+        const plan = String(body.plan || "");
+        const supplied = String(body.code || "");
+        const expected = plans[plan];
+        if (!expected || !supplied || supplied !== expected) {
+          return json({ error: "Неверный пароль" }, 401);
+        }
+        return json({ ok: true, plan });
+      }
+
       if (u.pathname === "/api/file" &&
           (request.method === "GET" || request.method === "HEAD")) {
         if (!await valid(u.searchParams.get("token") || "", env)) {
