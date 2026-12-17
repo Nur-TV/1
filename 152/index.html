@@ -9,43 +9,6 @@
   <title>Nur-AI — практическая библиотека</title>
   <link rel="stylesheet" href="style.css?v=20261211-final-polish1">
   <link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
-
-<style id="nur-pin-style">
-html{background:#08111f}
-body>*{visibility:hidden!important}
-#nur-pin-gate{visibility:visible!important;position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:20px;background:rgba(4,10,20,.98);font-family:Arial,sans-serif;color:#eef6ff}
-#nur-pin-gate *{box-sizing:border-box}
-#nur-pin-gate .pin-card{width:min(100%,390px);padding:28px;border:1px solid #36506b;border-radius:18px;background:#101e30;box-shadow:0 20px 70px #0009}
-#nur-pin-gate h2{margin:0 0 8px;font-size:23px}
-#nur-pin-gate p{color:#aebdce;line-height:1.5;margin:0 0 20px}
-#nur-pin-gate input{width:100%;padding:15px;border-radius:10px;border:1px solid #49617b;background:#081522;color:white;font-size:22px;letter-spacing:7px;text-align:center}
-#nur-pin-gate button{width:100%;margin-top:12px;padding:14px;border:0;border-radius:10px;background:#a6f36b;color:#102014;font-weight:700;font-size:16px;cursor:pointer}
-#nur-pin-gate .pin-error{min-height:20px;margin-top:12px;color:#ff9c9c;font-size:13px}
-body.nur-pin-unlocked>*{visibility:visible!important}
-</style>
-<script>
-(function(){
-  const PLAN="999";
-  const API="https://nur-tv-downloader.sverlovivan87.workers.dev/api/ai/login";
-  function mount(){
-    const gate=document.createElement("div");gate.id="nur-pin-gate";
-    gate.innerHTML='<form class="pin-card"><h2>Закрытый доступ Nur-AI</h2><p>Введите пароль, полученный после покупки тарифа.</p><input name="code" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" autocomplete="off" placeholder="••••" required><button type="submit">Открыть материалы</button><div class="pin-error" role="status"></div></form>';
-    document.body.appendChild(gate);
-    const form=gate.querySelector("form"),input=form.elements.code,error=gate.querySelector(".pin-error");
-    input.focus();
-    form.addEventListener("submit",async function(e){
-      e.preventDefault();const button=form.querySelector("button");button.disabled=true;button.textContent="Проверяем…";error.textContent="";
-      try{
-        const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan:PLAN,code:input.value})});
-        const data=await response.json();
-        if(!response.ok||!data.ok)throw new Error(data.error||"Неверный пароль");
-        gate.remove();document.body.classList.add("nur-pin-unlocked");
-      }catch(err){error.textContent=err.message||"Не удалось проверить пароль";button.disabled=false;button.textContent="Открыть материалы";input.select();}
-    });
-  }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
-})();
-</script>
 </head>
 <body data-tv-mode="premium">
   <header class="topbar">
