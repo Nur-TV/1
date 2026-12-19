@@ -4,6 +4,15 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - '.github/workflows/build-live18.yml'
+      - '.github/workflows/deploy-pages.yml'
+      - 'tools/build_live18.py'
+      - 'tools/validate_live18.py'
+      - 'live2-input/source.zip'
+      - 'live18.m3u'
+      - 'reports/live18-report.md'
+      - 'reports/live18-validation.md'
   workflow_dispatch:
   workflow_run:
     workflows: ["Build Premium 18+ playlist"]
