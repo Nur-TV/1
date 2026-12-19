@@ -35,10 +35,10 @@
 - http://pl.ru-tv.site/50247ba0/7fd383ad/tv.m3u: 48
 - https://vod1.ru-tv.site/34593fba/16d8a5c2/vodall.m3u: 46
 - https://iptv-org.github.io/iptv/index.m3u: 39
-- 6/content/item-031.m3u: 33
 - http://m.cdntv.online/f/74rnmdk5wht2/playlist.m3u8: 33
+- 6/content/item-031.m3u: 32
 - 6/content/item-026.m3u: 24
-- 6/content/item-012.m3u: 17
+- 6/content/item-012.m3u: 18
 - http://ru.stroj-bt.com/playlist/Ramin2/YDnb22Duqu: 15
 - https://hls.gd/pl/21/45wan3zw64pi/playlist.m3u8: 9
 - 6/content/item-033.m3u: 5
@@ -47,8 +47,8 @@
 - backups/playlist-monitoring-baseline-2026-11-24.m3u: 2
 - https://raw.githubusercontent.com/Dimonovich/TV/Dimonovich/FREE/TV: 2
 - https://raw.githubusercontent.com/iptv-free/TV/refs/heads/FREE/TV: 2
-- backups/playlist-before-rotation-2026-12-14.m3u: 1
 - 1-1/live1.m3u: 1
+- backups/playlist-before-rotation-2026-12-14.m3u: 1
 - https://adultiptv.net/lists/all.m3u: 1
 - http://ottlinks.club/hls/kz9fw4s2jx/playlist.m3u8: 1
 - https://dl.dropboxusercontent.com/s/7gx1g5nvu4as44t/AA.m3u: 1
