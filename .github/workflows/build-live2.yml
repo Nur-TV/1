@@ -14,8 +14,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: nurtv-live2-only
-  cancel-in-progress: false
+  group: nurtv-all-workflows
+  queue: max
 
 jobs:
   build-live2:
