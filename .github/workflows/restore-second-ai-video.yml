@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: nurtv-all-workflows
+  queue: max
+
 jobs:
   restore-video:
     runs-on: ubuntu-latest
