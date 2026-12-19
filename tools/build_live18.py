@@ -77,14 +77,10 @@ def adult_match(block,url,source):
 
 def genre_group(meta, is_vod):
     s=meta.lower()
-    if re.search(r'(lesbian|lesbo|girl.?girl|wlw|лесби)',s): genre="Лесби"
-    elif re.search(r'(gay|homo|men.?men|мужчин.?мужчин|гей)',s): genre="Гей"
+    if re.search(r'(lesbian|lesbo|girl.?girl|wlw|лесби|gay|homo|men.?men|гей)',s): genre="Лесби и гей"
     elif re.search(r'(bdsm|bondage|fetish|фетиш|бдсм|доминир)',s): genre="Фетиш"
     elif re.search(r'(amateur|homemade|user.?generated|любител|домашн)',s): genre="Любительское"
-    elif re.search(r'(anime|hentai|аниме|хентай)',s): genre="Аниме"
-    elif re.search(r'(milf|mature|зрел)',s): genre="MILF"
-    elif re.search(r'(soft|erotic|эрот|романтик)',s): genre="Эротика"
-    else: genre="Разное 18+"
+    else: genre="Эротика и другое"
     return ("VOD — " if is_vod else "Эфир — ")+genre
 
 def set_group(line,group):
