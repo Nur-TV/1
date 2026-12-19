@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: "17 */12 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-live2.yml'
+      - 'tools/build_playlist_preview.py'
+      - 'tools/probe_playlist_preview.py'
+      - 'tools/create_probe_review.py'
+      - 'live1.m3u'
 
 permissions:
   contents: write
