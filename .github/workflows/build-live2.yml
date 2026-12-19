@@ -2,6 +2,11 @@ name: Build independent Live2 playlist
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'live2-input/source.zip'
+      - 'tools/build_live2_from_archive.py'
+      - '.github/workflows/build-live2.yml'
   schedule:
     - cron: "17 2 */3 * *"
 
