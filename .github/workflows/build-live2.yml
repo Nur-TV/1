@@ -1,0 +1,53 @@
+name: Build independent Live2 playlist
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 */3 * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nurtv-live2-only
+  cancel-in-progress: false
+
+jobs:
+  build-live2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg tesseract-ocr tesseract-ocr-rus tesseract-ocr-eng
+          python -m pip install --upgrade pip
+          pip install requests pillow
+
+      - name: Build Live2 from uploaded archive only
+        run: python tools/build_live2_from_archive.py
+
+      - name: Validate output
+        run: |
+          test -s live2.m3u
+          grep -q '^#EXTM3U' live2.m3u
+          test -s reports/live2-report.md
+          echo "Entries: $(grep -c '^#EXTINF:' live2.m3u)"
+
+      - name: Publish Live2 and report
+        run: |
+          git config user.name "Nur-TV Live2 Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add live2.m3u reports/live2-report.md
+          if git diff --cached --quiet; then
+            echo "No Live2 changes."
+            exit 0
+          fi
+          git commit -m "Build independent Live2 playlist from archive"
+          git push origin HEAD:main
