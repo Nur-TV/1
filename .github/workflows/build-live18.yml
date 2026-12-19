@@ -44,5 +44,14 @@ jobs:
           test -s reports/live18-report.md
           echo "Entries: $(grep -c '^#EXTINF:' /tmp/live18.m3u)"
 
-      - name: Keep premium playlist private
-        run: echo "Playlist built in the runner only; not publishing to the public repository."
+      - name: Publish 18+ playlist
+        run: |
+          cp /tmp/live18.m3u live18.m3u
+          SIZE=$(stat -c%s live18.m3u)
+          echo "Playlist size: $SIZE bytes"
+          test "$SIZE" -lt 95000000
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live18.m3u
+          git commit -m "Publish generated 18+ playlist" || echo "No playlist changes"
+          git push
