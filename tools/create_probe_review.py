@@ -7,19 +7,16 @@ PLAYLIST = Path("playlist-preview.m3u")
 RESULTS = Path("probe-results.csv")
 OUT = Path("playlist-review.m3u")
 REPORT = Path("probe-cleanup-report.md")
-REMOVE_STATUSES = {"http_404", "http_410", "http_401"}
-
+REMOVE_STATUSES = {"http_401", "http_404", "http_410", "paywall_error", "error_page"}
 
 def load_results():
-    with RESULTS.open(encoding="utf-8-sig", newline="") as f:
-        return {row["url"]: row for row in csv.DictReader(f)}
-
+    with RESULTS.open(encoding="utf-8-sig", newline="") as file:
+        return {row["url"]: row for row in csv.DictReader(file)}
 
 def parse_playlist(text):
     lines = text.splitlines()
     header = next((line for line in lines if line.startswith("#EXTM3U")), "#EXTM3U")
-    entries = []
-    pending = []
+    entries, pending = [], []
     for line in lines:
         if line.startswith("#EXTINF:"):
             if pending:
@@ -35,15 +32,12 @@ def parse_playlist(text):
         entries.append((pending, None))
     return header, entries
 
-
 def group_of(block):
-    m = re.search(r'group-title="([^"]*)"', block[0], re.I)
-    return m.group(1) if m else "Без категории"
-
+    match = re.search(r'group-title="([^"]*)"', block[0], re.I)
+    return match.group(1) if match else "Без категории"
 
 def name_of(block):
     return block[0].rsplit(",", 1)[-1].strip() if "," in block[0] else "(без названия)"
-
 
 def main():
     results = load_results()
@@ -60,8 +54,7 @@ def main():
         total += 1
         row = results.get(url)
         status = row["status"] if row else "not_probed"
-        name = name_of(block)
-        group = group_of(block)
+        name, group = name_of(block), group_of(block)
         if status in REMOVE_STATUSES:
             removed[status] += 1
             removed_groups[group] += 1
@@ -70,38 +63,28 @@ def main():
         kept_lines.extend(block)
         kept_lines.append(url)
     OUT.write_text("\n".join(kept_lines) + "\n", encoding="utf-8")
-
-    unique_removed = collections.Counter(
-        row["status"] for row in results.values()
-        if row["status"] in REMOVE_STATUSES
-    )
     counts = collections.Counter(row["status"] for row in results.values())
     lines = [
-        "# Консервативная очистка черновика по результатам проверки", "",
-        "Создан отдельный файл playlist-review.m3u. Опубликованный playlist.m3u не изменяется.",
-        "Удаляются только URL, для которых ffprobe получил явный HTTP 404, 410 или 401. Повторяющиеся записи и альтернативные URL, прошедшие проверку, сохраняются.",
-        "HTTP 403, тайм-ауты, 5xx, ошибки DNS/соединения и неопределённые ошибки оставлены: проверка выполнялась вне России и такие результаты нельзя надёжно трактовать как окончательную недоступность.", "",
-        f"- Записей в исходном черновике: {total}",
-        f"- Удалено записей: {sum(removed.values())} (404: {removed['http_404']}; 410: {removed['http_410']}; 401: {removed['http_401']})",
+        "# Очистка черновика по фактической проверке", "",
+        "Создан отдельный файл playlist-review.m3u. Действующий live1.m3u не изменяется.",
+        "Автоматически удаляются только подтверждённые HTTP 401/404/410, страницы с явными сообщениями о нехватке средств/оплате и HTML/JSON-страницы вместо медиапотока.",
+        "HTTP 403, тайм-ауты, 5xx, DNS/соединение и неопределённые ошибки оставлены: проверка проходит вне России и эти результаты могут быть вызваны геоблокировкой или временным сбоем.",
+        f"- Записей в черновике: {total}",
+        f"- Удалено записей: {sum(removed.values())}",
         f"- Осталось записей: {total - sum(removed.values())}",
-        f"- Уникальных URL с удалённым статусом: {sum(unique_removed.values())} (404: {unique_removed['http_404']}; 410: {unique_removed['http_410']}; 401: {unique_removed['http_401']})",
-        f"- Уникальных URL без подтверждённого отказа (включая неопределённые): {len(results) - sum(unique_removed.values())}", "",
-        "## Удалено по группам", ""
+        f"- Успешно обнаружен аудио/видеопоток: {counts.get('ok', 0)}",
+        f"- Удалено paywall: {removed.get('paywall_error', 0)}",
+        f"- Удалено error pages: {removed.get('error_page', 0)}",
+        f"- Удалено HTTP 401/404/410: {removed.get('http_401', 0) + removed.get('http_404', 0) + removed.get('http_410', 0)}",
+        f"- Оставлено на дополнительную проверку (403/timeout/прочее): {counts.get('http_403', 0) + counts.get('timeout', 0) + counts.get('no_media_or_other_error', 0) + counts.get('probe_error', 0)}",
+        "", "## Удалено по группам", ""
     ]
     lines += [f"- {group}: {count}" for group, count in removed_groups.most_common()]
-    lines += ["", "## Что оставлено для дополнительной проверки", "",
-        f"- HTTP 403: {counts['http_403']} уникальных URL",
-        f"- Тайм-аут: {counts['timeout']} уникальных URL",
-        f"- Нет медиапотока / другие ошибки: {counts['no_media_or_other_error'] + counts['probe_error']} уникальных URL",
-        f"- Успешно обнаружен аудио/видеопоток: {counts['ok']} уникальных URL", "",
-        "Успешный ffprobe подтверждает наличие аудио/видеопотока в момент проверки, но не доказывает, что это линейный канал и что он воспроизводится из России.", "",
-        "## Примеры удалённых записей", ""
-    ]
-    for (name, status), count in removed_names.most_common(40):
+    lines += ["", "## Примеры удалённых записей", ""]
+    for (name, status), count in removed_names.most_common(60):
         lines.append(f"- [{status}] {name} — записей: {count}")
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
-
 
 if __name__ == "__main__":
     main()
