@@ -1,0 +1,56 @@
+name: Build Premium 18+ playlist
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/build_live18.py'
+      - '.github/workflows/build-live18.yml'
+      - 'live2-input/source.zip'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nurtv-live18-only
+  cancel-in-progress: false
+
+jobs:
+  build-live18:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-rus tesseract-ocr-eng
+          python -m pip install --upgrade pip
+          pip install requests
+
+      - name: Build Premium 18+ from repository and archive sources
+        run: python tools/build_live18.py
+
+      - name: Validate playlist
+        run: |
+          test -s live18.m3u
+          grep -q '^#EXTM3U' live18.m3u
+          test -s reports/live18-report.md
+          echo "Entries: $(grep -c '^#EXTINF:' live18.m3u)"
+
+      - name: Publish separate playlist
+        run: |
+          git config user.name "Nur-TV Live18 Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add live18.m3u reports/live18-report.md
+          if git diff --cached --quiet; then
+            echo "No Live18 changes."
+            exit 0
+          fi
+          git commit -m "Build separate premium 18+ playlist"
+          git push origin HEAD:main
