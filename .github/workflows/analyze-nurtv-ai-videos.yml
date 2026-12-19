@@ -7,8 +7,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: nurtv-ai-video-analysis
-  cancel-in-progress: false
+  group: nurtv-all-workflows
+  queue: max
 
 jobs:
   analyze:
