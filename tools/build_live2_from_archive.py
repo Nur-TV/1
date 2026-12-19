@@ -52,7 +52,7 @@ def ocr_image(data):
 
 def extract():
     if not ARCHIVE.exists(): raise SystemExit(f"Archive missing: {ARCHIVE}")
-    entries=[]; stats=Counter(); ocr_hits=[]
+    entries=[]; stats=Counter(); discovered_playlists=set()
     with zipfile.ZipFile(ARCHIVE) as z:
         for info in z.infolist():
             if info.is_dir(): continue
@@ -60,41 +60,41 @@ def extract():
             data=z.read(info)
             if low.endswith(PLAYLIST_EXT):
                 try: parse_m3u(data.decode("utf-8-sig",errors="replace"),name,entries,stats)
-                except Exception as e: stats["playlist_read_error"]+=1
+                except Exception: stats["playlist_read_error"]+=1
             elif low.endswith(IMAGE_EXT):
                 text=ocr_image(data)
-                urls=URL_RE.findall(text)
-                for u in urls: stats["photo_urls_found"]+=1
-                if urls: ocr_hits.append((name,urls))
-                # URL text extracted from screenshots is retained as a URL source;
-                # a synthetic entry is added only when a plausible playlist URL is found.
+                urls=[clean_url(u) for u in URL_RE.findall(text)]
+                stats["photo_urls_found"]+=len(urls)
                 for u in urls:
-                    u=clean_url(u)
-                    if any(x in u.lower() for x in (".m3u",".m3u8","playlist","iptv")):
-                        entries.append((['#EXTINF:-1 group-title="Из архива OCR",'+name],u,"OCR:"+name))
+                    if not u.startswith(("http://","https://")): continue
+                    entries.append((['#EXTINF:-1 group-title="Ссылки из фото",Источник: '+name],u,"OCR:"+name))
+                    discovered_playlists.add(u)
             elif "backup" in low or low.endswith((".json",".txt",".db")):
-                for s in strings_from_backup(data):
-                    for u in URL_RE.findall(s):
-                        u=clean_url(u)
-                        if u.lower().endswith(PLAYLIST_EXT) or any(x in u.lower() for x in ("playlist","iptv","m3u")):
-                            entries.append((['#EXTINF:-1 group-title="Плейлисты из backup",Источник из '+name],u,"backup:"+name))
-    # Fetch discovered playlist URLs from backups/photos, then parse their M3U content.
-    seen_fetch=set()
-    for _,u,src in list(entries):
-        if u in seen_fetch: continue
-        seen_fetch.add(u)
+                # Backups can contain channel URLs as well as playlist URLs.
+                found=set()
+                for decoded in strings_from_backup(data):
+                    found.update(clean_url(u) for u in URL_RE.findall(decoded))
+                for u in found:
+                    if not u.startswith(("http://","https://")): continue
+                    entries.append((['#EXTINF:-1 group-title="Ссылки из backup",Источник: '+name],u,"backup:"+name))
+                    if re.search(r'(?i)(\.m3u8?(?:$|[?#])|playlist|iptv)',u):
+                        discovered_playlists.add(u)
+    # OCR links and backup playlist links may themselves point to M3U files.
+    for u in sorted(discovered_playlists):
         try:
-            r=requests.get(u,timeout=(8,18),headers={"User-Agent":"NurTV-Live2-SourceCollector/1"})
-            if r.ok and ("#EXTM3U" in r.text[:4096] or "#EXTINF:" in r.text[:4096]):
-                parse_m3u(r.text,src+" -> "+u,entries,stats)
-                stats["remote_playlists_loaded"]+=1
-        except Exception: stats["remote_playlist_fetch_errors"]+=1
-    # deduplicate by exact URL, preserving first metadata block
-    unique={}; 
+            r=requests.get(u,timeout=(8,18),headers={"User-Agent":"NurTV-Live2-SourceCollector/1"},stream=True)
+            if r.ok:
+                content=r.raw.read(40*1024*1024+1,decode_content=True)
+                text=content.decode("utf-8-sig",errors="replace")
+                if "#EXTM3U" in text[:4096] or "#EXTINF:" in text[:4096]:
+                    parse_m3u(text,u,entries,stats)
+                    stats["remote_playlists_loaded"]+=1
+        except Exception:
+            stats["remote_playlist_fetch_errors"]+=1
+    unique={}
     for block,u,src in entries:
         if u.startswith(("http://","https://")): unique.setdefault(u,(block,u,src))
-    return list(unique.values()),stats,ocr_hits
-
+    return list(unique.values()),stats,[]
 def probe(item):
     block,url,src=item
     # Never classify a timeout/403/geo restriction as dead; only positive evidence removes.
