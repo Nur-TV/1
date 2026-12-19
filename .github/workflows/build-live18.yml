@@ -38,19 +38,10 @@ jobs:
 
       - name: Validate playlist
         run: |
-          test -s live18.m3u
-          grep -q '^#EXTM3U' live18.m3u
+          test -s /tmp/live18.m3u
+          grep -q '^#EXTM3U' /tmp/live18.m3u
           test -s reports/live18-report.md
-          echo "Entries: $(grep -c '^#EXTINF:' live18.m3u)"
+          echo "Entries: $(grep -c '^#EXTINF:' /tmp/live18.m3u)"
 
-      - name: Publish separate playlist
-        run: |
-          git config user.name "Nur-TV Live18 Bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add live18.m3u reports/live18-report.md
-          if git diff --cached --quiet; then
-            echo "No Live18 changes."
-            exit 0
-          fi
-          git commit -m "Build separate premium 18+ playlist"
-          git push origin HEAD:main
+      - name: Keep premium playlist private
+        run: echo "Playlist built in the runner only; not publishing to the public repository."
