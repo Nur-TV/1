@@ -12,7 +12,7 @@ import requests
 PLAYLIST = Path("playlist-preview.m3u")
 REPORT = Path("probe-report.md")
 CSV = Path("probe-results.csv")
-WORKERS = 80
+WORKERS = 10
 TIMEOUT = 8
 BODY_LIMIT = 256 * 1024
 UA = "Mozilla/5.0 NurTV-Stream-Audit/2.0"
