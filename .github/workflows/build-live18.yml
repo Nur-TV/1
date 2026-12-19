@@ -3,6 +3,7 @@ name: Build Premium 18+ playlist
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'tools/build_live18.py'
       - '.github/workflows/build-live18.yml'
