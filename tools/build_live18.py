@@ -9,7 +9,7 @@ import requests
 
 ROOT = Path(".")
 ARCHIVE = Path("live2-input/source.zip")
-OUT = Path("live18.m3u")
+OUT = Path("/tmp/live18.m3u")
 REPORT = Path("reports/live18-report.md")
 URL_RE = re.compile(r'https?://[^\s"\'<>]+', re.I)
 ADULT_RE = re.compile(r'(18\s*\+|xxx|porn|porno|pornhub|xvideos|xnxx|xhamster|redtube|youporn|erotic|erotica|adult|sex|sexy|playboy|penthouse|brazzers|hustler|dorcel|vivid|private|взросл|эрот|порно|секс|интим)', re.I)
