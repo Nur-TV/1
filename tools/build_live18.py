@@ -158,9 +158,11 @@ def main():
 
     # Keep every positively identified adult item; include live streams and VOD.
     unique={}
+    adult_candidates=0
     for block,url,source in all_entries:
         if not url.startswith(("http://","https://")): continue
         if not adult_match(block,url,source): continue
+        adult_candidates += 1
         first=block[0] if block else ""
         name=first.rsplit(",",1)[-1].strip() if "," in first else urlparse(url).netloc
         group=attr(first,"group-title")
@@ -189,7 +191,7 @@ def main():
         f"- Уникальных отобранных ссылок: {len(entries)}\n"
         f"- Плейлистов в репозитории прочитано: {stats['repository_playlists_scanned']}\n"
         f"- Плейлистов в архиве прочитано: {stats['archive_playlists_scanned']}\n"
-        f"- Удалённых дублей URL: {max(0, sum(1 for _ in entries)-len(unique))}\n"
+        f"- Удалённых дублей URL: {max(0, adult_candidates-len(unique))}\n"
         f"- Ссылок из OCR изображений: {stats['ocr_urls_found']}\n"
         f"- Ссылок из backup: {stats['backup_urls_found']}\n"
         f"- Удалённых по явной классификации не-18+: не включались в подборку\n\n"
