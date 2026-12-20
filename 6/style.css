@@ -357,3 +357,6 @@ body.section-open #modal .modal-close:focus-visible{
 @media(max-width:700px){.playlist-promo{width:calc(100% - 28px);padding:20px;display:block}.playlist-promo-button{width:100%;margin-top:16px}}
 
 .playlist-promo .playlist-promo-help{margin-top:10px;padding:10px 12px;border:1px solid #6b5938;border-radius:10px;background:#1e2b30;color:#f0d7a8;font-size:12px;line-height:1.6}
+
+/* Информационное уведомление раздела видеосервисов */
+.section-legal-notice{margin:18px 0 22px;padding:16px 18px;border:1px solid rgba(133,164,190,.28);border-radius:14px;background:rgba(18,34,51,.72);color:#c6d3df;font-size:13px;line-height:1.6}.section-legal-notice strong{display:block;margin-bottom:6px;color:#e7eef5;font-size:13px}.section-legal-notice p{margin:0}
