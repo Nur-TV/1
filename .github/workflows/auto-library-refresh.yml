@@ -1,0 +1,36 @@
+name: Refresh AUTO library metadata
+on:
+  schedule:
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: auto-library-metadata
+  cancel-in-progress: false
+jobs:
+  refresh-auto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout metadata tools
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/auto_catalog
+          persist-credentials: false
+      - name: Checkout isolated catalogue branch
+        uses: actions/checkout@v4
+        with:
+          ref: auto-catalog-data
+          path: _auto_catalog
+      - name: Refresh temporary links and continue indexing
+        run: python tools/auto_catalog/refresh.py _auto_catalog --seconds 115
+      - name: Publish catalogue only to its own branch
+        working-directory: _auto_catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto-data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh AUTO catalogue metadata"
+          git push origin HEAD:auto-catalog-data
