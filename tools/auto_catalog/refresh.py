@@ -2,12 +2,28 @@
 Only public file metadata is collected, never the contents of the archive.
 Run from the main checkout: python tools/auto_catalog/refresh.py DATA_CHECKOUT.
 """
-import argparse, concurrent.futures as cf, hashlib, json, os, time, urllib.parse as P, urllib.request as U
+import argparse, hashlib, json, time, urllib.parse as P, urllib.request as U, urllib.error as E
+from collections import deque
 from pathlib import Path
 ROOT='RiNt/JAGmbYraM/База прошивок новая'
+class SourceUnavailable(RuntimeError): pass
+# Keep catalogue requests paced and never continue through a provider denial.
+NEXT_REQUEST=0.0
 def get(url):
-    req=U.Request(url,headers={'User-Agent':'AUTO catalogue/1.0'})
-    with U.urlopen(req,timeout=18) as res: return json.load(res)
+    global NEXT_REQUEST
+    now=time.monotonic()
+    if now<NEXT_REQUEST:time.sleep(NEXT_REQUEST-now)
+    NEXT_REQUEST=time.monotonic()+1.0
+    req=U.Request(url,headers={'User-Agent':'AUTO catalogue/1.0','Accept':'application/json'})
+    try:
+        with U.urlopen(req,timeout=18) as res:
+            if 'json' not in res.headers.get('Content-Type','').lower():
+                raise SourceUnavailable('Provider returned a non-JSON response; pause indexing until the next run')
+            try:return json.load(res)
+            except (ValueError,UnicodeError) as e:raise SourceUnavailable('Provider returned invalid or empty JSON; pause indexing until the next run') from e
+    except E.HTTPError as e:
+        if e.code in (403,429,503):raise SourceUnavailable(f'Provider returned HTTP {e.code}; pause indexing until the next run') from e
+        raise
 def write(path,data):
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix('.tmp')
@@ -48,33 +64,31 @@ def refresh_links(data):
     write(data/'mail-links.json',result)
 def scan(data,seconds,refresh):
     folders=load_index(data)
-    if refresh:
-        fresh={}
-        queue=[ROOT]
-    else:
-        fresh=folders
-        queue=[ROOT] if ROOT not in fresh else list(dict.fromkeys(i['path'] for entries in fresh.values() for i in entries if i['type']=='dir' and i['path'] not in fresh))
+    fresh={} if refresh else folders
+    def missing():
+        if ROOT not in fresh:return [ROOT]
+        return list(dict.fromkeys(i['path'] for entries in fresh.values() for i in entries if i['type']=='dir' and i['path'] not in fresh))
+    queue=deque(missing());seen=set(fresh)|set(queue)
     if not queue:return
-    seen=set(fresh)|set(queue)
     deadline=time.monotonic()+seconds
-    failures=[]
-    with cf.ThreadPoolExecutor(max_workers=8) as pool:
-        running={}
-        while (queue or running) and time.monotonic()<deadline:
-            while queue and len(running)<8:
-                path=queue.pop(0);running[pool.submit(folder,path)]=path
-            if not running:break
-            done,_=cf.wait(running,timeout=2,return_when=cf.FIRST_COMPLETED)
-            for future in done:
-                path=running.pop(future)
-                try:
-                    entries=future.result();fresh[path]=entries
-                    for i in entries:
-                        if i['type']=='dir' and i['path'] not in seen:
-                            seen.add(i['path']);queue.append(i['path'])
-                except Exception as e:failures.append({'path':path,'error':str(e)[:160]})
-        pending=len(queue)+len(running)
-    # A reset is not published unless complete; it must never erase a working catalogue.
+    failures=[];streak=0
+    while queue and time.monotonic()<deadline:
+        path=queue.popleft()
+        try:
+            entries=folder(path);fresh[path]=entries;streak=0
+            for i in entries:
+                if i['type']=='dir' and i['path'] not in seen:
+                    seen.add(i['path']);queue.append(i['path'])
+        except SourceUnavailable as e:
+            failures.append({'path':path,'error':str(e)[:160]})
+            print(str(e));break
+        except Exception as e:
+            failures.append({'path':path,'error':str(e)[:160]})
+            streak+=1
+            if streak>=3:
+                print('Three consecutive source errors; pause until the next scheduled run.');break
+    # Count failed folders as pending too; a failed request never counts as indexed.
+    pending=len(missing())
     if refresh and (pending or failures):
         print('Full refresh incomplete; preserve previous catalogue.')
         return
