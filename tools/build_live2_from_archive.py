@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Live2 exclusively from live2-input/source.zip. Never reads or writes live1.m3u."""
+"""Build Live2 exclusively from live2-input/source.zip. Never reads or writes live11.m3u."""
 from __future__ import annotations
 import concurrent.futures, hashlib, io, json, re, subprocess, tempfile, zipfile
 from collections import Counter
