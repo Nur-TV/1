@@ -1,0 +1,669 @@
+{
+  "version": 1,
+  "web": [
+    {
+      "id": "web-qwen3.5-0.8b",
+      "name": "Qwen 3.5 0.8B",
+      "developer": "Alibaba",
+      "tier": "lite",
+      "description": "Быстрые бытовые ответы, короткие тексты и простой перевод.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "Qwen3.5-0.8B-q4f16_1-MLC",
+          "vram": 1629,
+          "f16": true
+        },
+        {
+          "id": "Qwen3.5-0.8B-q4f32_1-MLC",
+          "vram": 1894,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-qwen3.5-2b",
+      "name": "Qwen 3.5 2B",
+      "developer": "Alibaba",
+      "tier": "balanced",
+      "description": "Диалоги, черновики, учёба и повседневные задачи.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "Qwen3.5-2B-q4f16_1-MLC",
+          "vram": 2245,
+          "f16": true
+        },
+        {
+          "id": "Qwen3.5-2B-q4f32_1-MLC",
+          "vram": 2592,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-qwen3.5-4b",
+      "name": "Qwen 3.5 4B",
+      "developer": "Alibaba",
+      "tier": "pro",
+      "description": "Более сложные рассуждения, анализ текста и программирование.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "Qwen3.5-4B-q4f16_1-MLC",
+          "vram": 3868,
+          "f16": true
+        },
+        {
+          "id": "Qwen3.5-4B-q4f32_1-MLC",
+          "vram": 4680,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-qwen3.5-9b",
+      "name": "Qwen 3.5 9B",
+      "developer": "Alibaba",
+      "tier": "pc",
+      "description": "Требовательная модель для компьютеров с достаточной памятью.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "Qwen3.5-9B-q4f16_1-MLC",
+          "vram": 6433,
+          "f16": true
+        },
+        {
+          "id": "Qwen3.5-9B-q4f32_1-MLC",
+          "vram": 7545,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-qwen3-0.6b",
+      "name": "Qwen 3 0.6B",
+      "developer": "Alibaba",
+      "tier": "lite",
+      "description": "Компактный разговорный ИИ для простых запросов.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "Qwen3-0.6B-q4f16_1-MLC",
+          "vram": 1403,
+          "f16": true
+        },
+        {
+          "id": "Qwen3-0.6B-q4f32_1-MLC",
+          "vram": 1925,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-qwen3-1.7b",
+      "name": "Qwen 3 1.7B",
+      "developer": "Alibaba",
+      "tier": "balanced",
+      "description": "Универсальная компактная модель.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "Qwen3-1.7B-q4f16_1-MLC",
+          "vram": 2037,
+          "f16": true
+        },
+        {
+          "id": "Qwen3-1.7B-q4f32_1-MLC",
+          "vram": 2635,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-qwen3-4b",
+      "name": "Qwen 3 4B",
+      "developer": "Alibaba",
+      "tier": "pro",
+      "description": "Письмо, учёба, логика и код.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "Qwen3-4B-q4f16_1-MLC",
+          "vram": 3432,
+          "f16": true
+        },
+        {
+          "id": "Qwen3-4B-q4f32_1-MLC",
+          "vram": 4328,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-qwen3-8b",
+      "name": "Qwen 3 8B",
+      "developer": "Alibaba",
+      "tier": "pc",
+      "description": "Текстовая модель повышенной сложности.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "Qwen3-8B-q4f16_1-MLC",
+          "vram": 5696,
+          "f16": true
+        },
+        {
+          "id": "Qwen3-8B-q4f32_1-MLC",
+          "vram": 6853,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-qwen2.5-0.5b-instruct",
+      "name": "Qwen 2.5 0.5B",
+      "developer": "Alibaba",
+      "tier": "lite",
+      "description": "Низкие требования, простые тексты.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
+          "vram": 945,
+          "f16": true
+        },
+        {
+          "id": "Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
+          "vram": 1060,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-qwen2.5-1.5b-instruct",
+      "name": "Qwen 2.5 1.5B",
+      "developer": "Alibaba",
+      "tier": "balanced",
+      "description": "Компактный помощник по тексту.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "Qwen2.5-1.5B-Instruct-q4f16_1-MLC",
+          "vram": 1630,
+          "f16": true
+        },
+        {
+          "id": "Qwen2.5-1.5B-Instruct-q4f32_1-MLC",
+          "vram": 1889,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-qwen2.5-7b-instruct",
+      "name": "Qwen 2.5 7B",
+      "developer": "Alibaba",
+      "tier": "pc",
+      "description": "Общение и работа с текстом на ПК.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "Qwen2.5-7B-Instruct-q4f16_1-MLC",
+          "vram": 5107,
+          "f16": true
+        },
+        {
+          "id": "Qwen2.5-7B-Instruct-q4f32_1-MLC",
+          "vram": 5900,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-qwen2.5-coder-0.5b-instruct",
+      "name": "Qwen 2.5 Coder 0.5B",
+      "developer": "Alibaba",
+      "tier": "lite",
+      "description": "Небольшая модель для простых задач программирования.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "Qwen2.5-Coder-0.5B-Instruct-q4f16_1-MLC",
+          "vram": 945,
+          "f16": true
+        },
+        {
+          "id": "Qwen2.5-Coder-0.5B-Instruct-q4f32_1-MLC",
+          "vram": 1060,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-smollm2-360m-instruct",
+      "name": "SmolLM2 360M",
+      "developer": "Hugging Face",
+      "tier": "lite",
+      "description": "Очень маленькая модель для простых текстов; русский ограничен.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "SmolLM2-360M-Instruct-q4f16_1-MLC",
+          "vram": 376,
+          "f16": true
+        },
+        {
+          "id": "SmolLM2-360M-Instruct-q4f32_1-MLC",
+          "vram": 580,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-smollm2-1.7b-instruct",
+      "name": "SmolLM2 1.7B",
+      "developer": "Hugging Face",
+      "tier": "balanced",
+      "description": "Лёгкая текстовая модель; русский требует проверки.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "SmolLM2-1.7B-Instruct-q4f16_1-MLC",
+          "vram": 1774,
+          "f16": true
+        },
+        {
+          "id": "SmolLM2-1.7B-Instruct-q4f32_1-MLC",
+          "vram": 2692,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-smollm3-3b",
+      "name": "SmolLM3 3B",
+      "developer": "Hugging Face",
+      "tier": "pro",
+      "description": "Многоязычная текстовая модель.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "SmolLM3-3B-q4f16_1-MLC",
+          "vram": 2053,
+          "f16": true
+        },
+        {
+          "id": "SmolLM3-3B-q4f32_1-MLC",
+          "vram": 2589,
+          "f16": false
+        }
+      ]
+    },
+    {
+      "id": "web-gemma-4-e2b-it",
+      "name": "Gemma 4 E2B",
+      "developer": "Google",
+      "tier": "pro",
+      "description": "Модель Google. В веб-версии доступен текстовый режим.",
+      "platform": "web",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "variants": [
+        {
+          "id": "gemma-4-E2B-it-q4f16_1-MLC",
+          "vram": 3387,
+          "f16": true
+        },
+        {
+          "id": "gemma-4-E2B-it-q4f32_1-MLC",
+          "vram": 3863,
+          "f16": false
+        }
+      ]
+    }
+  ],
+  "native": [
+    {
+      "id": "native-qwen-3-5-0-8b",
+      "name": "Qwen 3.5 0.8B",
+      "developer": "Alibaba",
+      "tier": "lite",
+      "description": "Небольшая универсальная модель. Изображения доступны после загрузки модуля зрения.",
+      "platform": "native",
+      "features": [
+        "text",
+        "vision"
+      ],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF",
+      "files": [
+        {
+          "name": "Qwen3.5-0.8B-Q4_0.gguf",
+          "size": 563036064,
+          "sha256": "57d1997790d1744fba5b40a7317df71ea5e2acee28c47e78f0cce39c0703f8cf",
+          "url": "https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/resolve/1c0b5292de5ccd62235595d1557c0d70d46c3d9d/Qwen3.5-0.8B-Q4_0.gguf",
+          "kind": "model"
+        },
+        {
+          "name": "mmproj-Qwen3.5-0.8B-Q8_0.gguf",
+          "size": 115923616,
+          "sha256": "6c956be1be0cedf25f0c0452c0ec3d084608a5207ffca064f28ced88ace4d84d",
+          "url": "https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/resolve/1c0b5292de5ccd62235595d1557c0d70d46c3d9d/mmproj-Qwen3.5-0.8B-Q8_0.gguf",
+          "kind": "vision"
+        }
+      ],
+      "bytes": 678959680
+    },
+    {
+      "id": "native-minicpm5-2b",
+      "name": "MiniCPM5 2B",
+      "developer": "OpenBMB",
+      "tier": "balanced",
+      "description": "Компактная модель для текста и кода; качество русского требует проверки.",
+      "platform": "native",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF",
+      "files": [
+        {
+          "name": "MiniCPM5-2B-Q4_K_M.gguf",
+          "size": 1561318368,
+          "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+          "url": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/resolve/8ad02b786ab81e33d465e1c80562640c55ab2877/MiniCPM5-2B-Q4_K_M.gguf",
+          "kind": "model"
+        }
+      ],
+      "bytes": 1561318368
+    },
+    {
+      "id": "native-qwen-3-0-6b",
+      "name": "Qwen 3 0.6B",
+      "developer": "Alibaba",
+      "tier": "lite",
+      "description": "Простой текстовый помощник.",
+      "platform": "native",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF",
+      "files": [
+        {
+          "name": "Qwen3-0.6B-Q8_0.gguf",
+          "size": 639446688,
+          "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+          "url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/Qwen3-0.6B-Q8_0.gguf",
+          "kind": "model"
+        }
+      ],
+      "bytes": 639446688
+    },
+    {
+      "id": "native-qwen3-vl-2b",
+      "name": "Qwen3-VL 2B",
+      "developer": "Alibaba",
+      "tier": "balanced",
+      "description": "Текст, распознавание и анализ фотографий.",
+      "platform": "native",
+      "features": [
+        "text",
+        "vision"
+      ],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF",
+      "files": [
+        {
+          "name": "Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+          "size": 1107409952,
+          "sha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae",
+          "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+          "kind": "model"
+        },
+        {
+          "name": "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+          "size": 445053216,
+          "sha256": "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82",
+          "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+          "kind": "vision"
+        }
+      ],
+      "bytes": 1552463168
+    },
+    {
+      "id": "native-qwen3-vl-4b",
+      "name": "Qwen3-VL 4B",
+      "developer": "Alibaba",
+      "tier": "pro",
+      "description": "Более требовательный анализ изображений.",
+      "platform": "native",
+      "features": [
+        "text",
+        "vision"
+      ],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF",
+      "files": [
+        {
+          "name": "Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+          "size": 2497281664,
+          "sha256": "66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a",
+          "url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/1cd86afb9a95c410a6038ab3b40d8b578c892266/Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+          "kind": "model"
+        },
+        {
+          "name": "mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+          "size": 453974304,
+          "sha256": "30ba2c7dd3127a4561b6cba9d13d0f711c91bdb38742e2f56d73c8cb596bd06d",
+          "url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/1cd86afb9a95c410a6038ab3b40d8b578c892266/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+          "kind": "vision"
+        }
+      ],
+      "bytes": 2951255968
+    },
+    {
+      "id": "native-qwen-3-5-4b",
+      "name": "Qwen 3.5 4B",
+      "developer": "Alibaba",
+      "tier": "pro",
+      "description": "Текст и изображения, сложные задачи.",
+      "platform": "native",
+      "features": [
+        "text",
+        "vision"
+      ],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF",
+      "files": [
+        {
+          "name": "Qwen3.5-4B-Q4_K_M.gguf",
+          "size": 3032091584,
+          "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+          "url": "https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf",
+          "kind": "model"
+        },
+        {
+          "name": "mmproj-Qwen3.5-4B-Q8_0.gguf",
+          "size": 366894560,
+          "sha256": "5a5ba634d46f9888599963bfc52194eadf099e1efdbee46d71957d911cf62654",
+          "url": "https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/mmproj-Qwen3.5-4B-Q8_0.gguf",
+          "kind": "vision"
+        }
+      ],
+      "bytes": 3398986144
+    },
+    {
+      "id": "native-qwen-3-4b",
+      "name": "Qwen 3 4B",
+      "developer": "Alibaba",
+      "tier": "pro",
+      "description": "Универсальный текстовый режим.",
+      "platform": "native",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-4B-GGUF",
+      "files": [
+        {
+          "name": "Qwen3-4B-Q4_K_M.gguf",
+          "size": 2497280256,
+          "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+          "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+          "kind": "model"
+        }
+      ],
+      "bytes": 2497280256
+    },
+    {
+      "id": "native-qwen-3-8b",
+      "name": "Qwen 3 8B",
+      "developer": "Alibaba",
+      "tier": "pc",
+      "description": "Компьютерная модель для текста и логики.",
+      "platform": "native",
+      "features": [
+        "text"
+      ],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/Qwen/Qwen3-8B-GGUF",
+      "files": [
+        {
+          "name": "Qwen3-8B-Q4_K_M.gguf",
+          "size": 5027783488,
+          "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+          "url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf",
+          "kind": "model"
+        }
+      ],
+      "bytes": 5027783488
+    },
+    {
+      "id": "native-gemma-4-e2b",
+      "name": "Gemma 4 E2B",
+      "developer": "Google",
+      "tier": "pro",
+      "description": "Модель Google для локальной работы с текстом и изображениями.",
+      "platform": "native",
+      "features": [
+        "text",
+        "vision"
+      ],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF",
+      "files": [
+        {
+          "name": "gemma-4-E2B-it-Q4_0.gguf",
+          "size": 2841481184,
+          "sha256": "8e30dff3ac4c8434c49a7036fa15564bdbb6044e42bf04550bf1a096ad7e6a52",
+          "url": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/resolve/2a8538c2e2d4687953a86c422c7c623cfd022880/gemma-4-E2B-it-Q4_0.gguf",
+          "kind": "model"
+        },
+        {
+          "name": "mmproj-gemma-4-E2B-it-Q8_0.gguf",
+          "size": 557368096,
+          "sha256": "042cc2561806cd3b5cb5efb25cab76911e3100c43cc09d854904f921924b1429",
+          "url": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF/resolve/2a8538c2e2d4687953a86c422c7c623cfd022880/mmproj-gemma-4-E2B-it-Q8_0.gguf",
+          "kind": "vision"
+        }
+      ],
+      "bytes": 3398849280
+    },
+    {
+      "id": "native-gemma-4-e4b",
+      "name": "Gemma 4 E4B",
+      "developer": "Google",
+      "tier": "pc",
+      "description": "Более крупная модель Google с поддержкой изображений.",
+      "platform": "native",
+      "features": [
+        "text",
+        "vision"
+      ],
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF",
+      "files": [
+        {
+          "name": "gemma-4-E4B-it-Q4_0.gguf",
+          "size": 4590807392,
+          "sha256": "a555b900214b477d8880e7832e0b8925e139b0159640036b09fe472b6f2097f2",
+          "url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/8903cb408c7df39cde2ed15fac397e6d7be92951/gemma-4-E4B-it-Q4_0.gguf",
+          "kind": "model"
+        },
+        {
+          "name": "mmproj-gemma-4-E4B-it-Q8_0.gguf",
+          "size": 559874848,
+          "sha256": "9257f21a0f5358204b4a612cff83fad2e56412f4f607f0049331ce60c0cf9d34",
+          "url": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/resolve/8903cb408c7df39cde2ed15fac397e6d7be92951/mmproj-gemma-4-E4B-it-Q8_0.gguf",
+          "kind": "vision"
+        }
+      ],
+      "bytes": 5150682240
+    }
+  ]
+}
