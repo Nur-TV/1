@@ -89,6 +89,16 @@ body{background:#081321;color:#f3f7fc}
 .device-guide a:focus-visible,.fullkit-promo a:focus-visible,.download-card button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:34px 0 28px}.hero-art{display:none}.device-guide{grid-template-columns:48px 1fr;gap:14px;padding:17px}.device-guide-icon{width:48px;height:48px;font-size:25px}.device-guide a{grid-column:1/-1;width:100%}.fullkit-promo{grid-template-columns:1fr;gap:22px}.section{padding:30px 0}.video-panel{padding:0}.video-panel video{max-height:none}}
 @media(max-width:560px){.page-main{padding:0 14px}.device-guide{margin-top:14px}.hero h1{font-size:42px}.hero-facts{gap:13px}.fullkit-promo{padding:22px}.premium-offer{padding:18px}.download-card{padding:18px}.video-panel{border-radius:14px}}
+
+/* Present the two addresses inside their own card, directly below the toggle. */
+.download-card .copy-links{width:100%;min-width:0;align-self:stretch;box-sizing:border-box;padding:14px}
+.download-card .copy-link-row{flex-direction:column;align-items:stretch;gap:10px;padding:12px 0}
+.download-card .copy-link-row:first-child{padding-top:0}
+.download-card .copy-link-row>div{width:100%;min-width:0}
+.download-card .copy-link-row code{display:block;font-size:12px;line-height:1.55;overflow-wrap:anywhere;word-break:break-word}
+.download-card .copy-link-row .item-action{width:100%;white-space:normal}
+.download-card .copy-links .copy-feedback{min-height:0;margin:6px 0 0}
+.download-card .copy-links .copy-feedback:empty{display:none}
 </style>
 </head>
 <body data-tv-mode="playlist">
@@ -136,13 +146,15 @@ body{background:#081321;color:#f3f7fc}
     <article class="download-card"><span class="card-icon">▣</span><h3>Televizo для Android TV</h3><p>Установочный APK для Android TV, ТВ-приставок и телефонов. После загрузки откройте файл и подтвердите установку.</p><button class="item-action" type="button" data-file="dTelevizo.apk">СКАЧАТЬ APK</button></article>
     <article class="download-card"><span class="card-icon">⚙</span><h3>Готовые настройки Nur-TV</h3><p>Резервная копия настроек Televizo. Импортируйте её в приложении, затем добавьте актуальную ссылку M3U из раздела ниже.</p><button class="item-action" type="button" data-file="zutelevizo.backup">СКАЧАТЬ НАСТРОЙКИ</button></article>
     <article class="download-card primary-download"><span class="card-icon">▶</span><h3>Плейлист Nur-TV (.M3U)</h3><p>Файл для импорта в другой IPTV-плеер, если вы не можете добавить плейлист по ссылке или приложение не поддерживает такой способ.</p><button class="item-action" type="button" data-file="live2.m3u">СКАЧАТЬ ПЛЕЙЛИСТ</button></article>
-    <article class="download-card primary-download"><span class="card-icon">▤</span><h3>Плейлист и EPG по ссылке</h3><p>Откройте ссылки, чтобы скопировать адрес плейлиста и телепрограммы (EPG) для вашего IPTV-плеера.</p><button class="item-action" type="button" id="showLinks" aria-expanded="false">ПОКАЗАТЬ ССЫЛКИ</button></article>
-    <article class="download-card"><span class="card-icon">?</span><h3>Не запускается канал?</h3><p>В большом плейлисте могут встречаться неработающие потоки. Попробуйте дублирующую ссылку на канал. Подробный способ поиска рабочих дублей показан в видеоинструкции из чата Авито.</p></article>
+    <article class="download-card primary-download"><span class="card-icon">▤</span><h3>Плейлист и EPG по ссылке</h3><p>Откройте ссылки, чтобы скопировать адрес плейлиста и телепрограммы (EPG) для вашего IPTV-плеера.</p><button class="item-action" type="button" id="showLinks" aria-controls="links" aria-expanded="false">ПОКАЗАТЬ ССЫЛКИ</button>
     <div class="copy-links" id="links">
       <div class="copy-link-row"><div><strong>Плейлист M3U</strong><code>https://nur-tv.github.io/1/live2.m3u</code></div><button type="button" class="item-action copy-url" data-copy="https://nur-tv.github.io/1/live2.m3u">КОПИРОВАТЬ ССЫЛКУ</button></div>
       <div class="copy-link-row"><div><strong>Телепрограмма EPG</strong><code>https://nur-tv.github.io/1/epg.xml.gz</code></div><button type="button" class="item-action copy-url" data-copy="https://nur-tv.github.io/1/epg.xml.gz">КОПИРОВАТЬ ССЫЛКУ</button></div>
       <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
     </div>
+    </article>
+    <article class="download-card"><span class="card-icon">?</span><h3>Не запускается канал?</h3><p>В большом плейлисте могут встречаться неработающие потоки. Попробуйте дублирующую ссылку на канал. Подробный способ поиска рабочих дублей показан в видеоинструкции из чата Авито.</p></article>
+
   </div>
 </section>
 

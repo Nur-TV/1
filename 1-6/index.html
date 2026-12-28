@@ -8,9 +8,26 @@
 <title>Nur-TV Premium — личный каталог</title>
 <link rel="stylesheet" href="style.css?v=20261223-cinema-only1">
 <link rel="stylesheet" href="../shared/tv-remote.css?v=20261210-unified1">
+<style>
+.device-guide{margin:22px 0 0;display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:22px;background:linear-gradient(105deg,#ff4e28,#f88324);border:1px solid #ffb078;border-radius:20px;padding:22px 26px;color:#21120c;box-shadow:0 14px 40px #d9402526}
+.device-guide-icon{display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:#fff2e1;color:#722b12;font-size:30px}
+.device-guide h2{color:#21120c;font-size:clamp(20px,2.1vw,28px);line-height:1.2;margin:0 0 7px;letter-spacing:-.6px}
+.device-guide p{font-size:14px;line-height:1.5;margin:0;color:#3b2013}
+.device-guide a{display:flex;align-items:center;justify-content:center;gap:10px;background:#241912;color:white;text-decoration:none;font-size:13px;font-weight:900;padding:16px 21px;border-radius:12px;min-height:52px;white-space:nowrap}
+.device-guide a:hover{background:#000}
+.device-guide a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+body.section-open .device-guide{display:none!important}
+@media(max-width:760px){.device-guide{grid-template-columns:48px minmax(0,1fr);gap:14px;padding:17px}.device-guide-icon{width:48px;height:48px;font-size:25px}.device-guide a{grid-column:1/-1;width:100%;white-space:normal}}
+@media(max-width:560px){.device-guide{margin-top:14px}}
+</style>
 </head>
 <body data-tv-mode="premium">
 <main class="center-panel">
+<section class="device-guide" aria-label="Инструкция для телевизоров">
+  <span class="device-guide-icon" aria-hidden="true">▣</span>
+  <div><h2>Яндекс ТВ, SberBox, Samsung и LG</h2><p>Пошаговая инструкция по подключению IPTV на вашем телевизоре.</p></div>
+  <a href="../11/">ОТКРЫТЬ ИНСТРУКЦИЮ <span aria-hidden="true">→</span></a>
+</section>
 <section class="notice-strip landing-warning" role="note" aria-label="Важная информация перед скачиванием">
   <span class="notice-icon" aria-hidden="true">!</span>
   <div class="landing-warning-copy"><strong>ВАЖНО: СНАЧАЛА ОЗНАКОМЬТЕСЬ С ИНСТРУКЦИЯМИ</strong><p>Перед скачиванием и установкой файлов обязательно откройте инструкции. Найдите материал для своего устройства, внимательно изучите порядок действий и только после этого переходите к скачиванию.</p></div>
@@ -22,7 +39,7 @@
     <div class="eyebrow"><span class="pulse"></span> ВАШ ЦИФРОВОЙ НАБОР</div>
     <h1>Всё необходимое<br><span>в одном месте.</span></h1>
     <p>Приложения для кино и видео, игры, полезные утилиты и пошаговые материалы для настройки. Выберите нужный раздел и двигайтесь в удобном темпе.</p>
-    <div class="hero-actions"><a class="btn primary" href="#catalog">Открыть каталог <span>→</span></a><a class="btn ghost" href="../12/">Инструкция для Яндекс ТВ, SberBox, Samsung и LG <span>↗</span></a></div>
+    <div class="hero-actions"><a class="btn primary" href="#catalog">Открыть каталог <span>→</span></a><a class="btn ghost" href="../12/">Установка приложений на телевизор <span>↗</span></a></div>
     <div class="hero-facts"><div><b>6</b><span>разделов</span></div><i></i><div><b>Android</b><span>основная платформа</span></div><i></i><div><b>Разовая оплата</b><span>за сам комплект</span></div></div>
   </div>
   <div class="hero-art" aria-hidden="true">
