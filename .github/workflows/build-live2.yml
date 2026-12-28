@@ -1,14 +1,9 @@
 name: Build independent Live2 playlist
 
+# Automated refresh is handled by local monitor publication.
+# Full-source rebuild remains available manually.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'live2-input/source.zip'
-      - 'tools/build_live2_from_archive.py'
-      - '.github/workflows/build-live2.yml'
-  schedule:
-    - cron: "17 2 */3 * *"
 
 permissions:
   contents: write

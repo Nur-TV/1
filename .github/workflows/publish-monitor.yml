@@ -1,0 +1,48 @@
+name: NurTV Monitor publish
+run-name: NurTV monitor ${{ inputs.cycle }}
+on:
+  workflow_dispatch:
+    inputs:
+      blob:
+        description: SHA of hash-only local monitor selection
+        required: true
+        type: string
+      cycle:
+        description: Completed cycle ID
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: nurtv-all-workflows
+  queue: max
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fetch and validate completed selection
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOB: ${{ inputs.blob }}
+          CYCLE: ${{ inputs.cycle }}
+        run: |
+          set -euo pipefail
+          [[ "$BLOB" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$CYCLE" =~ ^[0-9a-f]{32}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/$BLOB" --jq .content | base64 --decode > /tmp/monitor-selection.json
+          python tools/monitor_public.py /tmp/monitor-selection.json "$CYCLE"
+      - name: Commit only monitored playlists and sanitized publication report
+        run: |
+          set -euo pipefail
+          git config user.name "NurTV Monitor"
+          git config user.email "actions@users.noreply.github.com"
+          git add live1-test.m3u live2.m3u live18.m3u
+          if test -f reports/monitor-publication.json; then git add reports/monitor-publication.json; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish completed local NurTV monitoring cycle"
+          git push origin HEAD:main

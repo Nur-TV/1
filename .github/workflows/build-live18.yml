@@ -1,14 +1,9 @@
 name: Build Premium 18+ playlist
 
+# Automated refresh is handled by local monitor publication.
+# Full-source rebuild remains available manually.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'tools/build_live18.py'
-      - 'tools/validate_live18.py'
-      - '.github/workflows/build-live18.yml'
-      - 'live2-input/source.zip'
 
 permissions:
   contents: write

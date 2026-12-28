@@ -15,7 +15,7 @@ on:
       - 'reports/live18-validation.md'
   workflow_dispatch:
   workflow_run:
-    workflows: ["Build Premium 18+ playlist"]
+    workflows: ["Build Premium 18+ playlist", "NurTV Monitor publish"]
     types: [completed]
     branches: [main]
 
@@ -35,6 +35,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
